@@ -282,6 +282,13 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 .svc p{color:var(--mute);font-size:15.5px}
 @media(max-width:900px){.svc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.svc div{padding:24px 20px!important;border-inline-start:0!important}.svc div:nth-child(odd){border-inline-end:1px solid var(--line)}}
 @media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}.svc div{padding-inline:0!important;border-inline-end:0!important}}
+
+.qlgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px}
+.qlcard{border:1px solid var(--line);border-radius:16px;padding:22px;background:var(--panel)}
+.qlcard h3{margin-bottom:8px}.photo{aspect-ratio:4/3;border:2px dashed var(--line);border-radius:14px;display:grid;place-items:center;color:var(--mute);background:var(--soft);margin-bottom:14px;text-align:center;padding:16px}
+.blank{border:1px dashed var(--line);border-radius:12px;padding:14px;margin:10px 0;background:var(--soft)}
+.qlform label{display:block;margin:12px 0}.qlform input,.qlform select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)}
+.bigbtns{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -307,9 +314,9 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
  <div class="in">
   <a class="logo" href="#home"><svg width="36" height="36"><use href="#mark"/></svg><span>QL Costing<small>by QL Hospitality Group</small></span></a>
   <nav class="links" aria-label="Main">
-   <a href="#modules" data-scroll>Modules</a><a href="#tour" data-scroll>Product tour</a><a href="#pricing" data-scroll>Pricing</a><a href="#consulting" data-scroll>Consulting</a>
+   <a href="#about" data-scroll>About Us</a><a href="#modules" data-scroll>Modules</a><a href="#recipe-books" data-scroll>Recipe Books</a><a href="#pos" data-scroll>POS</a><a href="#consulting" data-scroll>Consulting</a><a href="#subscribe" data-scroll>Subscribe</a>
   </nav>
-  <div class="navcta"><a class="t" href="#login">Log in</a><a class="btn" href="#request-demo">Request a demo</a></div>
+  <div class="navcta"><a class="t" href="#login">Log in</a><a class="btn" href="#signup">Try free demo</a></div>
  </div>
 </header>
 
@@ -319,12 +326,12 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
    <div>
     <h1>The true cost of every plate, before it leaves the pass.</h1>
     <p class="lead">QL Costing is the back office for restaurants and central kitchens. Ingredients, yield tests, sub recipes and dishes live in one place, so one supplier price change updates every recipe, margin and menu price at once.</p>
-    <div class="ctas"><a class="btn light" href="#request-demo">Request a demo</a><a class="btn line" href="#signup">Start a free trial</a></div>
+    <div class="ctas"><a class="btn light" href="#signup">Try the free demo</a><a class="btn line" href="#subscribe">Subscribe</a></div>
    </div>
    <div class="facts">
     <div><b>One price</b><span>changed once, flows into every recipe that uses it</span></div>
     <div><b>Live margins</b><span>food cost % and suggested price on every dish</span></div>
-    <div><b>Built in QAR</b><span>for kitchens in Qatar, Lebanon and the region</span></div>
+    <div><b>Priced in USD</b><span>for kitchens in Qatar, Lebanon and the region</span></div>
    </div>
   </div>
   <div class="shot" aria-label="Preview of the QL Costing dashboard">
@@ -387,15 +394,12 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 </section>
 
 <section class="band" id="about">
- <div class="in about">
-  <div>
-   <p class="eyebrow">About QL Hospitality Group</p>
-   <p class="q">We are kitchen and restaurant consultants first. QL Costing is the tool we built for our own projects, now open to every operator.</p>
-  </div>
-  <div class="cols">
-   <p><b>Consulting.</b> Kitchen design, menu development, opening support and cost control for restaurants, hotels and central kitchens.</p>
-   <p><b>Software.</b> The same costing method we deliver on projects, as a system your team uses every day: chefs keep recipes current, owners see the margins.</p>
-   <p><b>People behind it.</b> Clients work directly with the QL partners, not a call centre, from the demo to the first full menu costing.</p>
+ <div class="in">
+  <div class="sechead"><div><p class="eyebrow">About Us</p><h2>Meet the chefs behind QL.</h2></div><p>QL Hospitality Group is a ready hospitality team between Lebanon and Qatar. We help restaurants open, cost their menus, engineer recipes and margins, and run their kitchens with a clear system. Consulting is available if you want our team alongside the software.</p></div>
+  <div class="qlgrid">
+   <div class="qlcard"><div class="photo">Photo placeholder<br>Ali</div><h3>Ali</h3><p>Position: ____</p><p>Chef and co-founder. Introduction: ____</p></div>
+   <div class="qlcard"><div class="photo">Photo placeholder<br>Yasser</div><h3>Yasser</h3><p>Position: ____</p><p>Chef and co-founder. Introduction: ____</p></div>
+   <div class="qlcard"><h3>What we do</h3><p>Opening support, consulting, menu costing, menu engineering, recipes, kitchen systems and staffing for kitchen positions.</p><div class="bigbtns"><a class="btn" href="#signup">Try free demo</a><a class="btn line" href="#consulting">Consulting</a></div></div>
   </div>
  </div>
 </section>
@@ -408,12 +412,41 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
  </div>
 </section>
 
-<section class="band" id="pricing" style="background:var(--soft)">
- <div class="in">
-  <div class="sechead"><div><p class="eyebrow">Pricing</p><h2>One plan per outlet. Start with a free trial.</h2></div><p>Every plan includes onboarding from our team. Pay monthly or save with a yearly plan.</p></div>
-  <div class="plans" id="plans"></div>
- </div>
-</section>
+
+<section class="band" id="recipe-books" style="background:var(--soft)"><div class="in">
+<div class="sechead"><div><p class="eyebrow">Recipe Books</p><h2>One book for every cuisine.</h2></div><p>Each book is built inside the system, so recipes connect to your items and prices. Lebanese comes first, then the rest.</p></div>
+<div class="qlgrid"><div class="qlcard"><h3>Lebanese Recipe Book</h3><p><b>100 fancy, new & trendy professional recipes</b> · First book</p><p>Soups · Salads · Starters · Main courses</p><p>Quantities, procedure, yield, portion cost and suggested selling price in USD.</p></div><div class="qlcard"><h3>French Recipe Book</h3><p><b>100 fancy, new & trendy professional recipes</b></p><p>Soups · Salads · Starters · Main courses</p><p>Quantities, procedure, yield, portion cost and suggested selling price in USD.</p></div><div class="qlcard"><h3>Greek Recipe Book</h3><p><b>100 fancy, new & trendy professional recipes</b></p><p>Soups · Salads · Starters · Main courses</p><p>Quantities, procedure, yield, portion cost and suggested selling price in USD.</p></div><div class="qlcard"><h3>Mediterranean Recipe Book</h3><p><b>100 fancy, new & trendy professional recipes</b></p><p>Soups · Salads · Starters · Main courses</p><p>Quantities, procedure, yield, portion cost and suggested selling price in USD.</p></div><div class="qlcard"><h3>Spanish Recipe Book</h3><p><b>100 fancy, new & trendy professional recipes</b></p><p>Soups · Salads · Starters · Main courses</p><p>Quantities, procedure, yield, portion cost and suggested selling price in USD.</p></div><div class="qlcard"><h3>Turkish Recipe Book</h3><p><b>100 fancy, new & trendy professional recipes</b></p><p>Soups · Salads · Starters · Main courses</p><p>Quantities, procedure, yield, portion cost and suggested selling price in USD.</p></div><div class="qlcard"><h3>Mexican Recipe Book</h3><p><b>100 fancy, new & trendy professional recipes</b></p><p>Soups · Salads · Starters · Main courses</p><p>Quantities, procedure, yield, portion cost and suggested selling price in USD.</p></div><div class="qlcard"><h3>Resto Coffee Recipe Book</h3><p><b>Around 100 recipes</b> of bites and small things from around the world, with a Lebanese and French mix focus.</p><p>Soups · Salads · Starters · Small plates · Coffee-shop best sellers</p></div></div><div style="margin-top:32px"><h3>Lebanese book — 100 fancy, new &amp; trendy recipes</h3><p>Modern professional versions. Search the list:</p><input type="search" placeholder="Search recipe..." oninput="var q=this.value.toLowerCase();document.querySelectorAll('#lebRecipes li').forEach(function(li){li.style.display=li.dataset.q.includes(q)?'':'none'})" style="width:100%;padding:12px;margin:12px 0"><ol id="lebRecipes"><li data-q="shorbat adas (yellow lentil soup) soups"><b>Shorbat Adas (Yellow Lentil Soup)</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="red lentil soup soups"><b>Red Lentil Soup</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="chicken vermicelli soup soups"><b>Chicken Vermicelli Soup</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="lebanese vegetable soup soups"><b>Lebanese Vegetable Soup</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="freekeh chicken soup soups"><b>Freekeh Chicken Soup</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="kishk soup soups"><b>Kishk Soup</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="tomato rice soup soups"><b>Tomato Rice Soup</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="adas bi hamod (lentil and chard soup) soups"><b>Adas bi Hamod (Lentil and Chard Soup)</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="pumpkin soup lebanese style soups"><b>Pumpkin Soup Lebanese Style</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="potato leek soup soups"><b>Potato Leek Soup</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="mushroom soup soups"><b>Mushroom Soup</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="kafta meatball soup soups"><b>Kafta Meatball Soup</b> — Soups · Modern: kafta cigar / lollipop style, tahini or tomato glaze, micro parsley</li><li data-q="shish barak yogurt soup soups"><b>Shish Barak Yogurt Soup</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="chickpea soup soups"><b>Chickpea Soup</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="white bean soup soups"><b>White Bean Soup</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="spinach soup soups"><b>Spinach Soup</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="cauliflower soup soups"><b>Cauliflower Soup</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="lebanese seafood soup soups"><b>Lebanese Seafood Soup</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="moghrabieh soup soups"><b>Moghrabieh Soup</b> — Soups · Modern: pearl couscous risotto style, chicken roulade slices, chickpea crisp</li><li data-q="lentil and bulgur soup soups"><b>Lentil and Bulgur Soup</b> — Soups · Modern: velvet texture, herb oil drops, crisp garnish, served in a warm bowl with foam</li><li data-q="tabbouleh salads"><b>Tabbouleh</b> — Salads · Modern: quinoa-bulgur mix, pomegranate pearls, herb oil dots, served in a chilled glass bowl</li><li data-q="fattoush salads"><b>Fattoush</b> — Salads · Modern: sumac crisp shards standing upright, pomegranate molasses pearls, micro herbs</li><li data-q="rocca (arugula) salad salads"><b>Rocca (Arugula) Salad</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="beetroot salad salads"><b>Beetroot Salad</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="cabbage salad (salatet malfouf) salads"><b>Cabbage Salad (Salatet Malfouf)</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="cucumber yogurt salad salads"><b>Cucumber Yogurt Salad</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="tomato onion salad salads"><b>Tomato Onion Salad</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="lebanese potato salad salads"><b>Lebanese Potato Salad</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="chickpea salad (balila salad) salads"><b>Chickpea Salad (Balila Salad)</b> — Salads · Modern: warm chickpeas, cumin oil, herb salsa, lemon pearls</li><li data-q="lentil salad salads"><b>Lentil Salad</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="green bean salad salads"><b>Green Bean Salad</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="cauliflower tahini salad salads"><b>Cauliflower Tahini Salad</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="eggplant salad salads"><b>Eggplant Salad</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="artichoke salad salads"><b>Artichoke Salad</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="palm heart salad salads"><b>Palm Heart Salad</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="crab salad lebanese style salads"><b>Crab Salad Lebanese Style</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="tuna salad lebanese style salads"><b>Tuna Salad Lebanese Style</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="chicken salad lebanese style salads"><b>Chicken Salad Lebanese Style</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="halloumi salad salads"><b>Halloumi Salad</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="feta watermelon salad salads"><b>Feta Watermelon Salad</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="purslane salad (ba&#x27;leh) salads"><b>Purslane Salad (Ba&#x27;leh)</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="wild thyme salad (zaatar akhdar) salads"><b>Wild Thyme Salad (Zaatar Akhdar)</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="dandelion salad (hindbeh salad) salads"><b>Dandelion Salad (Hindbeh Salad)</b> — Salads · Modern: dandelion greens, caramelised onion jam, lemon foam, walnut crumble</li><li data-q="olive salad salads"><b>Olive Salad</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="mixed lebanese garden salad salads"><b>Mixed Lebanese Garden Salad</b> — Salads · Modern: composed plating, herb oil, pomegranate / citrus pearls, micro herbs, crisp element</li><li data-q="hummus starters"><b>Hummus</b> — Starters · Modern: whipped silky hummus, chickpea crisps, herb oil, smoked paprika dust</li><li data-q="hummus kawarma starters"><b>Hummus Kawarma</b> — Starters · Modern: warm spiced beef, pine nut praline, paprika oil swirl, mini pita crisps</li><li data-q="moutabal starters"><b>Moutabal</b> — Starters · Modern: charred eggplant, tahini foam, pomegranate, walnut crumble</li><li data-q="baba ghanoush starters"><b>Baba Ghanoush</b> — Starters · Modern: smoked eggplant tartare style, tomato concasse, basil oil</li><li data-q="muhammara starters"><b>Muhammara</b> — Starters · Modern: roasted pepper-walnut velvet, pomegranate glaze, crisp saj chips</li><li data-q="labneh starters"><b>Labneh</b> — Starters · Modern: labneh quenelle, zaatar oil, heirloom tomato, olive soil</li><li data-q="warak enab bi zeit starters"><b>Warak Enab bi Zeit</b> — Starters · Modern: tight cigar rolls, lemon foam, pomegranate, yogurt dip quenelle</li><li data-q="fried kibbeh starters"><b>Fried Kibbeh</b> — Starters · Modern: individual portions, pine nut crumble, yogurt-tahini swoosh, herb salad</li><li data-q="sambousek cheese starters"><b>Sambousek Cheese</b> — Starters · Modern: mini crescents, nigella seeds, herb yogurt dip</li><li data-q="sambousek meat starters"><b>Sambousek Meat</b> — Starters · Modern: mini crescents, nigella seeds, herb yogurt dip</li><li data-q="fatayer spinach starters"><b>Fatayer Spinach</b> — Starters · Modern: mini half-moons, sumac dust, lemon yogurt dip</li><li data-q="manoushe zaatar starters"><b>Manoushe Zaatar</b> — Starters · Modern: mini manoushe trio, zaatar oil, labneh dots, tomato concasse</li><li data-q="foul moudammas starters"><b>Foul Moudammas</b> — Starters · Modern: warm fava velvet, tomato-herb salsa, tahini swirl, pita crisps</li><li data-q="balila starters"><b>Balila</b> — Starters · Modern: warm chickpeas, cumin oil, herb salsa, lemon pearls</li><li data-q="batata harra starters"><b>Batata Harra</b> — Starters · Modern: crispy potato cubes, harissa aioli dots, coriander cress</li><li data-q="falafel starters"><b>Falafel</b> — Starters · Modern: green herb falafel, tahini mousse, pickled onion, mini wrap cone</li><li data-q="cheese rolls (rkakat jibneh) starters"><b>Cheese Rolls (Rkakat Jibneh)</b> — Starters · Modern: cheese cigar crisps, honey drizzle optional, nigella, micro herbs</li><li data-q="soujouk starters"><b>Soujouk</b> — Starters · Modern: seared slices, tomato glaze, quail egg optional, sourdough crisp</li><li data-q="makanek starters"><b>Makanek</b> — Starters · Modern: glazed mini sausages, pomegranate molasses, pine nuts</li><li data-q="lebanese chicken wings starters"><b>Lebanese Chicken Wings</b> — Starters · Modern: harissa-garlic glaze, toum dip, celery-herb salad</li><li data-q="eggplant moussaka (cold) starters"><b>Eggplant Moussaka (cold)</b> — Starters · Modern: layered eggplant timbale, tomato basil emulsion, chickpea crisp</li><li data-q="hindbeh bi zeit starters"><b>Hindbeh bi Zeit</b> — Starters · Modern: dandelion greens, caramelised onion jam, lemon foam, walnut crumble</li><li data-q="loubieh bi zeit starters"><b>Loubieh bi Zeit</b> — Starters · Modern: green bean ribbons, tomato concasse, herb oil, crispy garlic</li><li data-q="bamieh bi zeit starters"><b>Bamieh bi Zeit</b> — Starters · Modern: okra, spiced tomato velvet, coriander oil, crispy shallot</li><li data-q="kibbeh nayyeh starters"><b>Kibbeh Nayyeh</b> — Starters · Modern fine-dining: hand-cut, bulgur crisp, mint oil, onion petals (strict raw-meat safety)</li><li data-q="kibbeh bil sayniyeh main courses"><b>Kibbeh bil Sayniyeh</b> — Main Courses · Modern: individual portions, pine nut crumble, yogurt-tahini swoosh, herb salad</li><li data-q="kibbeh labanieh main courses"><b>Kibbeh Labanieh</b> — Main Courses · Modern: individual portions, pine nut crumble, yogurt-tahini swoosh, herb salad</li><li data-q="shish barak main courses"><b>Shish Barak</b> — Main Courses · Modern professional plating: clean composed plate, herb oil, crisp garnish, micro herbs</li><li data-q="shish tawook main courses"><b>Shish Tawook</b> — Main Courses · Modern: charcoal skewers on smoked garlic labneh, charred lemon, herb oil</li><li data-q="kafta meshwi main courses"><b>Kafta Meshwi</b> — Main Courses · Modern: kafta cigar / lollipop style, tahini or tomato glaze, micro parsley</li><li data-q="lahm meshwi main courses"><b>Lahm Meshwi</b> — Main Courses · Modern professional plating: clean composed plate, herb oil, crisp garnish, micro herbs</li><li data-q="djej meshwi (grilled chicken) main courses"><b>Djej Meshwi (grilled chicken)</b> — Main Courses · Modern professional plating: clean composed plate, herb oil, crisp garnish, micro herbs</li><li data-q="chicken shawarma plate main courses"><b>Chicken Shawarma Plate</b> — Main Courses · Modern: open-face saj, garlic toum foam, pickled turnip ribbons, sumac onion</li><li data-q="beef shawarma plate main courses"><b>Beef Shawarma Plate</b> — Main Courses · Modern: open-face saj, garlic toum foam, pickled turnip ribbons, sumac onion</li><li data-q="sayadiyeh main courses"><b>Sayadiyeh</b> — Main Courses · Modern: seared fish fillet over caramelised onion rice, crispy onion nest, tahini lemon sauce</li><li data-q="samke harra main courses"><b>Samke Harra</b> — Main Courses · Modern: fish fillet, spicy tahini velvet, coriander oil, toasted nuts</li><li data-q="grilled sea bass lebanese style main courses"><b>Grilled Sea Bass Lebanese Style</b> — Main Courses · Modern: skin-crisp fillet, citrus-herb beurre blanc style sauce, fennel salad</li><li data-q="riz bi djej main courses"><b>Riz bi Djej</b> — Main Courses · Modern professional plating: clean composed plate, herb oil, crisp garnish, micro herbs</li><li data-q="chicken fatteh main courses"><b>Chicken Fatteh</b> — Main Courses · Modern: layered glass / individual bowl, crisp pita shards, yogurt foam, pine nut butter</li><li data-q="hummus fatteh main courses"><b>Hummus Fatteh</b> — Main Courses · Modern: whipped silky hummus, chickpea crisps, herb oil, smoked paprika dust</li><li data-q="moghrabieh main courses"><b>Moghrabieh</b> — Main Courses · Modern: pearl couscous risotto style, chicken roulade slices, chickpea crisp</li><li data-q="warak enab bi lahme main courses"><b>Warak Enab bi Lahme</b> — Main Courses · Modern: tight cigar rolls, lemon foam, pomegranate, yogurt dip quenelle</li><li data-q="kousa mahshi main courses"><b>Kousa Mahshi</b> — Main Courses · Modern: neat individual rolls, tomato or lemon emulsion, herb oil finish</li><li data-q="malfouf mahshi main courses"><b>Malfouf Mahshi</b> — Main Courses · Modern: neat individual rolls, tomato or lemon emulsion, herb oil finish</li><li data-q="sheikh el mahshi main courses"><b>Sheikh el Mahshi</b> — Main Courses · Modern: neat individual rolls, tomato or lemon emulsion, herb oil finish</li><li data-q="dawood basha main courses"><b>Dawood Basha</b> — Main Courses · Modern professional plating: clean composed plate, herb oil, crisp garnish, micro herbs</li><li data-q="kafta bi tahini main courses"><b>Kafta bi Tahini</b> — Main Courses · Modern: kafta cigar / lollipop style, tahini or tomato glaze, micro parsley</li><li data-q="kafta bi batata main courses"><b>Kafta bi Batata</b> — Main Courses · Modern: kafta cigar / lollipop style, tahini or tomato glaze, micro parsley</li><li data-q="mloukhieh bi djej main courses"><b>Mloukhieh bi Djej</b> — Main Courses · Modern: green velvet sauce, chicken roulade, crispy garlic, lemon pearls</li><li data-q="bamieh bi lahme main courses"><b>Bamieh bi Lahme</b> — Main Courses · Modern: okra, spiced tomato velvet, coriander oil, crispy shallot</li><li data-q="loubieh bi lahme main courses"><b>Loubieh bi Lahme</b> — Main Courses · Modern: green bean ribbons, tomato concasse, herb oil, crispy garlic</li><li data-q="fasolia bi lahme main courses"><b>Fasolia bi Lahme</b> — Main Courses · Modern professional plating: clean composed plate, herb oil, crisp garnish, micro herbs</li><li data-q="bazella bi riz main courses"><b>Bazella bi Riz</b> — Main Courses · Modern professional plating: clean composed plate, herb oil, crisp garnish, micro herbs</li><li data-q="mjadara main courses"><b>Mjadara</b> — Main Courses · Modern: lentil-rice timbale, crispy onion nest, yogurt quenelle, herb salad</li><li data-q="lahme bi ajeen main courses"><b>Lahme bi Ajeen</b> — Main Courses · Modern: thin crisp flatbread, pomegranate glaze, pine nuts, rocket leaves</li></ol></div></div></section>
+
+<section class="band" id="pos"><div class="in">
+<div class="sechead"><div><p class="eyebrow">POS connection</p><h2>Connect your POS. Sales do the maths.</h2></div><p>Connect the POS you already use — for example Omega or Foodics — by API where available, or by easy Excel/CSV import. Sales and revenue flow in, ingredients are deducted from recipes, and variance, wastage, comps and losses are calculated automatically.</p></div>
+<div class="qlgrid">
+<div class="qlcard"><h3>Omega</h3><p>Priority connection for Lebanon. API/export setup with QL.</p><button type="button" onclick="alert('POS connection is set up with QL after subscription.')">Connect Omega</button></div>
+<div class="qlcard"><h3>Foodics &amp; others</h3><p>API where available, otherwise daily sales import.</p><button type="button" onclick="alert('POS connection is set up with QL after subscription.')">Connect POS</button></div>
+<div class="qlcard"><h3>Excel / CSV import</h3><p>Upload a sales sheet and map each POS item to a recipe once.</p><label>Sales file<input type="file" accept=".csv,.xlsx,.xls"></label></div>
+</div></div></section>
+
+<section class="band" id="subscribe" style="background:var(--soft)"><div class="in">
+<div class="sechead"><div><p class="eyebrow">Subscribe</p><h2>Monthly or yearly, in USD.</h2></div><p>Try the free demo first. If you like it, subscribe and your own workspace starts empty, ready for you to fill with your items and recipes.</p></div>
+<div class="qlgrid">
+<form class="qlcard qlform" id="fSubscribe">
+<h3>Your details</h3>
+<label>Your name<input name="name" required autocomplete="name"></label>
+<label>Business / restaurant name<input name="business" required autocomplete="organization"></label>
+<label>Phone<input name="phone" required type="tel" autocomplete="tel"></label>
+<label>Email<input name="email" required type="email" autocomplete="email"></label>
+<label>Subscription<select name="period"><option>Monthly subscription (USD)</option><option>Yearly subscription (USD)</option></select></label>
+<label>Payment method<select name="payment"><option>Bank transfer</option><option>Wish Money</option></select></label>
+<button type="submit">Send subscription request</button>
+<p id="subMsg" aria-live="polite"></p>
+</form>
+<div class="qlcard"><h3>Payment process</h3>
+<p>1. Send the form. 2. Pay by bank transfer or Wish Money. 3. Send us the payment confirmation. 4. We activate your subscription.</p>
+<div class="blank"><b>Wish Money</b><br>Phone number to transfer to: ____</div>
+<div class="blank"><b>Bank transfer</b><br>Bank name: ____<br>Account name: ____<br>Account number / IBAN: ____<br>Card / transfer details: ____</div>
+<p>Subscription price (USD): ____ / month · ____ / year</p>
+</div>
+<div class="qlcard"><h3>Free demo trial</h3><p>The demo shows <b>one sample example</b> so you understand every screen. Your real customer workspace is separate and starts <b>empty</b> — you add your own items, prices and recipes yourself.</p><div class="bigbtns"><a class="btn" href="#signup">Try free demo</a><a class="btn line" href="#consulting">Ask about consulting</a></div></div>
+</div></div></section>
 
 <section class="band">
  <div class="in" style="max-width:900px">
@@ -433,7 +466,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 <footer class="site">
  <div class="in">
   <div><a class="logo" href="#home" style="padding:0;margin-bottom:14px"><svg width="34" height="34"><use href="#mark"/></svg><span style="color:var(--ink)">QL Costing<small>by QL Hospitality Group</small></span></a><p style="max-width:34ch">Restaurant and kitchen consulting, and the costing system behind it. Qatar and Lebanon.</p></div>
-  <div><h4>Product</h4><a href="#modules" data-scroll>Modules</a><a href="#pricing" data-scroll>Pricing</a><a href="#request-demo">Request a demo</a></div>
+  <div><h4>Product</h4><a href="#modules" data-scroll>Modules</a><a href="#request-demo">Request a demo</a></div>
   <div><h4>Account</h4><a href="#login">Log in</a><a href="#signup">Start a free trial</a></div>
   <div><h4>Company</h4><a href="https://hospitalityql.com">hospitalityql.com</a><a href="#about" data-scroll>About QL</a><a href="#consulting" data-scroll>Consulting</a></div>
  </div>
@@ -483,16 +516,16 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 <div id="v-signup" class="auth" hidden>
  <div class="art">
   <a class="logo" href="#home"><svg width="36" height="36"><use href="#mark"/></svg><span>QL Costing<small>by QL Hospitality Group</small></span></a>
-  <div style="position:relative;z-index:1"><h2>Your kitchen, costed to the gram.</h2><p>14 days free. No card needed to start. Your workspace opens with a sample menu so you can see every screen working.</p></div>
+  <div style="position:relative;z-index:1"><h2>Your kitchen, costed to the gram.</h2><p>Free demo trial. The demo shows one sample example. Your own customer workspace starts empty, ready for your items and recipes.</p></div>
   <ol id="flowB"></ol>
  </div>
  <div class="form"><div>
   <a class="back" href="#home">← Back to the site</a>
   <h1>Create your account</h1>
-  <p class="sub">Start your free trial workspace.</p>
+  <p class="sub">Start your free demo, then subscribe monthly or yearly in USD.</p>
   <form id="fUp" novalidate>
    <div class="two"><label>Full name<input id="uName" autocomplete="name"></label><label>Restaurant<input id="uCo" autocomplete="organization"></label></div>
-   <label>Work email<input id="uEmail" type="email" autocomplete="email"></label>
+   <label>Phone<input id="uPhone" type="tel" autocomplete="tel"></label><label>Work email<input id="uEmail" type="email" autocomplete="email"></label>
    <label>Password <small>at least 8 characters</small><input id="uPass" type="password" autocomplete="new-password"></label>
    <p class="err" id="uErr" aria-live="polite"></p>
    <button type="submit">Create workspace</button>
@@ -542,7 +575,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
  </aside>
  <div>
   <div class="mtop"><button class="ghost" id="menuBtn" aria-label="Open menu">Menu</button><b id="mTitle">Dashboard</b></div>
-  <div class="trial"><span>Trial workspace: <b id="trialDays">14 days left</b></span><span style="color:var(--onm)">Sample data · changes stay in this browser</span><a href="#app-billing">Choose a plan</a></div>
+  <div class="trial"><span>Trial workspace: <b id="trialDays">14 days left</b></span><span style="color:var(--onm)">Sample data · changes stay in this browser</span><a href="#app-billing">Subscribe</a></div>
   <main class="wsmain">
 
    <section id="w-dashboard">
@@ -558,11 +591,11 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
    <section id="w-items" hidden>
     <div class="hd"><div><h1>Items</h1><p>One row per purchased item. Edit a price or pack weight and every recipe updates.</p></div></div>
     <div class="row" style="margin:0"><label>Search<input id="q" placeholder="Name, supplier or category"></label></div>
-    <div class="tbl"><table class="stack" id="itemsT"></table></div>
+    <p style="margin:12px 0"><button type="button" onclick="qlExportCSV()">Export to Excel (CSV)</button></p><div class="tbl"><table class="stack" id="itemsT"></table></div>
     <div class="panel" style="margin-top:18px"><h3>Add an item</h3>
      <div class="row" style="margin:0">
       <label>Item<input id="niName"></label><label>Supplier<input id="niSup"></label><label>Category<select id="niCat"></select></label>
-      <label>Price (QAR)<input id="niPrice" type="number" step="0.01" inputmode="decimal"></label><label>Pack weight (g)<input id="niQty" type="number" inputmode="numeric"></label>
+      <label>Price (USD)<input id="niPrice" type="number" step="0.01" inputmode="decimal"></label><label>Pack weight (g)<input id="niQty" type="number" inputmode="numeric"></label>
       <button id="niAdd">Add item</button>
      </div>
     </div>
@@ -594,7 +627,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
     <div class="hd"><div><h1>Main recipes</h1><p>Pick a dish, set its selling price and target food cost.</p></div></div>
     <div class="row" style="margin:0">
      <label>Dish<select id="mSel"></select></label>
-     <label>Selling price (QAR)<input id="mPrice" type="number" step="1" inputmode="decimal"></label>
+     <label>Selling price (USD)<input id="mPrice" type="number" step="1" inputmode="decimal"></label>
      <label>Target food cost %<input id="mTarget" type="number" step="1" inputmode="decimal"></label>
     </div>
     <div class="figs" id="mOut"></div>
@@ -604,7 +637,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
    </section>
 
    <section id="w-billing" hidden>
-    <div class="hd"><div><h1>Plan and billing</h1><p>Your trial keeps every recipe you add. Pick a plan to keep the workspace active after the trial.</p></div></div>
+    <div class="hd"><div><h1>Plan and billing</h1><p>Your trial keeps every recipe you add. Subscribe monthly or yearly in USD to keep the workspace active after the trial.</p></div></div>
     <div class="figs" id="billFigs"></div>
     <div class="bill" id="billPlans"></div>
     <p class="note">Payment is not connected in this preview. In the live system this opens a secure checkout, and invoices appear here.</p>
@@ -707,22 +740,15 @@ const MODS=[
  ['i-chart','Sales and P&L','Daily sales and a cost of sales view per outlet, month by month.','Coming next']
 ];
 $('mods').innerHTML=MODS.map(([i,t,d,s])=>`<div class="mod">${ico(i,30)}<h3>${t}${s?`<span class="tag">${s}</span>`:''}</h3><p>${d}</p></div>`).join('');
-const STEPS=[['Request','Send a short form about your kitchen.'],['Walkthrough','A 30-minute demo with the QL team.'],['Invitation','You get an email link to set up your account.'],['Trial','14 days in a workspace with sample data, or yours.'],['Plan','Pick a plan and keep everything you built.']];
+const STEPS=[['Request','Send a short form about your kitchen.'],['Walkthrough','A 30-minute demo with the QL team.'],['Invitation','You get an email link to set up your account.'],['Trial','14 days in a workspace with sample data, or yours.'],['Subscribe','Subscribe monthly or yearly in USD and keep everything you built.']];
 $('steps').innerHTML=STEPS.map(([t,d])=>`<div class="step"><b>${t}</b><p>${d}</p></div>`).join('');
 const flow=on=>STEPS.map(([t,d],i)=>`<li class="${i===on?'on':''}"><i>${i+1}</i><span><b style="font-weight:600">${t}.</b> ${d}</span></li>`).join('');
 $('flowA').innerHTML=flow(0);$('flowB').innerHTML=flow(3);
-const PLANS=[
- ['Kitchen','790','For a single restaurant getting its costing in order.',['1 outlet, 3 users','Items, yield tests, sub recipes and dishes','Excel import of your items','Email support'],0],
- ['Group','1,490','For operators running a few outlets on one menu base.',['Up to 5 outlets, 10 users','Everything in Kitchen','Shared central recipes across outlets','Onboarding session with QL'],1],
- ['Enterprise','Custom','For central kitchens, hotels and larger groups.',['Unlimited outlets and users','Everything in Group','Purchasing and inventory as released','A QL consultant on your account'],0]
-];
-const planHtml=(btn)=>PLANS.map(([n,p,d,f,pk])=>`<div class="plan${pk?' pick':''}"><h3>${n}</h3><div class="pr">${p==='Custom'?'Custom':'QAR '+p}${p==='Custom'?'':' <small>/ outlet / month</small>'}</div><p class="pm">${d}</p><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul>${btn(n,pk)}</div>`).join('');
-$('plans').innerHTML=planHtml((n,pk)=>n==='Enterprise'?`<a class="btn line" href="#request-demo">Talk to us</a>`:`<a class="btn${pk?' light':''}" href="#signup">Start free trial</a>`);
 const FAQ=[
  ['Can I bring my existing Excel costing sheets?','Yes. Send us your items and recipes in Excel and we load them into your workspace during onboarding, so you start with your own menu, not a blank screen.'],
- ['Does it work in Qatari riyals?','Every workspace has its own currency. Qatari riyals are the default; Lebanese and other regional clients can set their own.'],
+ ['What currency does it use?','Every workspace has its own currency. Prices and subscriptions are in US dollars (USD).'],
  ['Who can see our recipes?','Only the people you invite to your workspace. Each restaurant\'s data is kept separate, and you choose who can edit and who can only view.'],
- ['What happens when the trial ends?','The workspace becomes read-only until you pick a plan. Nothing is deleted, and everything is back the moment you subscribe.'],
+ ['What happens when the trial ends?','The workspace becomes read-only until you subscribe. Nothing is deleted, and everything is back the moment you subscribe.'],
  ['Is there an Arabic version?','The system is in English first. Arabic is planned; tell us in your demo request if you need it.']
 ];
 $('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
@@ -732,8 +758,8 @@ const SVC=[['Kitchen design and layout','Flow, equipment and stations planned ar
 $('svc').innerHTML=SVC.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('');
 const TOUR=[
  ['Dashboard','dashboard','Menu at a glance','Food cost against target for every dish, and the ingredients that drive cost across the menu.',()=>`<h3 style="margin-bottom:14px">${esc(headline())}</h3><div class="kpis">${kpiHtml()}</div><div class="bars" id="tB" style="margin-top:18px"></div>`,()=>bars($('tB'),fcRows(),fcMax(),pct)],
- ['Items','items','Every purchase, priced to the gram','Supplier, pack size and price in one list. Yield turns the purchase cost into the prepared cost.',()=>`<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Supplier</th><th class="n">Price (QAR)</th><th class="n">Yield</th><th class="n">Prepared / g</th></tr></thead><tbody>${S.items.slice(0,7).map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.sup)}</td><td class="n">${q2(i.price)}</td><td class="n">${Math.round(i.y*100)}%</td><td class="n">${epG(i).toFixed(4)}</td></tr>`).join('')}</tbody></table></div>`],
- ['Recipes','recipes','Plate cost and margin per dish','Ingredients and sub recipes per portion, with food cost, gross profit and the price that meets your target.',()=>{const m=S.mains[1]||S.mains[0];if(!m)return'';const c=dishCost(m),f=c/m.price,ok=f<=m.target/100;return `<h3>${esc(m.name)}</h3><div class="figs">${figs([[q2(c),'Plate cost, QAR'],[`<span class="${ok?'ok':'no'}">${pct(f)}</span>`,'Food cost'],[q2(m.price-c),'Gross profit, QAR'],[q2(c/(m.target/100)),`Price at ${m.target}%`]])}</div><div class="scroll" style="margin-top:16px"><table><thead><tr><th>Ingredient</th><th class="n">Qty (g)</th><th class="n">Cost (QAR)</th></tr></thead><tbody>${m.lines.map(([r,q])=>`<tr><td>${esc(refName(r))}</td><td class="n">${q}</td><td class="n">${q2(q*refG(r))}</td></tr>`).join('')}</tbody></table></div>`}],
+ ['Items','items','Every purchase, priced to the gram','Supplier, pack size and price in one list. Yield turns the purchase cost into the prepared cost.',()=>`<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Supplier</th><th class="n">Price (USD)</th><th class="n">Yield</th><th class="n">Prepared / g</th></tr></thead><tbody>${S.items.slice(0,7).map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.sup)}</td><td class="n">${q2(i.price)}</td><td class="n">${Math.round(i.y*100)}%</td><td class="n">${epG(i).toFixed(4)}</td></tr>`).join('')}</tbody></table></div>`],
+ ['Recipes','recipes','Plate cost and margin per dish','Ingredients and sub recipes per portion, with food cost, gross profit and the price that meets your target.',()=>{const m=S.mains[1]||S.mains[0];if(!m)return'';const c=dishCost(m),f=c/m.price,ok=f<=m.target/100;return `<h3>${esc(m.name)}</h3><div class="figs">${figs([[q2(c),'Plate cost, USD'],[`<span class="${ok?'ok':'no'}">${pct(f)}</span>`,'Food cost'],[q2(m.price-c),'Gross profit, USD'],[q2(c/(m.target/100)),`Price at ${m.target}%`]])}</div><div class="scroll" style="margin-top:16px"><table><thead><tr><th>Ingredient</th><th class="n">Qty (g)</th><th class="n">Cost (USD)</th></tr></thead><tbody>${m.lines.map(([r,q])=>`<tr><td>${esc(refName(r))}</td><td class="n">${q}</td><td class="n">${q2(q*refG(r))}</td></tr>`).join('')}</tbody></table></div>`}],
  ['Yield tests','yield','Waste you can see','Before and after prep weights for each item, saved as tests, so prepared cost stays honest.',()=>`<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Test</th><th class="n">Before (g)</th><th class="n">After (g)</th><th class="n">Yield</th></tr></thead><tbody>${S.yields.map(t=>`<tr><td>${esc(item(t.code)?.name||t.code)}</td><td>${esc(t.d||'')}</td><td class="n">${t.ap}</td><td class="n">${t.ep}</td><td class="n">${pct(t.ep/t.ap)}</td></tr>`).join('')}</tbody></table></div>`]
 ];
 let tourI=0;
@@ -757,8 +783,8 @@ function marketing(){
  if(!m)return;
  const c=dishCost(m),f=c/m.price,ok=f<=m.target/100;
  $('rcName').textContent=m.name;
- $('rcFig').innerHTML=[[q2(c),'Plate cost, QAR'],[`<span class="${ok?'ok':'no'}">${pct(f)}</span>`,'Food cost'],[q2(m.price),'Selling price'],[q2(c/(m.target/100)),`Price at ${m.target}%`]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
- $('rcT').innerHTML='<thead><tr><th>Ingredient</th><th class="n">Qty (g)</th><th class="n">Cost (QAR)</th></tr></thead><tbody>'+m.lines.map(([r,q])=>`<tr><td>${esc(refName(r))}${r[0]==='S'?' <span class="tag" style="margin:0 0 0 6px;vertical-align:1px">sub</span>':''}</td><td class="n">${q}</td><td class="n">${q2(q*refG(r))}</td></tr>`).join('')+'</tbody>';
+ $('rcFig').innerHTML=[[q2(c),'Plate cost, USD'],[`<span class="${ok?'ok':'no'}">${pct(f)}</span>`,'Food cost'],[q2(m.price),'Selling price'],[q2(c/(m.target/100)),`Price at ${m.target}%`]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+ $('rcT').innerHTML='<thead><tr><th>Ingredient</th><th class="n">Qty (g)</th><th class="n">Cost (USD)</th></tr></thead><tbody>'+m.lines.map(([r,q])=>`<tr><td>${esc(refName(r))}${r[0]==='S'?' <span class="tag" style="margin:0 0 0 6px;vertical-align:1px">sub</span>':''}</td><td class="n">${q}</td><td class="n">${q2(q*refG(r))}</td></tr>`).join('')+'</tbody>';
 }
 
 /* ---------- workspace views ---------- */
@@ -775,9 +801,9 @@ function dash(){
 function items(){
  const f=($('q').value||'').toLowerCase();
  const rows=S.items.filter(i=>!f||[i.name,i.sup,i.cat,i.code].join(' ').toLowerCase().includes(f));
- $('itemsT').innerHTML=`<thead><tr><th>Code</th><th>Item</th><th>Supplier</th><th>Category</th><th class="n">Price (QAR)</th><th class="n">Pack (g)</th><th class="n">Cost / g</th><th class="n">Yield</th><th class="n">Prepared / g</th></tr></thead><tbody>`+
+ $('itemsT').innerHTML=`<thead><tr><th>Code</th><th>Item</th><th>Supplier</th><th>Category</th><th class="n">Price (USD)</th><th class="n">Pack (g)</th><th class="n">Cost / g</th><th class="n">Yield</th><th class="n">Prepared / g</th></tr></thead><tbody>`+
  rows.map(i=>`<tr><td>${esc(i.code)}</td><td>${esc(i.name)}</td><td>${esc(i.sup)}</td><td>${esc(i.cat)}</td><td class="n"><input type="number" step="0.01" inputmode="decimal" aria-label="Price of ${esc(i.name)}" data-code="${esc(i.code)}" data-f="price" value="${i.price}"></td><td class="n"><input type="number" inputmode="numeric" aria-label="Pack weight of ${esc(i.name)}" data-code="${esc(i.code)}" data-f="qty" value="${i.qty}"></td><td class="n">${apG(i).toFixed(4)}</td><td class="n">${Math.round(i.y*100)}%</td><td class="n">${epG(i).toFixed(4)}</td></tr>`).join('')+'</tbody>';
- $('niCat').innerHTML=[...new Set(S.items.map(i=>i.cat))].sort().map(c=>`<option>${esc(c)}</option>`).join('');
+ $('niCat').innerHTML=[...new Set([...S.items.map(i=>i.cat),'Meat','Seafood','Vegetables','Fruit','Herbs','Dairy','Dry store','Other'])].sort().map(c=>`<option>${esc(c)}</option>`).join('');
 }
 function opts(sel,exclude){
  sel.innerHTML='<optgroup label="Items">'+S.items.map(i=>`<option value="I:${esc(i.code)}">${esc(i.name)}</option>`).join('')+'</optgroup><optgroup label="Sub recipes">'+S.subs.filter(s=>s.name!==exclude).map(s=>`<option value="S:${esc(s.name)}">${esc(s.name)}</option>`).join('')+'</optgroup>';
@@ -793,40 +819,40 @@ function yieldV(){
 }
 let curSub=S.subs[0]?.name,curMain=S.mains[0]?.name;
 function lineTable(el,lines,total,kind){
- el.innerHTML=`<thead><tr><th>Ingredient</th><th class="n">Qty (g)</th><th class="n">Cost / g</th><th class="n">Line cost (QAR)</th><th class="n">Share</th><th></th></tr></thead><tbody>`+
+ el.innerHTML=`<thead><tr><th>Ingredient</th><th class="n">Qty (g)</th><th class="n">Cost / g</th><th class="n">Line cost (USD)</th><th class="n">Share</th><th></th></tr></thead><tbody>`+
  lines.map(([r,q],ix)=>{const c=q*refG(r);return `<tr><td>${esc(refName(r))}${r[0]==='S'?' <span class="tag" style="margin:0 0 0 6px;vertical-align:1px">sub</span>':''}</td><td class="n"><input type="number" inputmode="numeric" aria-label="Quantity of ${esc(refName(r))}" data-k="${kind}" data-ix="${ix}" value="${q}"></td><td class="n">${refG(r).toFixed(4)}</td><td class="n">${q2(c)}</td><td class="n">${pct(c/(total||1))}</td><td><button class="x" data-del="${kind}" data-ix="${ix}" aria-label="Remove ${esc(refName(r))}">Remove</button></td></tr>`}).join('')+
  `<tr class="tot"><td>Total</td><td class="n">${lines.reduce((t,[,q])=>t+q,0)}</td><td></td><td class="n">${q2(total)}</td><td></td><td></td></tr></tbody>`;
 }
 function subsV(){
  const sel=$('sSel');sel.innerHTML=S.subs.map(s=>`<option>${esc(s.name)}</option>`).join('');
  if(!sub(curSub))curSub=S.subs[0]?.name;sel.value=curSub;
- const s=sub(curSub);if(!s)return;
+ const s=sub(curSub);if(!s){$('sOut').innerHTML='<p>No sub recipes yet. Add items first, then create a sub recipe.</p>';$('subT').innerHTML='';opts($('sAddRef'));return}
  if(document.activeElement!==$('sYield'))$('sYield').value=s.yield||'';
  const tot=subCost(s);
- $('sOut').innerHTML=figs([[q2(tot),'Batch cost, QAR'],[subRaw(s)+' g','Raw weight'],[(s.yield||subRaw(s))+' g','Cooked yield'],[q2(subKg(s)),'Cost per kg cooked, QAR']]);
+ $('sOut').innerHTML=figs([[q2(tot),'Batch cost, USD'],[subRaw(s)+' g','Raw weight'],[(s.yield||subRaw(s))+' g','Cooked yield'],[q2(subKg(s)),'Cost per kg cooked, USD']]);
  lineTable($('subT'),s.lines,tot,'s');opts($('sAddRef'),s.name);
 }
 function mainsV(){
  const sel=$('mSel');sel.innerHTML=S.mains.map(m=>`<option>${esc(m.name)}</option>`).join('');
  if(!S.mains.find(m=>m.name===curMain))curMain=S.mains[0]?.name;sel.value=curMain;
- const m=S.mains.find(x=>x.name===curMain);if(!m)return;
+ const m=S.mains.find(x=>x.name===curMain);if(!m){$('mOut').innerHTML='<p>No dishes yet. Create your first dish below.</p>';$('mainT').innerHTML='';opts($('mAddRef'));return}
  if(document.activeElement!==$('mPrice'))$('mPrice').value=m.price;
  if(document.activeElement!==$('mTarget'))$('mTarget').value=m.target;
  const c=dishCost(m),f=c/m.price,ok=f<=m.target/100;
- $('mOut').innerHTML=figs([[q2(c),'Plate cost, QAR'],[`<span class="${ok?'ok':'no'}">${pct(f)}</span>`,ok?'Food cost, within target':'Food cost, above target'],[q2(c/(m.target/100)),`Suggested price at ${m.target}%`],[q2(m.price-c),'Gross profit per plate, QAR']]);
+ $('mOut').innerHTML=figs([[q2(c),'Plate cost, USD'],[`<span class="${ok?'ok':'no'}">${pct(f)}</span>`,ok?'Food cost, within target':'Food cost, above target'],[q2(c/(m.target/100)),`Suggested price at ${m.target}%`],[q2(m.price-c),'Gross profit per plate, USD']]);
  lineTable($('mainT'),m.lines,c,'m');opts($('mAddRef'));
 }
 function billing(){
  const d=trialLeft();
  $('billFigs').innerHTML=figs([['Trial','Current plan'],[d+(d===1?' day':' days'),'Left in trial'],[S.items.length+' items','In your workspace'],[S.mains.length+' dishes','Costed so far']]);
- $('billPlans').innerHTML=planHtml((n,pk)=>n==='Enterprise'?`<a class="btn line" href="#request-demo">Talk to us</a>`:`<button class="${pk?'btn light':''}" data-plan="${n}">Choose ${n}</button>`);
+ $('billPlans').innerHTML='<div class="qlcard"><h3>Monthly subscription</h3><p>Price: ____ USD / month</p><a class="btn" href="#subscribe">Subscribe monthly</a></div><div class="qlcard"><h3>Yearly subscription</h3><p>Price: ____ USD / year</p><a class="btn" href="#subscribe">Subscribe yearly</a></div><div class="qlcard"><h3>Pay by</h3><p>Bank transfer or Wish Money. Details are on the Subscribe section.</p></div>';
 }
 function trialLeft(){if(!U?.start)return 14;const days=Math.floor((Date.now()-U.start)/864e5);return Math.max(0,14-days)}
 
 /* ---------- routing ---------- */
 const PAGES=['home','request-demo','signup','login'];
 const WS={'app-dashboard':['dashboard',dash,'Dashboard'],'app-items':['items',items,'Items'],'app-yield':['yield',yieldV,'Yield tests'],'app-subs':['subs',subsV,'Sub recipes'],'app-recipes':['recipes',mainsV,'Main recipes'],'app-billing':['billing',billing,'Plan and billing']};
-const SECTIONS=['platform','modules','tour','how','pricing','about','consulting'];
+const SECTIONS=['platform','modules','tour','how','about','consulting','recipe-books','pos','subscribe'];
 let curWs='app-dashboard';
 function route(){
  let h=location.hash.slice(1)||'home';
@@ -889,7 +915,7 @@ $('fUp').addEventListener('submit',e=>{
  if(!n||!okMail(m)){$('uErr').textContent='Please add your name and a valid email.';return}
  if(p.length<8){$('uErr').textContent='The password needs at least 8 characters.';return}
  $('uErr').textContent='';
- U={name:n,co:c||'My kitchen',email:m,start:Date.now()};store(UKEY,U);
+ U={name:n,co:c||'My kitchen',email:m,phone:$('uPhone').value.trim(),start:Date.now()};store(UKEY,U);S={items:[],yields:[],subs:[],mains:[]};curSub=undefined;curMain=undefined;save();
  e.target.reset();location.hash='app-dashboard';toast('Workspace created. Welcome to QL Costing.');
 });
 $('fIn').addEventListener('submit',e=>{
@@ -925,13 +951,14 @@ $('sAdd').addEventListener('click',()=>{const q=+$('sAddQty').value;if(q>0){sub(
 $('mAdd').addEventListener('click',()=>{const q=+$('mAddQty').value;if(q>0){S.mains.find(x=>x.name===curMain).lines.push([$('mAddRef').value,q]);$('mAddQty').value='';redraw()}});
 $('mNewBtn').addEventListener('click',()=>{const n=$('mNew').value.trim();if(!n||S.mains.find(m=>m.name===n))return;S.mains.push({name:n,price:60,target:28,lines:[]});curMain=n;$('mNew').value='';redraw()});
 $('reset').addEventListener('click',()=>{S=clone(SEED);curSub=S.subs[0].name;curMain=S.mains[0].name;redraw();toast('Sample data restored.')});
-$('billPlans').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(b)toast('Checkout for '+b.dataset.plan+' opens here in the live system.')});
-addEventListener('claude:export',e=>e.detail.setRows('#itemsT',S.items.map(i=>({Code:i.code,Item:i.name,Supplier:i.sup,Category:i.cat,'Price (QAR)':i.price,'Pack (g)':i.qty,'Yield %':Math.round(i.y*100)}))));
 
+addEventListener('claude:export',e=>e.detail.setRows('#itemsT',S.items.map(i=>({Code:i.code,Item:i.name,Supplier:i.sup,Category:i.cat,'Price (USD)':i.price,'Pack (g)':i.qty,'Yield %':Math.round(i.y*100)}))));
+
+const fs=$('fSubscribe');if(fs)fs.addEventListener('submit',e=>{e.preventDefault();$('subMsg').textContent='Thank you. Your subscription request is ready — payment activation is completed with QL by bank transfer or Wish Money.';e.target.reset()});
 route();
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#fDemo input,#fDemo textarea,#fDemo select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
-</body>
+<script>function qlExportCSV(){var t=document.getElementById('itemsT');if(!t)return;var rows=[].map.call(t.rows,function(r){return[].map.call(r.cells,function(c){return '"'+c.innerText.replace(/"/g,'""')+'"'}).join(',')}).join('\n');var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows],{type:'text/csv'}));a.download='ql-items.csv';a.click()}</script></body>
 </html>
 <script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="b235cb0a-780e-471d-8804-11b290298cc7" data-app-host="app.netlify.com" data-account-tier="free"></script>
