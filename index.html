@@ -394,7 +394,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
   <div><h4>Account</h4><a href="#login">Log in</a><a href="#signup">Start a free trial</a></div>
   <div><h4>Company</h4><a href="https://hospitalityql.com">hospitalityql.com</a><a href="#about" data-scroll>About QL</a></div>
  </div>
- <div class="in base"><span>© <span id="yr"></span> QL Hospitality Group</span><span>Preview build · forms here do not send anything yet</span></div>
+ <div class="in base"><span>© <span id="yr"></span> QL Hospitality Group</span><span>hospitalityql.com</span></div>
 </footer>
 </div>
 
@@ -410,25 +410,28 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
   <div id="demoForm">
    <h1>Request a demo</h1>
    <p class="sub">Thirty minutes, on a call or at your kitchen.</p>
-   <form id="fDemo" novalidate>
-    <div class="two"><label>Full name<input id="dName" autocomplete="name" required></label><label>Restaurant or company<input id="dCo" autocomplete="organization" required></label></div>
-    <label>Work email<input id="dEmail" type="email" autocomplete="email" required></label>
-    <div class="two"><label>Country<select id="dCountry"><option>Qatar</option><option>Lebanon</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Other</option></select></label><label>Outlets<select id="dOutlets"><option>1</option><option>2 to 5</option><option>6 to 20</option><option>More than 20</option></select></label></div>
-    <label>Phone or WhatsApp <small>optional</small><input id="dPhone" type="tel" autocomplete="tel"></label>
-    <label>What would you like to see? <small>optional</small><textarea id="dNote" rows="3"></textarea></label>
+   <form id="fDemo" name="demo-request" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
+    <input type="hidden" name="form-name" value="demo-request">
+    <p hidden><label>Leave this empty<input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+    <div class="two"><label>Full name<input id="dName" name="name" autocomplete="name" required></label><label>Restaurant or company<input id="dCo" name="company" autocomplete="organization" required></label></div>
+    <label>Work email<input id="dEmail" name="email" type="email" autocomplete="email" required></label>
+    <div class="two"><label>Country<select id="dCountry" name="country"><option>Qatar</option><option>Lebanon</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Other</option></select></label><label>Outlets<select id="dOutlets" name="outlets"><option>1</option><option>2 to 5</option><option>6 to 20</option><option>More than 20</option></select></label></div>
+    <label>Phone or WhatsApp <small>optional</small><input id="dPhone" name="phone" type="tel" autocomplete="tel"></label>
+    <label>What would you like to see? <small>optional</small><textarea id="dNote" name="message" rows="3"></textarea></label>
     <p class="err" id="dErr" aria-live="polite"></p>
-    <button type="submit">Send request</button>
+    <button type="submit" id="dSend">Send request</button>
    </form>
    <p class="alt">Already invited? <a href="#signup">Create your account</a> · <a href="#login">Log in</a></p>
   </div>
   <div id="demoDone" hidden>
    <h1>Thank you.</h1>
    <p class="sub" id="doneTxt"></p>
-   <p style="font-size:14px;color:var(--mute)">Preview of the invitation email the live system sends:</p>
+   <div id="mailPrev" hidden><p style="font-size:14px;color:var(--mute)">Preview of the invitation email the live system sends:</p>
    <div class="mail">
     <div class="mh"><span>From: QL Costing &lt;hello@hospitalityql.com&gt;</span><span id="mailTo"></span><span>Subject: Your QL Costing workspace is ready</span></div>
     <div class="mb"><p id="mailHi"></p><p>Thank you for your interest in QL Costing. Your trial workspace is ready, with sample data you can explore or clear.</p><p><a class="btn" href="#signup" id="mailBtn">Create your account</a></p><p style="font-size:13px;color:var(--mute)">This link expires in 7 days. Questions? Reply to this email.</p></div>
-   </div>
+   </div></div>
+   <p><a class="btn line" href="#home" style="color:var(--ink)">Back to the site</a></p>
   </div>
  </div></div>
 </div>
@@ -777,7 +780,7 @@ function route(){
   WS[h][1]();scrollTo(0,0);return;
  }
  if(!PAGES.includes(h))h='home';
- show(h);if(h==='home')marketing();
+ show(h);if(h==='home')marketing();if(h==='request-demo'){$('demoForm').hidden=false;$('demoDone').hidden=true}
  scrollTo(0,0);
 }
 function show(v){['home','request-demo','signup','login','app'].forEach(x=>$('v-'+x).hidden=x!==v)}
@@ -787,16 +790,32 @@ let tT;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clear
 
 /* ---------- forms ---------- */
 const okMail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
-$('fDemo').addEventListener('submit',e=>{
+const LIVE=/(^|\.)hospitalityql\.com$|\.netlify\.app$/.test(location.hostname);
+$('fDemo').addEventListener('submit',async e=>{
  e.preventDefault();
- const n=$('dName').value.trim(),c=$('dCo').value.trim(),m=$('dEmail').value.trim();
+ const f=e.target,n=$('dName').value.trim(),c=$('dCo').value.trim(),m=$('dEmail').value.trim();
  if(!n||!c||!okMail(m)){$('dErr').textContent='Please add your name, restaurant and a valid work email.';return}
  $('dErr').textContent='';
- store('ql-site-invite',{name:n,co:c,email:m});
- $('doneTxt').textContent=`We have your request for ${c}. In the live system, the QL team gets it straight away and you receive an email at ${m} within one working day.`;
- $('mailTo').textContent='To: '+m;$('mailHi').textContent='Hello '+n.split(' ')[0]+',';
+ if(LIVE){
+  $('dSend').disabled=true;$('dSend').textContent='Sending…';
+  try{
+   const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});
+   if(!r.ok)throw new Error(r.status);
+  }catch(err){
+   $('dErr').textContent='Sorry, the request did not go through. Please try again in a minute.';
+   $('dSend').disabled=false;$('dSend').textContent='Send request';return;
+  }
+  $('dSend').disabled=false;$('dSend').textContent='Send request';
+  $('doneTxt').textContent=`We have your request for ${c}. The QL team will reply to ${m} within one working day to book your walkthrough.`;
+  $('mailPrev').hidden=true;
+ }else{
+  store('ql-site-invite',{name:n,co:c,email:m});
+  $('doneTxt').textContent=`Preview mode: nothing was sent. On hospitalityql.com this request goes straight to the QL team, and ${m} gets a reply within one working day.`;
+  $('mailTo').textContent='To: '+m;$('mailHi').textContent='Hello '+n.split(' ')[0]+',';
+  $('mailPrev').hidden=false;
+ }
  $('demoForm').hidden=true;$('demoDone').hidden=false;
- e.target.reset();
+ f.reset();
 });
 $('mailBtn').addEventListener('click',()=>{const inv=load('ql-site-invite');if(inv){$('uName').value=inv.name;$('uCo').value=inv.co;$('uEmail').value=inv.email}});
 $('fUp').addEventListener('submit',e=>{
