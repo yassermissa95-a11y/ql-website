@@ -3,8 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>QL Website</title>
+<title>QL Hospitality Group | Restaurant costing software and kitchen consulting</title>
 <meta name="claude:search" content="A website and working preview for QL Costing, a restaurant back-office platform by QL Hospitality Group. Visitors read about recipe costing, yield tests and menu margins, request a demo, sign up or log in, and try a workspace with a dashboard, ingredients, sub recipes, dishes and billing. Deep wine and white styling with a serif headline, similar in purpose to restaurant costing software such as ACE.">
+<meta name="description" content="QL Costing by QL Hospitality Group: recipe costing, yield tests, sub recipes and live food cost for restaurants and central kitchens in Qatar, Lebanon and the region. Request a demo.">
+<meta property="og:title" content="QL Costing by QL Hospitality Group">
+<meta property="og:description" content="The true cost of every plate, before it leaves the pass. Recipe costing and kitchen consulting.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#4d1420">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1' y='1' width='38' height='38' rx='10' fill='%234d1420'/%3E%3Cpath d='M12.5 20a6.5 6.5 0 1 0 11 4.7l2.6 2.6M19 13.5a6.5 6.5 0 0 1 6.5 6.5' fill='none' stroke='%23e8c69a' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M28 13v14h4' fill='none' stroke='%23fbf5f2' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -257,6 +263,25 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 @media(max-width:1000px){.bill{grid-template-columns:minmax(0,1fr)}}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14.5px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:9em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td>input{margin:0;text-align:start}}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tabs button{background:transparent;color:var(--ink);border:1px solid var(--line);min-height:44px}
+.tabs button[aria-selected=true]{background:var(--wine2);color:var(--on);border-color:var(--wine2)}
+.tourwin{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--panel);box-shadow:0 30px 60px -34px rgba(77,20,32,.4)}
+.tourwin .chrome{display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--soft);font-size:12.5px;color:var(--mute)}
+.tourwin .chrome i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.tourwin .chrome em{font-style:normal;margin-inline:auto;background:var(--bg);border:1px solid var(--line);padding:2px 14px;border-radius:6px}
+.tourbody{padding:24px clamp(16px,3vw,32px) 28px;min-height:360px}
+.tourbody .cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px;align-items:start}
+.tourbody .cap>div:first-child p{color:var(--mute);margin-top:10px}
+@media(max-width:820px){.tourbody .cap{grid-template-columns:minmax(0,1fr)}}
+.svc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.svc div{padding:28px 24px 30px 0;border-bottom:1px solid var(--line)}
+.svc div+div{padding-inline-start:24px;border-inline-start:1px solid var(--line)}
+.svc b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:22px;margin-bottom:10px;line-height:1.2}
+.svc p{color:var(--mute);font-size:15.5px}
+@media(max-width:900px){.svc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.svc div{padding:24px 20px!important;border-inline-start:0!important}.svc div:nth-child(odd){border-inline-end:1px solid var(--line)}}
+@media(max-width:560px){.svc{grid-template-columns:minmax(0,1fr)}.svc div{padding-inline:0!important;border-inline-end:0!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -282,7 +307,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
  <div class="in">
   <a class="logo" href="#home"><svg width="36" height="36"><use href="#mark"/></svg><span>QL Costing<small>by QL Hospitality Group</small></span></a>
   <nav class="links" aria-label="Main">
-   <a href="#platform" data-scroll>Platform</a><a href="#modules" data-scroll>Modules</a><a href="#how" data-scroll>How it works</a><a href="#pricing" data-scroll>Pricing</a><a href="#about" data-scroll>About QL</a>
+   <a href="#modules" data-scroll>Modules</a><a href="#tour" data-scroll>Product tour</a><a href="#pricing" data-scroll>Pricing</a><a href="#consulting" data-scroll>Consulting</a>
   </nav>
   <div class="navcta"><a class="t" href="#login">Log in</a><a class="btn" href="#request-demo">Request a demo</a></div>
  </div>
@@ -343,6 +368,17 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
  </div>
 </section>
 
+<section class="band" id="tour">
+ <div class="in">
+  <div class="sechead"><div><p class="eyebrow">Product tour</p><h2>See the screens your team works in.</h2></div><p>Every figure below is worked out live from a sample kitchen, the same way your workspace calculates yours.</p></div>
+  <div class="tabs" role="tablist" aria-label="Product screens" id="tourTabs"></div>
+  <div class="tourwin">
+   <div class="chrome"><i></i><i></i><i></i><em id="tourUrl">app.hospitalityql.com</em></div>
+   <div class="tourbody" id="tourBody" role="tabpanel"></div>
+  </div>
+ </div>
+</section>
+
 <section class="band wine" id="how">
  <div class="in">
   <div class="sechead"><div><p class="eyebrow">How it works</p><h2>From first call to a costed menu.</h2></div><p>Every client starts with a walkthrough from our team, then a trial workspace with sample data, or their own items loaded from Excel.</p></div>
@@ -361,6 +397,14 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
    <p><b>Software.</b> The same costing method we deliver on projects, as a system your team uses every day: chefs keep recipes current, owners see the margins.</p>
    <p><b>People behind it.</b> Clients work directly with the QL partners, not a call centre, from the demo to the first full menu costing.</p>
   </div>
+ </div>
+</section>
+
+<section class="band" id="consulting">
+ <div class="in">
+  <div class="sechead"><div><p class="eyebrow">Consulting</p><h2>Software is half of it. The other half is the kitchen.</h2></div><p>QL Hospitality Group plans, opens and tunes restaurants and central kitchens. Clients can take the system on its own, or with our team alongside.</p></div>
+  <div class="svc" id="svc"></div>
+  <p style="margin-top:36px"><a class="btn" href="#request-demo">Talk to a consultant</a></p>
  </div>
 </section>
 
@@ -392,7 +436,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
   <div><a class="logo" href="#home" style="padding:0;margin-bottom:14px"><svg width="34" height="34"><use href="#mark"/></svg><span style="color:var(--ink)">QL Costing<small>by QL Hospitality Group</small></span></a><p style="max-width:34ch">Restaurant and kitchen consulting, and the costing system behind it. Qatar and Lebanon.</p></div>
   <div><h4>Product</h4><a href="#modules" data-scroll>Modules</a><a href="#pricing" data-scroll>Pricing</a><a href="#request-demo">Request a demo</a></div>
   <div><h4>Account</h4><a href="#login">Log in</a><a href="#signup">Start a free trial</a></div>
-  <div><h4>Company</h4><a href="https://hospitalityql.com">hospitalityql.com</a><a href="#about" data-scroll>About QL</a></div>
+  <div><h4>Company</h4><a href="https://hospitalityql.com">hospitalityql.com</a><a href="#about" data-scroll>About QL</a><a href="#consulting" data-scroll>Consulting</a></div>
  </div>
  <div class="in base"><span>© <span id="yr"></span> QL Hospitality Group</span><span>hospitalityql.com</span></div>
 </footer>
@@ -684,7 +728,29 @@ const FAQ=[
 ];
 $('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
 
+
+const SVC=[['Kitchen design and layout','Flow, equipment and stations planned around your menu and volumes, from concept to handover.'],['Menu engineering','Recipes developed, standardised and costed, with prices set against real margins.'],['Pre-opening and operations','Teams, SOPs, suppliers and systems ready before the first service.'],['Cost control reviews','A look at purchasing, yields, waste and pricing, with the fixes ranked by what they save.']];
+$('svc').innerHTML=SVC.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('');
+const TOUR=[
+ ['Dashboard','dashboard','Menu at a glance','Food cost against target for every dish, and the ingredients that drive cost across the menu.',()=>`<h3 style="margin-bottom:14px">${esc(headline())}</h3><div class="kpis">${kpiHtml()}</div><div class="bars" id="tB" style="margin-top:18px"></div>`,()=>bars($('tB'),fcRows(),fcMax(),pct)],
+ ['Items','items','Every purchase, priced to the gram','Supplier, pack size and price in one list. Yield turns the purchase cost into the prepared cost.',()=>`<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Supplier</th><th class="n">Price (QAR)</th><th class="n">Yield</th><th class="n">Prepared / g</th></tr></thead><tbody>${S.items.slice(0,7).map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.sup)}</td><td class="n">${q2(i.price)}</td><td class="n">${Math.round(i.y*100)}%</td><td class="n">${epG(i).toFixed(4)}</td></tr>`).join('')}</tbody></table></div>`],
+ ['Recipes','recipes','Plate cost and margin per dish','Ingredients and sub recipes per portion, with food cost, gross profit and the price that meets your target.',()=>{const m=S.mains[1]||S.mains[0];if(!m)return'';const c=dishCost(m),f=c/m.price,ok=f<=m.target/100;return `<h3>${esc(m.name)}</h3><div class="figs">${figs([[q2(c),'Plate cost, QAR'],[`<span class="${ok?'ok':'no'}">${pct(f)}</span>`,'Food cost'],[q2(m.price-c),'Gross profit, QAR'],[q2(c/(m.target/100)),`Price at ${m.target}%`]])}</div><div class="scroll" style="margin-top:16px"><table><thead><tr><th>Ingredient</th><th class="n">Qty (g)</th><th class="n">Cost (QAR)</th></tr></thead><tbody>${m.lines.map(([r,q])=>`<tr><td>${esc(refName(r))}</td><td class="n">${q}</td><td class="n">${q2(q*refG(r))}</td></tr>`).join('')}</tbody></table></div>`}],
+ ['Yield tests','yield','Waste you can see','Before and after prep weights for each item, saved as tests, so prepared cost stays honest.',()=>`<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Test</th><th class="n">Before (g)</th><th class="n">After (g)</th><th class="n">Yield</th></tr></thead><tbody>${S.yields.map(t=>`<tr><td>${esc(item(t.code)?.name||t.code)}</td><td>${esc(t.d||'')}</td><td class="n">${t.ap}</td><td class="n">${t.ep}</td><td class="n">${pct(t.ep/t.ap)}</td></tr>`).join('')}</tbody></table></div>`]
+];
+let tourI=0;
+function tour(){
+ $('tourTabs').innerHTML=TOUR.map(([n],i)=>`<button role="tab" id="tt${i}" aria-selected="${i===tourI}" tabindex="${i===tourI?0:-1}" data-t="${i}">${n}</button>`).join('');
+ const [,u,t,d,html,after]=TOUR[tourI];
+ $('tourUrl').textContent='app.hospitalityql.com/'+u;
+ $('tourBody').innerHTML=`<div class="cap"><div><h3>${t}</h3><p>${d}</p></div><div>${html()}</div></div>`;
+ $('tourBody').setAttribute('aria-labelledby','tt'+tourI);
+ after&&after();
+}
+$('tourTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tourI=+b.dataset.t;tour();$('tt'+tourI).focus()}});
+$('tourTabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;tourI=(tourI+(e.key==='ArrowRight'?1:TOUR.length-1))%TOUR.length;tour();$('tt'+tourI).focus()});
+
 function marketing(){
+ tour();
  $('heroTitle').textContent=headline();
  $('heroKpis').innerHTML=kpiHtml();
  bars($('heroBars'),fcRows().slice(0,4),fcMax(),pct);
@@ -761,7 +827,7 @@ function trialLeft(){if(!U?.start)return 14;const days=Math.floor((Date.now()-U.
 /* ---------- routing ---------- */
 const PAGES=['home','request-demo','signup','login'];
 const WS={'app-dashboard':['dashboard',dash,'Dashboard'],'app-items':['items',items,'Items'],'app-yield':['yield',yieldV,'Yield tests'],'app-subs':['subs',subsV,'Sub recipes'],'app-recipes':['recipes',mainsV,'Main recipes'],'app-billing':['billing',billing,'Plan and billing']};
-const SECTIONS=['platform','modules','how','pricing','about'];
+const SECTIONS=['platform','modules','tour','how','pricing','about','consulting'];
 let curWs='app-dashboard';
 function route(){
  let h=location.hash.slice(1)||'home';
