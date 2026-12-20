@@ -1,3 +1,13 @@
+# Static site: no build step. Netlify serves this folder as is.
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/system"
+  to = "/"
+  status = 301
+  force = true
+
 [[redirects]]
   from = "/system/*"
   to = "/"
