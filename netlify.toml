@@ -1,0 +1,4 @@
+# Static site: no build step. Netlify serves this folder as is.
+[build]
+  publish = "."
+  command = "echo 'No build needed'"

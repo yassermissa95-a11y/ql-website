@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QL Website</title>
+<meta name="claude:search" content="A website and working preview for QL Costing, a restaurant back-office platform by QL Hospitality Group. Visitors read about recipe costing, yield tests and menu margins, request a demo, sign up or log in, and try a workspace with a dashboard, ingredients, sub recipes, dishes and billing. Deep wine and white styling with a serif headline, similar in purpose to restaurant costing software such as ACE.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#120d0f);--ink:light-dark(#1b1416,#f3ecee);--mute:light-dark(#6b5f63,#b4a7ab);
+--wine:#4d1420;--wine2:#651b2a;--deep:light-dark(#4d1420,#2a0b12);--on:#fbf5f2;--onm:#d9c3c7;
+--acc:light-dark(#b0743b,#e3b47c);--champ:#e8c69a;
+--panel:light-dark(#ffffff,#1b1416);--soft:light-dark(#f7f2f1,#1e1719);--line:light-dark(#e8dfe0,#33282b);
+--sel:light-dark(#f6ecee,#2d1d22);--act:light-dark(#651b2a,#f0b8c3);
+--good:light-dark(#17703f,#5fd396);--bad:light-dark(#b42318,#ff8f85);--in:light-dark(#fff8eb,#2c2216)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:84px}
+a{color:inherit}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:400;line-height:1.05;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(38px,5.4vw,64px)}h2{font-size:clamp(30px,3.6vw,46px)}h3{font-size:22px;line-height:1.2}
+p{margin:0}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin-inline:auto}
+button,.btn{font:inherit;font-weight:600;font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 22px;border-radius:999px;border:1px solid transparent;background:var(--wine2);color:var(--on);cursor:pointer;text-decoration:none;transition:background .2s,transform .2s}
+button:hover,.btn:hover{background:var(--wine)}
+.btn.light{background:var(--on);color:var(--wine)}.btn.light:hover{background:#fff}
+.btn.line{background:transparent;border-color:currentColor;color:inherit}
+.btn.line:hover{background:rgba(127,127,127,.1)}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}button.ghost:hover{background:var(--sel)}
+button.x{min-height:36px;padding:4px 12px;font-size:13px;background:transparent;color:var(--mute);border-color:var(--line)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:46px;width:100%}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+label small{font-weight:400;color:var(--mute)}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* site header */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .in{display:flex;align-items:center;gap:28px;padding:14px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700;letter-spacing:.01em}
+.logo svg{flex:none}
+.logo span small{display:block;font-weight:500;font-size:12px;color:var(--mute);letter-spacing:0}
+.links{display:flex;gap:24px;margin-inline-start:auto;font-size:15px;font-weight:500}
+.links a{text-decoration:none;color:var(--mute)}.links a:hover{color:var(--ink)}
+.navcta{display:flex;gap:10px;align-items:center}
+.navcta a.t{text-decoration:none;font-weight:600;font-size:15px;padding:10px 6px}
+@media(max-width:940px){.links{display:none}.navcta{margin-inline-start:auto}}
+@media(max-width:480px){.navcta a.t{display:none}.logo span small{display:none}}
+
+/* hero */
+.hero{background:var(--deep);color:var(--on);padding-bottom:0;overflow:hidden;position:relative}
+.hero::before{content:"";position:absolute;inset:auto -10% -40% 30%;height:90%;background:radial-gradient(closest-side,rgba(232,198,154,.16),transparent);pointer-events:none}
+.hero .in{position:relative}
+.hero .top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:48px;align-items:end}
+.hero p.lead{font-size:clamp(17px,1.5vw,19px);color:var(--onm);max-width:52ch;margin-top:22px}
+.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.hero .facts{display:grid;gap:18px;border-inline-start:1px solid rgba(255,255,255,.18);padding-inline-start:28px}
+.hero .facts b{display:block;font-family:Fraunces,serif;font-weight:300;font-size:34px;color:var(--champ);line-height:1}
+.hero .facts span{font-size:14px;color:var(--onm)}
+@media(max-width:860px){.hero .top{grid-template-columns:minmax(0,1fr)}.hero .facts{grid-template-columns:repeat(3,minmax(0,1fr));border:0;padding:0}}
+@media(max-width:520px){.hero .facts{grid-template-columns:minmax(0,1fr)}}
+.shot{margin-top:56px;background:var(--panel);color:var(--ink);border-radius:16px 16px 0 0;box-shadow:0 -10px 60px rgba(0,0,0,.35);overflow:hidden;border:1px solid rgba(255,255,255,.12);border-bottom:0}
+.shot .chrome{display:flex;align-items:center;gap:7px;padding:11px 16px;border-bottom:1px solid var(--line);background:var(--soft);font-size:12.5px;color:var(--mute)}
+.shot .chrome i{width:10px;height:10px;border-radius:50%;background:var(--line)}
+.shot .chrome em{font-style:normal;margin-inline:auto;background:var(--bg);border:1px solid var(--line);padding:2px 14px;border-radius:6px}
+.shot .body{display:grid;grid-template-columns:190px minmax(0,1fr)}
+.shot aside{border-inline-end:1px solid var(--line);padding:16px 0;font-size:13.5px}
+.shot aside p{padding:8px 18px;color:var(--mute)}.shot aside p.on{color:var(--act);background:var(--sel);font-weight:600;border-inline-start:3px solid var(--act)}
+.shot .main{padding:20px 22px 26px}
+@media(max-width:700px){.shot .body{grid-template-columns:minmax(0,1fr)}.shot aside{display:none}}
+
+/* shared app widgets */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(160px,100%),1fr));gap:12px}
+.kpi{background:var(--soft);border-radius:12px;padding:14px 16px}
+.kpi b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:30px;line-height:1.1}
+.kpi>span{font-size:13px;color:var(--mute)}
+.kpi.warn b{color:var(--bad)}
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 4.2em;gap:12px;align-items:center;font-size:13.5px}
+.track{position:relative;height:10px;background:var(--soft);border-radius:6px}
+.fill{position:absolute;inset:0 auto 0 0;border-radius:6px;background:var(--wine2)}
+:root[data-theme=dark] .fill{background:#c4566c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fill{background:#c4566c}}
+.fill.over{background:var(--bad)!important}
+.tick{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--acc)}
+.num{text-align:end;font-variant-numeric:tabular-nums}
+@media(max-width:560px){.bar{grid-template-columns:minmax(0,1fr) 4em}.bar .track{grid-column:1/-1;grid-row:2}}
+
+/* sections */
+.eyebrow{font-size:15px;font-weight:600;color:var(--acc);margin-bottom:14px}
+.sechead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:48px}
+.sechead p{color:var(--mute);font-size:17px;max-width:56ch}
+@media(max-width:800px){.sechead{grid-template-columns:minmax(0,1fr);gap:16px}}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line)}
+.mod{padding:30px 28px 34px 0;border-bottom:1px solid var(--line)}
+.mod:not(:nth-child(3n)){border-inline-end:1px solid var(--line)}
+.mod:not(:nth-child(3n+1)){padding-inline-start:28px}
+.mod svg{color:var(--wine2);margin-bottom:18px}
+:root[data-theme=dark] .mod svg{color:var(--champ)}
+.mod h3{margin-bottom:10px}.mod p{color:var(--mute);font-size:15.5px}
+.tag{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 10px;border-radius:99px;background:var(--sel);color:var(--act);margin-inline-start:8px;vertical-align:4px;font-family:Manrope,sans-serif}
+@media(max-width:900px){.mods{grid-template-columns:repeat(2,minmax(0,1fr))}.mod{padding:26px 22px!important;border-inline-end:0!important}.mod:nth-child(odd){border-inline-end:1px solid var(--line)!important}}
+@media(max-width:560px){.mods{grid-template-columns:minmax(0,1fr)}.mod{border-inline-end:0!important;padding-inline:0!important}}
+
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(32px,6vw,90px);align-items:center}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.split ul{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:18px}
+.split li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;font-size:16px}
+.split li b{display:block}
+.split li span{color:var(--mute);font-size:15px}
+.split li svg{color:var(--acc);margin-top:3px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 60px -30px rgba(77,20,32,.35);overflow:hidden}
+.rc-head{padding:22px 24px 18px;border-bottom:1px solid var(--line)}
+.rc-head small{color:var(--mute);font-size:13px}
+.rc-head h3{margin-top:4px}
+.rc-fig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.rc-fig div{padding:14px 18px}.rc-fig div+div{border-inline-start:1px solid var(--line)}
+.rc-fig b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:24px}
+.rc-fig div>span{font-size:12.5px;color:var(--mute)}
+@media(max-width:520px){.rc-fig{grid-template-columns:repeat(2,minmax(0,1fr))}.rc-fig div:nth-child(3){border-inline-start:0}.rc-fig div:nth-child(n+3){border-top:1px solid var(--line)}}
+
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 12px;text-align:start;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:middle}
+th{font-weight:600;color:var(--mute);font-size:13px;background:var(--soft)}
+td.n,th.n{text-align:end;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--sel)}
+tr.tot td{font-weight:700;background:var(--soft)}
+td:has(>input){padding:0 4px}
+td>input{border:1px solid transparent;background:var(--in);min-height:38px;text-align:end;padding:6px 10px;border-radius:8px;max-width:9em;margin-inline-start:auto;display:block}
+td>input:hover{border-color:var(--line)}
+.ok{color:var(--good)}.no{color:var(--bad)}
+
+.wine{background:var(--deep);color:var(--on)}
+.wine .eyebrow{color:var(--champ)}
+.wine .sechead p{color:var(--onm)}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s;border-top:1px solid rgba(255,255,255,.2)}
+.step{padding:26px 22px 0 0;position:relative}
+.step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--champ)}
+.step b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:24px;margin-bottom:8px}
+.step p{color:var(--onm);font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr);border-top:0;border-inline-start:1px solid rgba(255,255,255,.2);gap:28px}.step{padding:0 0 0 26px}.step::before{top:8px;left:-5px}}
+
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,90px)}
+.about .q{font-family:Fraunces,serif;font-weight:300;font-size:clamp(26px,2.8vw,36px);line-height:1.25}
+.about .cols{display:grid;gap:22px;color:var(--mute);font-size:16.5px}
+.about .cols b{color:var(--ink)}
+@media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
+
+.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.plan{border:1px solid var(--line);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column;gap:18px;background:var(--panel)}
+.plan.pick{background:var(--deep);color:var(--on);border-color:var(--deep)}
+.plan.pick .pm,.plan.pick li{color:var(--onm)}
+.plan h3{font-size:24px}
+.plan .pr{font-family:Fraunces,serif;font-size:44px;font-weight:300;line-height:1}
+.plan .pr small{font-family:Manrope,sans-serif;font-size:14px;color:var(--mute);font-weight:500}
+.plan.pick .pr small{color:var(--onm)}
+.plan .pm{color:var(--mute);font-size:15px}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px;color:var(--mute);flex:1}
+.plan li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px}
+.plan li::before{content:"";width:14px;height:8px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg);margin-top:6px}
+.plan.pick li::before{border-color:var(--champ)}
+.note{font-size:13.5px;color:var(--mute);margin-top:18px}
+@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
+
+.faq{display:grid;gap:0;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:20px 0}
+.faq summary{cursor:pointer;font-family:Fraunces,serif;font-size:21px;list-style:none;display:flex;justify-content:space-between;gap:20px}
+.faq summary::after{content:"+";font-family:Manrope,sans-serif;color:var(--acc);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq p{color:var(--mute);margin-top:12px;max-width:70ch}
+
+.cta{background:var(--deep);color:var(--on);text-align:center}
+.cta p{color:var(--onm);max-width:52ch;margin:18px auto 30px;font-size:17px}
+.cta .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+footer.site{border-top:1px solid var(--line);padding:44px max(5vw,16px) 36px;font-size:14px;color:var(--mute)}
+footer.site .in{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
+footer.site h4{margin:0 0 12px;color:var(--ink);font-size:14px}
+footer.site a{display:block;text-decoration:none;padding:4px 0}footer.site a:hover{color:var(--ink)}
+footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(max-width:760px){footer.site .in{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}footer.site .in>div:first-child{grid-column:1/-1}}
+
+/* auth / forms pages */
+.auth{min-height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.auth .art{background:var(--deep);color:var(--on);padding:40px max(4vw,24px);display:flex;flex-direction:column;justify-content:space-between;gap:40px;position:relative;overflow:hidden}
+.auth .art::after{content:"";position:absolute;inset:40% -30% -30% 10%;background:radial-gradient(closest-side,rgba(232,198,154,.18),transparent)}
+.auth .art .logo span small{color:var(--onm)}
+.auth .art h2{max-width:14ch}
+.auth .art p{color:var(--onm);max-width:44ch;margin-top:16px}
+.auth .art ol{list-style:none;padding:0;margin:0;display:grid;gap:14px;position:relative;z-index:1}
+.auth .art li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:12px;color:var(--onm);font-size:15px}
+.auth .art li i{font-style:normal;width:26px;height:26px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:12.5px}
+.auth .art li.on{color:var(--on);font-weight:600}.auth .art li.on i{background:var(--champ);color:var(--wine);border-color:var(--champ)}
+.auth .form{padding:40px max(5vw,24px);display:flex;flex-direction:column;justify-content:center}
+.auth .form>div{width:100%;max-width:460px;margin-inline:auto}
+.auth .form h1{font-size:clamp(32px,3.6vw,44px)}
+.auth .form .sub{color:var(--mute);margin:12px 0 28px}
+.auth form{display:grid;gap:16px}
+.auth .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.auth .alt{font-size:14.5px;color:var(--mute);margin-top:20px}
+.auth .alt a{color:var(--act);font-weight:600}
+.back{font-size:14px;text-decoration:none;color:var(--mute);display:inline-block;margin-bottom:28px}
+.err{color:var(--bad);font-size:14px}
+.done{border:1px solid var(--line);border-radius:16px;padding:22px}
+.mail{border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:20px;font-size:14.5px}
+.mail .mh{background:var(--soft);padding:12px 16px;color:var(--mute);font-size:13px;display:grid;gap:2px}
+.mail .mb{padding:20px 18px;display:grid;gap:12px}
+@media(max-width:860px){.auth{grid-template-columns:minmax(0,1fr)}.auth .art{min-height:auto}.auth .art ol{display:none}}
+
+/* workspace */
+.ws{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100%}
+.ws aside{background:var(--panel);border-inline-end:1px solid var(--line);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;height:100dvh}
+.ws aside .logo{padding:20px 20px 18px;border-bottom:1px solid var(--line)}
+.ws .org{margin:14px 14px 6px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.ws .org b{display:block}.ws .org span{color:var(--mute);font-size:12.5px}
+.ws nav{display:flex;flex-direction:column;padding:8px 0;overflow:auto;flex:1}
+.ws nav p{margin:14px 22px 6px;font-size:12.5px;color:var(--mute);font-weight:600}
+.ws nav a{display:flex;align-items:center;gap:12px;text-decoration:none;padding:10px 22px;min-height:44px;font-size:14.5px;font-weight:500;border-inline-start:3px solid transparent;color:var(--ink)}
+.ws nav a svg{color:var(--mute);flex:none}
+.ws nav a:hover{background:var(--soft)}
+.ws nav a.on{background:var(--sel);color:var(--act);border-inline-start-color:var(--act);font-weight:600}.ws nav a.on svg{color:var(--act)}
+.ws .me{border-top:1px solid var(--line);padding:14px 20px;display:flex;align-items:center;gap:10px;font-size:14px}
+.ws .me i{font-style:normal;width:34px;height:34px;border-radius:50%;background:var(--wine2);color:var(--on);display:grid;place-items:center;font-weight:700;font-size:13px;flex:none}
+.ws .me span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ws .me button{min-height:36px;padding:4px 10px;font-size:13px}
+.trial{background:var(--deep);color:var(--on);font-size:14px;padding:10px max(3vw,16px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.trial b{color:var(--champ);font-weight:600}
+.trial a{margin-inline-start:auto;color:var(--on);font-weight:600}
+.wsmain{padding:28px max(3vw,16px) 64px}
+.wsmain .hd{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.wsmain .hd h1{font-size:clamp(28px,3vw,38px)}
+.wsmain .hd p{color:var(--mute);margin-top:6px;max-width:70ch}
+.wsmain .sample{font-size:13px;color:var(--mute);margin-bottom:18px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+.panel h3{font-size:19px;margin-bottom:14px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(380px,100%),1fr));gap:18px;margin-top:18px}
+.tbl{border:1px solid var(--line);border-radius:14px;overflow:auto;background:var(--panel);margin-top:18px}
+.tbl table th:first-child,.tbl table td:first-child{padding-inline-start:18px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:end;margin:16px 0 0}
+.row label{flex:1 1 150px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:12px;margin-top:16px}
+.figs div{background:var(--soft);border-radius:12px;padding:14px 16px}
+.figs b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:26px;line-height:1.15}
+.figs div>span{font-size:13px;color:var(--mute)}
+.mtop{display:none}
+@media(max-width:900px){.ws{grid-template-columns:minmax(0,1fr)}.ws aside{display:none;position:fixed;inset:0 auto 0 0;width:min(290px,86vw);z-index:40;box-shadow:0 0 0 100vmax rgba(0,0,0,.4)}.ws.open aside{display:flex}.mtop{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}.mtop button{min-height:42px;padding:6px 14px}}
+.bill{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.bill .plan{padding:24px}
+.bill .plan .pr{font-size:36px}
+@media(max-width:1000px){.bill{grid-template-columns:minmax(0,1fr)}}
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:999px;font-size:14.5px;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:9em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td>input{margin:0;text-align:start}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="mark" viewBox="0 0 40 40"><rect x="1" y="1" width="38" height="38" rx="10" fill="#4d1420"/><path d="M12.5 20a6.5 6.5 0 1 0 11 4.7l2.6 2.6M19 13.5a6.5 6.5 0 0 1 6.5 6.5" fill="none" stroke="#e8c69a" stroke-width="2.2" stroke-linecap="round"/><path d="M28 13v14h4" fill="none" stroke="#fbf5f2" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+ <symbol id="i-dash" viewBox="0 0 24 24"><path d="M4 4h7v9H4zM13 4h7v5h-7zM13 11h7v9h-7zM4 15h7v5H4z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+ <symbol id="i-items" viewBox="0 0 24 24"><path d="M4 7l8-4 8 4-8 4zM4 7v10l8 4 8-4V7M12 11v10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></symbol>
+ <symbol id="i-yield" viewBox="0 0 24 24"><path d="M12 3v3M5 9h14l-2 11H7zM8 9a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+ <symbol id="i-pot" viewBox="0 0 24 24"><path d="M3 10h18M5 10v7a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3v-7M9 6c0-1 1-1 1-2M14 6c0-1 1-1 1-2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+ <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="13" r="7" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 4v5M3 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+ <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 10h18M7 15h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+ <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5.5a3 3 0 0 1 0 5.6M18 14.5c1.8.8 3 2.8 3 5.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+ <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+ <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 8h18v12H3zM3 8l2-4h14l2 4M9 12h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+ <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8 12.5l2.7 2.7L16 9.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ============ MARKETING SITE ============ -->
+<div id="v-home">
+<header class="nav">
+ <div class="in">
+  <a class="logo" href="#home"><svg width="36" height="36"><use href="#mark"/></svg><span>QL Costing<small>by QL Hospitality Group</small></span></a>
+  <nav class="links" aria-label="Main">
+   <a href="#platform" data-scroll>Platform</a><a href="#modules" data-scroll>Modules</a><a href="#how" data-scroll>How it works</a><a href="#pricing" data-scroll>Pricing</a><a href="#about" data-scroll>About QL</a>
+  </nav>
+  <div class="navcta"><a class="t" href="#login">Log in</a><a class="btn" href="#request-demo">Request a demo</a></div>
+ </div>
+</header>
+
+<section class="band hero" id="platform">
+ <div class="in">
+  <div class="top">
+   <div>
+    <h1>The true cost of every plate, before it leaves the pass.</h1>
+    <p class="lead">QL Costing is the back office for restaurants and central kitchens. Ingredients, yield tests, sub recipes and dishes live in one place, so one supplier price change updates every recipe, margin and menu price at once.</p>
+    <div class="ctas"><a class="btn light" href="#request-demo">Request a demo</a><a class="btn line" href="#signup">Start a free trial</a></div>
+   </div>
+   <div class="facts">
+    <div><b>One price</b><span>changed once, flows into every recipe that uses it</span></div>
+    <div><b>Live margins</b><span>food cost % and suggested price on every dish</span></div>
+    <div><b>Built in QAR</b><span>for kitchens in Qatar, Lebanon and the region</span></div>
+   </div>
+  </div>
+  <div class="shot" aria-label="Preview of the QL Costing dashboard">
+   <div class="chrome"><i></i><i></i><i></i><em>app.hospitalityql.com/dashboard</em></div>
+   <div class="body">
+    <aside><p class="on">Dashboard</p><p>Items</p><p>Yield tests</p><p>Sub recipes</p><p>Main recipes</p><p>Suppliers</p><p>Billing</p></aside>
+    <div class="main">
+     <p style="font-size:13px;color:var(--mute)">Sample kitchen · December</p>
+     <h3 id="heroTitle" style="margin:4px 0 16px"></h3>
+     <div class="kpis" id="heroKpis"></div>
+     <div class="bars" id="heroBars" style="margin-top:20px"></div>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="modules">
+ <div class="in">
+  <div class="sechead"><div><p class="eyebrow">Modules</p><h2>Everything the kitchen office runs on, in one system.</h2></div><p>Built from the costing workbooks QL uses with its own clients. The same formulas, without the broken links, copied tabs and version emails.</p></div>
+  <div class="mods" id="mods"></div>
+ </div>
+</section>
+
+<section class="band" style="background:var(--soft)">
+ <div class="in split">
+  <div>
+   <p class="eyebrow">Recipe costing</p>
+   <h2>Know your margin on every dish, not just the menu average.</h2>
+   <ul>
+    <li><svg width="22" height="22"><use href="#i-check"/></svg><div><b>Prepared cost, not purchase cost</b><span>Yield tests turn trimming and peeling losses into the real cost per gram.</span></div></li>
+    <li><svg width="22" height="22"><use href="#i-check"/></svg><div><b>Sub recipes inside dishes</b><span>Stocks, sauces and bases are costed once and used like any ingredient.</span></div></li>
+    <li><svg width="22" height="22"><use href="#i-check"/></svg><div><b>A suggested price for your target</b><span>Set 28% food cost and see the selling price that gets you there.</span></div></li>
+   </ul>
+  </div>
+  <div class="card" aria-label="Example recipe card">
+   <div class="rc-head"><small>Main recipe · sample</small><h3 id="rcName"></h3></div>
+   <div class="rc-fig" id="rcFig"></div>
+   <div class="scroll"><table id="rcT"></table></div>
+  </div>
+ </div>
+</section>
+
+<section class="band wine" id="how">
+ <div class="in">
+  <div class="sechead"><div><p class="eyebrow">How it works</p><h2>From first call to a costed menu.</h2></div><p>Every client starts with a walkthrough from our team, then a trial workspace with sample data, or their own items loaded from Excel.</p></div>
+  <div class="steps" id="steps"></div>
+ </div>
+</section>
+
+<section class="band" id="about">
+ <div class="in about">
+  <div>
+   <p class="eyebrow">About QL Hospitality Group</p>
+   <p class="q">We are kitchen and restaurant consultants first. QL Costing is the tool we built for our own projects, now open to every operator.</p>
+  </div>
+  <div class="cols">
+   <p><b>Consulting.</b> Kitchen design, menu development, opening support and cost control for restaurants, hotels and central kitchens.</p>
+   <p><b>Software.</b> The same costing method we deliver on projects, as a system your team uses every day: chefs keep recipes current, owners see the margins.</p>
+   <p><b>People behind it.</b> Clients work directly with the QL partners, not a call centre, from the demo to the first full menu costing.</p>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="pricing" style="background:var(--soft)">
+ <div class="in">
+  <div class="sechead"><div><p class="eyebrow">Pricing</p><h2>One plan per outlet. Start with a free trial.</h2></div><p>Every plan includes onboarding from our team. Pay monthly or save with a yearly plan.</p></div>
+  <div class="plans" id="plans"></div>
+  <p class="note">Plan names, prices and limits are placeholders until QL confirms them.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="in" style="max-width:900px">
+  <p class="eyebrow">Questions</p><h2 style="margin-bottom:32px">Before you book a demo</h2>
+  <div class="faq" id="faq"></div>
+ </div>
+</section>
+
+<section class="band cta">
+ <div class="in">
+  <h2>See your own menu costed in the first week.</h2>
+  <p>Book a 30-minute walkthrough. Bring one recipe and a supplier invoice, and we will cost it with you live.</p>
+  <div class="ctas"><a class="btn light" href="#request-demo">Request a demo</a><a class="btn line" href="#login">Log in</a></div>
+ </div>
+</section>
+
+<footer class="site">
+ <div class="in">
+  <div><a class="logo" href="#home" style="padding:0;margin-bottom:14px"><svg width="34" height="34"><use href="#mark"/></svg><span style="color:var(--ink)">QL Costing<small>by QL Hospitality Group</small></span></a><p style="max-width:34ch">Restaurant and kitchen consulting, and the costing system behind it. Qatar and Lebanon.</p></div>
+  <div><h4>Product</h4><a href="#modules" data-scroll>Modules</a><a href="#pricing" data-scroll>Pricing</a><a href="#request-demo">Request a demo</a></div>
+  <div><h4>Account</h4><a href="#login">Log in</a><a href="#signup">Start a free trial</a></div>
+  <div><h4>Company</h4><a href="https://hospitalityql.com">hospitalityql.com</a><a href="#about" data-scroll>About QL</a></div>
+ </div>
+ <div class="in base"><span>© <span id="yr"></span> QL Hospitality Group</span><span>Preview build · forms here do not send anything yet</span></div>
+</footer>
+</div>
+
+<!-- ============ REQUEST DEMO ============ -->
+<div id="v-request-demo" class="auth" hidden>
+ <div class="art">
+  <a class="logo" href="#home"><svg width="36" height="36"><use href="#mark"/></svg><span>QL Costing<small>by QL Hospitality Group</small></span></a>
+  <div style="position:relative;z-index:1"><h2>A walkthrough with the people who built it.</h2><p>Tell us about your kitchen. We reply within one working day with a time for the demo and your invitation to a trial workspace.</p></div>
+  <ol id="flowA"></ol>
+ </div>
+ <div class="form"><div>
+  <a class="back" href="#home">← Back to the site</a>
+  <div id="demoForm">
+   <h1>Request a demo</h1>
+   <p class="sub">Thirty minutes, on a call or at your kitchen.</p>
+   <form id="fDemo" novalidate>
+    <div class="two"><label>Full name<input id="dName" autocomplete="name" required></label><label>Restaurant or company<input id="dCo" autocomplete="organization" required></label></div>
+    <label>Work email<input id="dEmail" type="email" autocomplete="email" required></label>
+    <div class="two"><label>Country<select id="dCountry"><option>Qatar</option><option>Lebanon</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Other</option></select></label><label>Outlets<select id="dOutlets"><option>1</option><option>2 to 5</option><option>6 to 20</option><option>More than 20</option></select></label></div>
+    <label>Phone or WhatsApp <small>optional</small><input id="dPhone" type="tel" autocomplete="tel"></label>
+    <label>What would you like to see? <small>optional</small><textarea id="dNote" rows="3"></textarea></label>
+    <p class="err" id="dErr" aria-live="polite"></p>
+    <button type="submit">Send request</button>
+   </form>
+   <p class="alt">Already invited? <a href="#signup">Create your account</a> · <a href="#login">Log in</a></p>
+  </div>
+  <div id="demoDone" hidden>
+   <h1>Thank you.</h1>
+   <p class="sub" id="doneTxt"></p>
+   <p style="font-size:14px;color:var(--mute)">Preview of the invitation email the live system sends:</p>
+   <div class="mail">
+    <div class="mh"><span>From: QL Costing &lt;hello@hospitalityql.com&gt;</span><span id="mailTo"></span><span>Subject: Your QL Costing workspace is ready</span></div>
+    <div class="mb"><p id="mailHi"></p><p>Thank you for your interest in QL Costing. Your trial workspace is ready, with sample data you can explore or clear.</p><p><a class="btn" href="#signup" id="mailBtn">Create your account</a></p><p style="font-size:13px;color:var(--mute)">This link expires in 7 days. Questions? Reply to this email.</p></div>
+   </div>
+  </div>
+ </div></div>
+</div>
+
+<!-- ============ SIGN UP ============ -->
+<div id="v-signup" class="auth" hidden>
+ <div class="art">
+  <a class="logo" href="#home"><svg width="36" height="36"><use href="#mark"/></svg><span>QL Costing<small>by QL Hospitality Group</small></span></a>
+  <div style="position:relative;z-index:1"><h2>Your kitchen, costed to the gram.</h2><p>14 days free. No card needed to start. Your workspace opens with a sample menu so you can see every screen working.</p></div>
+  <ol id="flowB"></ol>
+ </div>
+ <div class="form"><div>
+  <a class="back" href="#home">← Back to the site</a>
+  <h1>Create your account</h1>
+  <p class="sub">Start your free trial workspace.</p>
+  <form id="fUp" novalidate>
+   <div class="two"><label>Full name<input id="uName" autocomplete="name"></label><label>Restaurant<input id="uCo" autocomplete="organization"></label></div>
+   <label>Work email<input id="uEmail" type="email" autocomplete="email"></label>
+   <label>Password <small>at least 8 characters</small><input id="uPass" type="password" autocomplete="new-password"></label>
+   <p class="err" id="uErr" aria-live="polite"></p>
+   <button type="submit">Create workspace</button>
+  </form>
+  <p class="alt">Have an account? <a href="#login">Log in</a></p>
+ </div></div>
+</div>
+
+<!-- ============ LOG IN ============ -->
+<div id="v-login" class="auth" hidden>
+ <div class="art">
+  <a class="logo" href="#home"><svg width="36" height="36"><use href="#mark"/></svg><span>QL Costing<small>by QL Hospitality Group</small></span></a>
+  <div style="position:relative;z-index:1"><h2>Welcome back to the pass.</h2><p>Your recipes, prices and margins are where you left them.</p></div>
+  <span></span>
+ </div>
+ <div class="form"><div>
+  <a class="back" href="#home">← Back to the site</a>
+  <h1>Log in</h1>
+  <p class="sub">To your QL Costing workspace.</p>
+  <form id="fIn" novalidate>
+   <label>Email<input id="lEmail" type="email" autocomplete="email"></label>
+   <label>Password<input id="lPass" type="password" autocomplete="current-password"></label>
+   <p class="err" id="lErr" aria-live="polite"></p>
+   <button type="submit">Log in</button>
+  </form>
+  <p class="alt">New to QL Costing? <a href="#request-demo">Request a demo</a> or <a href="#signup">start a free trial</a></p>
+  <p class="alt" style="font-size:13px">In this preview any email and password open the sample workspace.</p>
+ </div></div>
+</div>
+
+<!-- ============ WORKSPACE ============ -->
+<div id="v-app" class="ws" hidden>
+ <aside>
+  <a class="logo" href="#home"><svg width="34" height="34"><use href="#mark"/></svg><span>QL Costing<small>Workspace</small></span></a>
+  <div class="org"><b id="orgName">Sample kitchen</b><span>Trial · Owner</span></div>
+  <nav id="wsNav" aria-label="Workspace">
+   <p>Costing</p>
+   <a href="#app-dashboard"><svg width="20" height="20"><use href="#i-dash"/></svg>Dashboard</a>
+   <a href="#app-items"><svg width="20" height="20"><use href="#i-items"/></svg>Items</a>
+   <a href="#app-yield"><svg width="20" height="20"><use href="#i-yield"/></svg>Yield tests</a>
+   <a href="#app-subs"><svg width="20" height="20"><use href="#i-pot"/></svg>Sub recipes</a>
+   <a href="#app-recipes"><svg width="20" height="20"><use href="#i-plate"/></svg>Main recipes</a>
+   <p>Account</p>
+   <a href="#app-billing"><svg width="20" height="20"><use href="#i-card"/></svg>Plan and billing</a>
+  </nav>
+  <div class="me"><i id="meI">QL</i><span id="meName">Guest</span><button class="ghost" id="logout">Log out</button></div>
+ </aside>
+ <div>
+  <div class="mtop"><button class="ghost" id="menuBtn" aria-label="Open menu">Menu</button><b id="mTitle">Dashboard</b></div>
+  <div class="trial"><span>Trial workspace: <b id="trialDays">14 days left</b></span><span style="color:var(--onm)">Sample data · changes stay in this browser</span><a href="#app-billing">Choose a plan</a></div>
+  <main class="wsmain">
+
+   <section id="w-dashboard">
+    <div class="hd"><div><h1 id="dTitle">Dashboard</h1><p>Food cost across the menu, against each dish's target.</p></div><button class="ghost" id="reset">Reset sample data</button></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="g2">
+     <div class="panel"><h3>Food cost by dish</h3><p style="font-size:13px;color:var(--mute);margin:-6px 0 14px">Gold line is the target. Red bars are over it.</p><div class="bars" id="fcBars"></div></div>
+     <div class="panel"><h3>Biggest cost drivers</h3><p style="font-size:13px;color:var(--mute);margin:-6px 0 14px">Share of total plate cost, one portion of each dish.</p><div class="bars" id="drvBars"></div></div>
+    </div>
+    <div class="tbl"><table class="stack" id="sumT"></table></div>
+   </section>
+
+   <section id="w-items" hidden>
+    <div class="hd"><div><h1>Items</h1><p>One row per purchased item. Edit a price or pack weight and every recipe updates.</p></div></div>
+    <div class="row" style="margin:0"><label>Search<input id="q" placeholder="Name, supplier or category"></label></div>
+    <div class="tbl"><table class="stack" id="itemsT"></table></div>
+    <div class="panel" style="margin-top:18px"><h3>Add an item</h3>
+     <div class="row" style="margin:0">
+      <label>Item<input id="niName"></label><label>Supplier<input id="niSup"></label><label>Category<select id="niCat"></select></label>
+      <label>Price (QAR)<input id="niPrice" type="number" step="0.01" inputmode="decimal"></label><label>Pack weight (g)<input id="niQty" type="number" inputmode="numeric"></label>
+      <button id="niAdd">Add item</button>
+     </div>
+    </div>
+   </section>
+
+   <section id="w-yield" hidden>
+    <div class="hd"><div><h1>Yield tests</h1><p>Weigh before and after prep. The yield goes into the item and changes every recipe that uses it.</p></div></div>
+    <div class="panel">
+     <div class="row" style="margin:0">
+      <label>Item<select id="yItem"></select></label>
+      <label>Before prep (g)<input id="yAp" type="number" inputmode="numeric"></label>
+      <label>After prep (g)<input id="yEp" type="number" inputmode="numeric"></label>
+      <button id="ySave">Save to item</button>
+     </div>
+     <div class="figs" id="yOut"></div>
+    </div>
+    <div class="tbl"><table class="stack" id="yieldT"></table></div>
+   </section>
+
+   <section id="w-subs" hidden>
+    <div class="hd"><div><h1>Sub recipes</h1><p>Stocks, sauces and bases. Their cost per kg cooked is used in dishes like any item.</p></div></div>
+    <div class="row" style="margin:0"><label>Sub recipe<select id="sSel"></select></label><label>Cooked yield (g)<input id="sYield" type="number" inputmode="numeric"></label></div>
+    <div class="figs" id="sOut"></div>
+    <div class="tbl"><table class="stack" id="subT"></table></div>
+    <div class="row"><label>Add ingredient<select id="sAddRef"></select></label><label>Qty (g)<input id="sAddQty" type="number" inputmode="numeric"></label><button id="sAdd">Add line</button></div>
+   </section>
+
+   <section id="w-recipes" hidden>
+    <div class="hd"><div><h1>Main recipes</h1><p>Pick a dish, set its selling price and target food cost.</p></div></div>
+    <div class="row" style="margin:0">
+     <label>Dish<select id="mSel"></select></label>
+     <label>Selling price (QAR)<input id="mPrice" type="number" step="1" inputmode="decimal"></label>
+     <label>Target food cost %<input id="mTarget" type="number" step="1" inputmode="decimal"></label>
+    </div>
+    <div class="figs" id="mOut"></div>
+    <div class="tbl"><table class="stack" id="mainT"></table></div>
+    <div class="row"><label>Add item or sub recipe<select id="mAddRef"></select></label><label>Qty (g)<input id="mAddQty" type="number" inputmode="numeric"></label><button id="mAdd">Add line</button></div>
+    <div class="row"><label>New dish<input id="mNew" placeholder="Dish name"></label><button class="ghost" id="mNewBtn">Create dish</button></div>
+   </section>
+
+   <section id="w-billing" hidden>
+    <div class="hd"><div><h1>Plan and billing</h1><p>Your trial keeps every recipe you add. Pick a plan to keep the workspace active after the trial.</p></div></div>
+    <div class="figs" id="billFigs"></div>
+    <div class="bill" id="billPlans"></div>
+    <p class="note">Payment is not connected in this preview. In the live system this opens a secure checkout, and invoices appear here.</p>
+   </section>
+
+  </main>
+ </div>
+</div>
+
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const q2=n=>isFinite(n)?n.toFixed(2):'–';
+const pct=n=>isFinite(n)?(n*100).toFixed(1)+'%':'–';
+const ico=(id,s=26)=>`<svg width="${s}" height="${s}"><use href="#${id}"/></svg>`;
+$('yr').textContent=new Date().getFullYear();
+
+/* ---------- data ---------- */
+const SEED={
+ items:[
+  ['IT-001','Chicken breast, boneless','Gulf Meats','Meat','kg',42,1000,0.92],
+  ['IT-002','Beef tenderloin','Gulf Meats','Meat','kg',165,1000,0.78],
+  ['IT-003','Salmon fillet, skin on','Pearl Seafood','Seafood','kg',88,1000,0.85],
+  ['IT-004','Chicken bones','Gulf Meats','Meat','kg',6,1000,1],
+  ['IT-005','Potato, white','Fresh Fields','Vegetables','kg',4.5,1000,0.82],
+  ['IT-006','Onion, white','Fresh Fields','Vegetables','kg',3.5,1000,0.9],
+  ['IT-007','Carrot','Fresh Fields','Vegetables','kg',4,1000,0.85],
+  ['IT-008','Celery','Fresh Fields','Vegetables','kg',9,1000,0.8],
+  ['IT-009','Garlic, peeled','Fresh Fields','Vegetables','kg',18,1000,1],
+  ['IT-010','Tomato, plum','Fresh Fields','Vegetables','kg',7,1000,0.95],
+  ['IT-011','Lemon','Fresh Fields','Fruit','kg',8,1000,0.6],
+  ['IT-012','Basil, fresh','Fresh Fields','Herbs','box',12,100,0.7],
+  ['IT-013','Butter, unsalted','Dairy House','Dairy','block',38,1000,1],
+  ['IT-014','Cream 35%','Dairy House','Dairy','litre',22,1000,1],
+  ['IT-015','Parmesan','Dairy House','Dairy','kg',95,1000,0.95],
+  ['IT-016','Eggs','Dairy House','Dairy','tray 30',21,1800,0.88],
+  ['IT-017','Olive oil, extra virgin','Dry Store Trading','Dry store','5 L',120,4600,1],
+  ['IT-018','Rice, arborio','Dry Store Trading','Dry store','kg',14,1000,1],
+  ['IT-019','Flour, all purpose','Dry Store Trading','Dry store','kg',3,1000,1],
+  ['IT-020','Sea salt','Dry Store Trading','Dry store','kg',5,1000,1],
+  ['IT-021','Black pepper, ground','Dry Store Trading','Dry store','kg',60,1000,1],
+  ['IT-022','White wine, cooking','Dry Store Trading','Dry store','bottle',30,750,1]
+ ].map(([code,name,sup,cat,unit,price,qty,y])=>({code,name,sup,cat,unit,price,qty,y})),
+ yields:[{code:'IT-002',ap:2400,ep:1872,d:'Trimmed whole tenderloin'},{code:'IT-005',ap:5000,ep:4100,d:'Peeled potatoes'},{code:'IT-011',ap:1000,ep:600,d:'Juiced lemons'}],
+ subs:[
+  {name:'Chicken stock',yield:6000,lines:[['I:IT-004',5000],['I:IT-006',500],['I:IT-007',300],['I:IT-008',200],['I:IT-020',10]]},
+  {name:'Mashed potato',yield:1100,lines:[['I:IT-005',1000],['I:IT-013',120],['I:IT-014',150],['I:IT-020',10],['I:IT-021',2]]},
+  {name:'Tomato sauce',yield:850,lines:[['I:IT-010',1000],['I:IT-017',40],['I:IT-009',20],['I:IT-006',100],['I:IT-012',10],['I:IT-020',8]]},
+  {name:'Lemon butter sauce',yield:400,lines:[['I:IT-013',250],['I:IT-011',120],['I:IT-022',100],['I:IT-014',80],['I:IT-020',3]]}
+ ],
+ mains:[
+  {name:'Roast chicken, mash and jus',price:85,target:28,lines:[['I:IT-001',220],['S:Mashed potato',180],['S:Chicken stock',120],['I:IT-013',10],['I:IT-020',2]]},
+  {name:'Beef tenderloin, mash',price:145,target:28,lines:[['I:IT-002',200],['S:Mashed potato',150],['I:IT-013',15],['I:IT-021',1],['I:IT-020',2]]},
+  {name:'Salmon, lemon butter',price:72,target:25,lines:[['I:IT-003',180],['S:Lemon butter sauce',60],['I:IT-017',10],['I:IT-020',2]]},
+  {name:'Risotto pomodoro',price:72,target:25,lines:[['I:IT-018',90],['S:Chicken stock',350],['S:Tomato sauce',100],['I:IT-015',25],['I:IT-013',15],['I:IT-022',30]]},
+  {name:'Omelette, herbs',price:45,target:22,lines:[['I:IT-016',180],['I:IT-013',10],['I:IT-012',3],['I:IT-015',10],['I:IT-020',1]]}
+ ]
+};
+const KEY='ql-site-v1',UKEY='ql-site-user';
+const clone=o=>JSON.parse(JSON.stringify(o));
+const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+let S=load(KEY);if(!S||!S.items)S=clone(SEED);
+let U=load(UKEY);
+const save=()=>store(KEY,S);
+
+const item=c=>S.items.find(i=>i.code===c);
+const sub=n=>S.subs.find(s=>s.name===n);
+const apG=i=>i.price/i.qty;
+const epG=i=>apG(i)/(i.y||1);
+function subCost(s,seen=new Set()){if(seen.has(s.name))return 0;seen.add(s.name);return s.lines.reduce((t,[r,q])=>t+q*refG(r,seen),0)}
+const subRaw=s=>s.lines.reduce((t,[,q])=>t+q,0);
+function subKg(s,seen){const y=s.yield||subRaw(s);return y?subCost(s,seen)/y*1000:0}
+function refG(r,seen=new Set()){const t=r[0],k=r.slice(2);if(t==='I'){const i=item(k);return i?epG(i):0}const s=sub(k);return s?subKg(s,new Set(seen))/1000:0}
+const refName=r=>r[0]==='I'?(item(r.slice(2))?.name||r):r.slice(2);
+const dishCost=m=>m.lines.reduce((t,[r,q])=>t+q*refG(r),0);
+const fc=m=>dishCost(m)/m.price;
+
+function bars(el,rows,max,fmt){
+ el.innerHTML=rows.map(r=>`<div class="bar"><span>${esc(r.l)}</span><div class="track"><div class="fill${r.over?' over':''}" style="width:${Math.min(100,r.v/max*100)}%"></div>${r.t!=null?`<div class="tick" style="left:${Math.min(100,r.t/max*100)}%"></div>`:''}</div><span class="num">${fmt(r.v)}</span></div>`).join('');
+}
+function fcRows(){return S.mains.map(m=>({l:m.name,v:fc(m),t:m.target/100,over:fc(m)>m.target/100})).sort((a,b)=>b.v-a.v)}
+function fcMax(){return Math.max(0.4,...S.mains.map(fc),...S.mains.map(m=>m.target/100))*1.08}
+function headline(){const over=S.mains.filter(m=>fc(m)>m.target/100).length,n=S.mains.length;return over?`${over} of ${n} dishes are above their target food cost`:`All ${n} dishes are within their target food cost`}
+function kpiHtml(){
+ const fcs=S.mains.map(fc),avg=fcs.reduce((a,b)=>a+b,0)/(fcs.length||1),over=S.mains.filter(m=>fc(m)>m.target/100).length;
+ return [[pct(avg),'Average food cost',''],[over,'Dishes above target',over?'warn':''],[S.items.length,'Items costed',''],[S.subs.length+' / '+S.mains.length,'Sub recipes / dishes','']].map(([b,s,c])=>`<div class="kpi ${c}"><b>${b}</b><span>${s}</span></div>`).join('');
+}
+
+/* ---------- marketing content ---------- */
+const MODS=[
+ ['i-items','Items and suppliers','Every purchased item with its supplier, pack size and price. Cost per gram works itself out.'],
+ ['i-yield','Yield tests','Record before and after prep weights. Waste turns into the true prepared cost.'],
+ ['i-pot','Sub recipes','Stocks, sauces and bases, costed per kg cooked and used inside any dish.'],
+ ['i-plate','Recipe costing','Plate cost, food cost %, gross profit and a suggested price for every dish.'],
+ ['i-box','Purchasing and inventory','Orders, deliveries, stock counts and wastage against the same items.','Coming next'],
+ ['i-chart','Sales and P&L','Daily sales and a cost of sales view per outlet, month by month.','Coming next']
+];
+$('mods').innerHTML=MODS.map(([i,t,d,s])=>`<div class="mod">${ico(i,30)}<h3>${t}${s?`<span class="tag">${s}</span>`:''}</h3><p>${d}</p></div>`).join('');
+const STEPS=[['Request','Send a short form about your kitchen.'],['Walkthrough','A 30-minute demo with the QL team.'],['Invitation','You get an email link to set up your account.'],['Trial','14 days in a workspace with sample data, or yours.'],['Plan','Pick a plan and keep everything you built.']];
+$('steps').innerHTML=STEPS.map(([t,d])=>`<div class="step"><b>${t}</b><p>${d}</p></div>`).join('');
+const flow=on=>STEPS.map(([t,d],i)=>`<li class="${i===on?'on':''}"><i>${i+1}</i><span><b style="font-weight:600">${t}.</b> ${d}</span></li>`).join('');
+$('flowA').innerHTML=flow(0);$('flowB').innerHTML=flow(3);
+const PLANS=[
+ ['Kitchen','790','For a single restaurant getting its costing in order.',['1 outlet, 3 users','Items, yield tests, sub recipes and dishes','Excel import of your items','Email support'],0],
+ ['Group','1,490','For operators running a few outlets on one menu base.',['Up to 5 outlets, 10 users','Everything in Kitchen','Shared central recipes across outlets','Onboarding session with QL'],1],
+ ['Enterprise','Custom','For central kitchens, hotels and larger groups.',['Unlimited outlets and users','Everything in Group','Purchasing and inventory as released','A QL consultant on your account'],0]
+];
+const planHtml=(btn)=>PLANS.map(([n,p,d,f,pk])=>`<div class="plan${pk?' pick':''}"><h3>${n}</h3><div class="pr">${p==='Custom'?'Custom':'QAR '+p}${p==='Custom'?'':' <small>/ outlet / month</small>'}</div><p class="pm">${d}</p><ul>${f.map(x=>`<li>${x}</li>`).join('')}</ul>${btn(n,pk)}</div>`).join('');
+$('plans').innerHTML=planHtml((n,pk)=>n==='Enterprise'?`<a class="btn line" href="#request-demo">Talk to us</a>`:`<a class="btn${pk?' light':''}" href="#signup">Start free trial</a>`);
+const FAQ=[
+ ['Can I bring my existing Excel costing sheets?','Yes. Send us your items and recipes in Excel and we load them into your workspace during onboarding, so you start with your own menu, not a blank screen.'],
+ ['Does it work in Qatari riyals?','Every workspace has its own currency. Qatari riyals are the default; Lebanese and other regional clients can set their own.'],
+ ['Who can see our recipes?','Only the people you invite to your workspace. Each restaurant\'s data is kept separate, and you choose who can edit and who can only view.'],
+ ['What happens when the trial ends?','The workspace becomes read-only until you pick a plan. Nothing is deleted, and everything is back the moment you subscribe.'],
+ ['Is there an Arabic version?','The system is in English first. Arabic is planned; tell us in your demo request if you need it.']
+];
+$('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+function marketing(){
+ $('heroTitle').textContent=headline();
+ $('heroKpis').innerHTML=kpiHtml();
+ bars($('heroBars'),fcRows().slice(0,4),fcMax(),pct);
+ const m=S.mains.find(x=>x.name==='Beef tenderloin, mash')||S.mains[0];
+ if(!m)return;
+ const c=dishCost(m),f=c/m.price,ok=f<=m.target/100;
+ $('rcName').textContent=m.name;
+ $('rcFig').innerHTML=[[q2(c),'Plate cost, QAR'],[`<span class="${ok?'ok':'no'}">${pct(f)}</span>`,'Food cost'],[q2(m.price),'Selling price'],[q2(c/(m.target/100)),`Price at ${m.target}%`]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+ $('rcT').innerHTML='<thead><tr><th>Ingredient</th><th class="n">Qty (g)</th><th class="n">Cost (QAR)</th></tr></thead><tbody>'+m.lines.map(([r,q])=>`<tr><td>${esc(refName(r))}${r[0]==='S'?' <span class="tag" style="margin:0 0 0 6px;vertical-align:1px">sub</span>':''}</td><td class="n">${q}</td><td class="n">${q2(q*refG(r))}</td></tr>`).join('')+'</tbody>';
+}
+
+/* ---------- workspace views ---------- */
+function dash(){
+ $('dTitle').textContent=headline();
+ $('kpis').innerHTML=kpiHtml();
+ bars($('fcBars'),fcRows(),fcMax(),pct);
+ const drv={};S.mains.forEach(m=>m.lines.forEach(([r,q])=>{const k=refName(r);drv[k]=(drv[k]||0)+q*refG(r)}));
+ const tot=Object.values(drv).reduce((a,b)=>a+b,0)||1;
+ const dr=Object.entries(drv).map(([l,v])=>({l,v:v/tot})).sort((a,b)=>b.v-a.v).slice(0,6);
+ bars($('drvBars'),dr,Math.max(...dr.map(d=>d.v),0.01),pct);
+ $('sumT').innerHTML=`<thead><tr><th>Dish</th><th class="n">Plate cost</th><th class="n">Selling price</th><th class="n">Food cost</th><th class="n">Target</th><th class="n">Suggested price</th><th class="n">Gross profit</th><th>Status</th></tr></thead><tbody>`+S.mains.map(m=>{const c=dishCost(m),f=c/m.price,ok=f<=m.target/100;return `<tr><td>${esc(m.name)}</td><td class="n">${q2(c)}</td><td class="n">${q2(m.price)}</td><td class="n">${pct(f)}</td><td class="n">${m.target}%</td><td class="n">${q2(c/(m.target/100))}</td><td class="n">${q2(m.price-c)}</td><td class="${ok?'ok':'no'}">${ok?'Within target':'Above target'}</td></tr>`}).join('')+'</tbody>';
+}
+function items(){
+ const f=($('q').value||'').toLowerCase();
+ const rows=S.items.filter(i=>!f||[i.name,i.sup,i.cat,i.code].join(' ').toLowerCase().includes(f));
+ $('itemsT').innerHTML=`<thead><tr><th>Code</th><th>Item</th><th>Supplier</th><th>Category</th><th class="n">Price (QAR)</th><th class="n">Pack (g)</th><th class="n">Cost / g</th><th class="n">Yield</th><th class="n">Prepared / g</th></tr></thead><tbody>`+
+ rows.map(i=>`<tr><td>${esc(i.code)}</td><td>${esc(i.name)}</td><td>${esc(i.sup)}</td><td>${esc(i.cat)}</td><td class="n"><input type="number" step="0.01" inputmode="decimal" aria-label="Price of ${esc(i.name)}" data-code="${esc(i.code)}" data-f="price" value="${i.price}"></td><td class="n"><input type="number" inputmode="numeric" aria-label="Pack weight of ${esc(i.name)}" data-code="${esc(i.code)}" data-f="qty" value="${i.qty}"></td><td class="n">${apG(i).toFixed(4)}</td><td class="n">${Math.round(i.y*100)}%</td><td class="n">${epG(i).toFixed(4)}</td></tr>`).join('')+'</tbody>';
+ $('niCat').innerHTML=[...new Set(S.items.map(i=>i.cat))].sort().map(c=>`<option>${esc(c)}</option>`).join('');
+}
+function opts(sel,exclude){
+ sel.innerHTML='<optgroup label="Items">'+S.items.map(i=>`<option value="I:${esc(i.code)}">${esc(i.name)}</option>`).join('')+'</optgroup><optgroup label="Sub recipes">'+S.subs.filter(s=>s.name!==exclude).map(s=>`<option value="S:${esc(s.name)}">${esc(s.name)}</option>`).join('')+'</optgroup>';
+}
+const figs=a=>a.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
+function yieldV(){
+ const sel=$('yItem'),cur=sel.value;
+ sel.innerHTML=S.items.map(i=>`<option value="${esc(i.code)}">${esc(i.name)}</option>`).join('');
+ if(cur)sel.value=cur;
+ const ap=+$('yAp').value,ep=+$('yEp').value,i=item(sel.value),y=ap&&ep?ep/ap:NaN;
+ $('yOut').innerHTML=figs([[pct(y),'Yield'],[pct(1-y),'Waste'],[i?apG(i).toFixed(4):'–','Cost / g as bought'],[i&&isFinite(y)?(apG(i)/y).toFixed(4):'–','Prepared cost / g']]);
+ $('yieldT').innerHTML=`<thead><tr><th>Item</th><th>Note</th><th class="n">Before (g)</th><th class="n">After (g)</th><th class="n">Yield</th><th class="n">Waste</th></tr></thead><tbody>`+S.yields.map(t=>`<tr><td>${esc(item(t.code)?.name||t.code)}</td><td>${esc(t.d||'')}</td><td class="n">${t.ap}</td><td class="n">${t.ep}</td><td class="n">${pct(t.ep/t.ap)}</td><td class="n">${pct(1-t.ep/t.ap)}</td></tr>`).join('')+'</tbody>';
+}
+let curSub=S.subs[0]?.name,curMain=S.mains[0]?.name;
+function lineTable(el,lines,total,kind){
+ el.innerHTML=`<thead><tr><th>Ingredient</th><th class="n">Qty (g)</th><th class="n">Cost / g</th><th class="n">Line cost (QAR)</th><th class="n">Share</th><th></th></tr></thead><tbody>`+
+ lines.map(([r,q],ix)=>{const c=q*refG(r);return `<tr><td>${esc(refName(r))}${r[0]==='S'?' <span class="tag" style="margin:0 0 0 6px;vertical-align:1px">sub</span>':''}</td><td class="n"><input type="number" inputmode="numeric" aria-label="Quantity of ${esc(refName(r))}" data-k="${kind}" data-ix="${ix}" value="${q}"></td><td class="n">${refG(r).toFixed(4)}</td><td class="n">${q2(c)}</td><td class="n">${pct(c/(total||1))}</td><td><button class="x" data-del="${kind}" data-ix="${ix}" aria-label="Remove ${esc(refName(r))}">Remove</button></td></tr>`}).join('')+
+ `<tr class="tot"><td>Total</td><td class="n">${lines.reduce((t,[,q])=>t+q,0)}</td><td></td><td class="n">${q2(total)}</td><td></td><td></td></tr></tbody>`;
+}
+function subsV(){
+ const sel=$('sSel');sel.innerHTML=S.subs.map(s=>`<option>${esc(s.name)}</option>`).join('');
+ if(!sub(curSub))curSub=S.subs[0]?.name;sel.value=curSub;
+ const s=sub(curSub);if(!s)return;
+ if(document.activeElement!==$('sYield'))$('sYield').value=s.yield||'';
+ const tot=subCost(s);
+ $('sOut').innerHTML=figs([[q2(tot),'Batch cost, QAR'],[subRaw(s)+' g','Raw weight'],[(s.yield||subRaw(s))+' g','Cooked yield'],[q2(subKg(s)),'Cost per kg cooked, QAR']]);
+ lineTable($('subT'),s.lines,tot,'s');opts($('sAddRef'),s.name);
+}
+function mainsV(){
+ const sel=$('mSel');sel.innerHTML=S.mains.map(m=>`<option>${esc(m.name)}</option>`).join('');
+ if(!S.mains.find(m=>m.name===curMain))curMain=S.mains[0]?.name;sel.value=curMain;
+ const m=S.mains.find(x=>x.name===curMain);if(!m)return;
+ if(document.activeElement!==$('mPrice'))$('mPrice').value=m.price;
+ if(document.activeElement!==$('mTarget'))$('mTarget').value=m.target;
+ const c=dishCost(m),f=c/m.price,ok=f<=m.target/100;
+ $('mOut').innerHTML=figs([[q2(c),'Plate cost, QAR'],[`<span class="${ok?'ok':'no'}">${pct(f)}</span>`,ok?'Food cost, within target':'Food cost, above target'],[q2(c/(m.target/100)),`Suggested price at ${m.target}%`],[q2(m.price-c),'Gross profit per plate, QAR']]);
+ lineTable($('mainT'),m.lines,c,'m');opts($('mAddRef'));
+}
+function billing(){
+ const d=trialLeft();
+ $('billFigs').innerHTML=figs([['Trial','Current plan'],[d+(d===1?' day':' days'),'Left in trial'],[S.items.length+' items','In your workspace'],[S.mains.length+' dishes','Costed so far']]);
+ $('billPlans').innerHTML=planHtml((n,pk)=>n==='Enterprise'?`<a class="btn line" href="#request-demo">Talk to us</a>`:`<button class="${pk?'btn light':''}" data-plan="${n}">Choose ${n}</button>`);
+}
+function trialLeft(){if(!U?.start)return 14;const days=Math.floor((Date.now()-U.start)/864e5);return Math.max(0,14-days)}
+
+/* ---------- routing ---------- */
+const PAGES=['home','request-demo','signup','login'];
+const WS={'app-dashboard':['dashboard',dash,'Dashboard'],'app-items':['items',items,'Items'],'app-yield':['yield',yieldV,'Yield tests'],'app-subs':['subs',subsV,'Sub recipes'],'app-recipes':['recipes',mainsV,'Main recipes'],'app-billing':['billing',billing,'Plan and billing']};
+const SECTIONS=['platform','modules','how','pricing','about'];
+let curWs='app-dashboard';
+function route(){
+ let h=location.hash.slice(1)||'home';
+ if(SECTIONS.includes(h)){show('home');requestAnimationFrame(()=>$(h)?.scrollIntoView({behavior:'smooth'}));return}
+ if(h==='app')h='app-dashboard';
+ if(WS[h]){
+  if(!U){location.hash='login';return}
+  show('app');curWs=h;
+  Object.entries(WS).forEach(([k,[id]])=>$('w-'+id).hidden=k!==h);
+  document.querySelectorAll('#wsNav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h));
+  $('mTitle').textContent=WS[h][2];
+  $('v-app').classList.remove('open');
+  const d=trialLeft();$('trialDays').textContent=d+(d===1?' day left':' days left');
+  $('orgName').textContent=U.co||'Sample kitchen';$('meName').textContent=U.name||U.email||'Guest';
+  $('meI').textContent=(U.name||U.email||'QL').split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+  WS[h][1]();scrollTo(0,0);return;
+ }
+ if(!PAGES.includes(h))h='home';
+ show(h);if(h==='home')marketing();
+ scrollTo(0,0);
+}
+function show(v){['home','request-demo','signup','login','app'].forEach(x=>$('v-'+x).hidden=x!==v)}
+addEventListener('hashchange',route);
+const redraw=()=>{save();WS[curWs][1]()};
+let tT;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(tT);tT=setTimeout(()=>e.hidden=true,2600)}
+
+/* ---------- forms ---------- */
+const okMail=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s);
+$('fDemo').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=$('dName').value.trim(),c=$('dCo').value.trim(),m=$('dEmail').value.trim();
+ if(!n||!c||!okMail(m)){$('dErr').textContent='Please add your name, restaurant and a valid work email.';return}
+ $('dErr').textContent='';
+ store('ql-site-invite',{name:n,co:c,email:m});
+ $('doneTxt').textContent=`We have your request for ${c}. In the live system, the QL team gets it straight away and you receive an email at ${m} within one working day.`;
+ $('mailTo').textContent='To: '+m;$('mailHi').textContent='Hello '+n.split(' ')[0]+',';
+ $('demoForm').hidden=true;$('demoDone').hidden=false;
+ e.target.reset();
+});
+$('mailBtn').addEventListener('click',()=>{const inv=load('ql-site-invite');if(inv){$('uName').value=inv.name;$('uCo').value=inv.co;$('uEmail').value=inv.email}});
+$('fUp').addEventListener('submit',e=>{
+ e.preventDefault();
+ const n=$('uName').value.trim(),c=$('uCo').value.trim(),m=$('uEmail').value.trim(),p=$('uPass').value;
+ if(!n||!okMail(m)){$('uErr').textContent='Please add your name and a valid email.';return}
+ if(p.length<8){$('uErr').textContent='The password needs at least 8 characters.';return}
+ $('uErr').textContent='';
+ U={name:n,co:c||'My kitchen',email:m,start:Date.now()};store(UKEY,U);
+ e.target.reset();location.hash='app-dashboard';toast('Workspace created. Welcome to QL Costing.');
+});
+$('fIn').addEventListener('submit',e=>{
+ e.preventDefault();
+ const m=$('lEmail').value.trim(),p=$('lPass').value;
+ if(!okMail(m)||!p){$('lErr').textContent='Enter your email and password.';return}
+ $('lErr').textContent='';
+ const prev=load(UKEY);U=prev&&prev.email===m?prev:{name:'',co:'Sample kitchen',email:m,start:prev?.start||Date.now()};store(UKEY,U);
+ e.target.reset();location.hash='app-dashboard';
+});
+$('logout').addEventListener('click',()=>{U=null;try{localStorage.removeItem(UKEY)}catch(e){}location.hash='home'});
+$('menuBtn').addEventListener('click',()=>$('v-app').classList.add('open'));
+$('v-app').addEventListener('click',e=>{if(e.target===$('v-app'))$('v-app').classList.remove('open')});
+addEventListener('keydown',e=>{if(e.key==='Escape')$('v-app').classList.remove('open')});
+
+/* ---------- workspace events ---------- */
+$('q').addEventListener('input',items);
+$('itemsT').addEventListener('change',e=>{const t=e.target;if(!t.dataset.code)return;const i=item(t.dataset.code),v=+t.value;if(i&&v>0){i[t.dataset.f]=v;redraw();toast('Price saved. Recipes updated.')}});
+$('niAdd').addEventListener('click',()=>{const name=$('niName').value.trim(),price=+$('niPrice').value,qty=+$('niQty').value;if(!name||!(price>0)||!(qty>0)){toast('Add a name, price and pack weight.');return}let n=S.items.length+1,code;do{code='IT-'+String(n++).padStart(3,'0')}while(item(code));S.items.push({code,name,sup:$('niSup').value.trim()||'Supplier',cat:$('niCat').value||'Other',unit:'pack',price,qty,y:1});['niName','niSup','niPrice','niQty'].forEach(i=>$(i).value='');redraw();toast(name+' added.')});
+['yItem','yAp','yEp'].forEach(i=>$(i).addEventListener('input',yieldV));
+$('ySave').addEventListener('click',()=>{const ap=+$('yAp').value,ep=+$('yEp').value,i=item($('yItem').value);if(!i||!(ap>0)||!(ep>0)||ep>ap){toast('After-prep weight must be above 0 and not more than before.');return}i.y=ep/ap;S.yields.unshift({code:i.code,ap,ep,d:'New test'});$('yAp').value='';$('yEp').value='';redraw();toast('Yield saved to '+i.name+'.')});
+$('sSel').addEventListener('change',e=>{curSub=e.target.value;subsV()});
+$('sYield').addEventListener('change',e=>{const s=sub(curSub);if(s){s.yield=+e.target.value||0;redraw()}});
+$('mSel').addEventListener('change',e=>{curMain=e.target.value;mainsV()});
+$('mPrice').addEventListener('change',e=>{const m=S.mains.find(x=>x.name===curMain);if(m&&+e.target.value>0){m.price=+e.target.value;redraw()}});
+$('mTarget').addEventListener('change',e=>{const m=S.mains.find(x=>x.name===curMain),v=+e.target.value;if(m&&v>0&&v<100){m.target=v;redraw()}});
+const linesOf=k=>k==='s'?sub(curSub).lines:S.mains.find(x=>x.name===curMain).lines;
+['subT','mainT'].forEach(id=>{
+ $(id).addEventListener('change',e=>{const t=e.target,k=t.dataset.k;if(!k)return;const v=+t.value;if(v>=0){linesOf(k)[+t.dataset.ix][1]=v;redraw()}});
+ $(id).addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;linesOf(b.dataset.del).splice(+b.dataset.ix,1);redraw()});
+});
+$('sAdd').addEventListener('click',()=>{const q=+$('sAddQty').value;if(q>0){sub(curSub).lines.push([$('sAddRef').value,q]);$('sAddQty').value='';redraw()}});
+$('mAdd').addEventListener('click',()=>{const q=+$('mAddQty').value;if(q>0){S.mains.find(x=>x.name===curMain).lines.push([$('mAddRef').value,q]);$('mAddQty').value='';redraw()}});
+$('mNewBtn').addEventListener('click',()=>{const n=$('mNew').value.trim();if(!n||S.mains.find(m=>m.name===n))return;S.mains.push({name:n,price:60,target:28,lines:[]});curMain=n;$('mNew').value='';redraw()});
+$('reset').addEventListener('click',()=>{S=clone(SEED);curSub=S.subs[0].name;curMain=S.mains[0].name;redraw();toast('Sample data restored.')});
+$('billPlans').addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(b)toast('Checkout for '+b.dataset.plan+' opens here in the live system.')});
+addEventListener('claude:export',e=>e.detail.setRows('#itemsT',S.items.map(i=>({Code:i.code,Item:i.name,Supplier:i.sup,Category:i.cat,'Price (QAR)':i.price,'Pack (g)':i.qty,'Yield %':Math.round(i.y*100)}))));
+
+route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#fDemo input,#fDemo textarea,#fDemo select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

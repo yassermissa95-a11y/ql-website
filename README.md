@@ -1,0 +1,10 @@
+# QL Website
+
+Website and working preview of **QL Costing** by QL Hospitality Group.
+
+- `index.html`: the whole site in one file (marketing pages, request demo, sign up, log in, costing workspace, billing).
+- `netlify.toml`: tells Netlify to serve this folder with no build step.
+
+Every push to `main` deploys automatically once the repository is linked to the Netlify site.
+
+The forms, login and billing are a preview only: data stays in the visitor's browser and nothing is sent yet.
