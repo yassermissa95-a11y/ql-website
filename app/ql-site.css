@@ -188,3 +188,9 @@ a.mod:hover{transform:translateY(-3px)}
 @media(hover:hover) and (min-width:941px){.dd:hover>.ddp{display:grid}}
 .cta{background:linear-gradient(135deg,var(--qv),var(--qv2))!important}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.shot,.mock,.blob,.mk-btns .b1{animation:none}}
+/* links from each section to its working screen in the demo */
+#v-home a.three-try{display:block;text-decoration:none;color:inherit}
+#v-home a.three-try .try{display:inline-block;margin-top:10px;font-weight:700;color:var(--qv,#6b1838);transition:transform .2s}
+#v-home a.three-try:hover .try{transform:translateX(4px)}
+#v-home .btn.sm{min-height:38px;padding:6px 16px;font-size:14px}
+#v-home .mods-cta{text-align:center;margin-top:28px}

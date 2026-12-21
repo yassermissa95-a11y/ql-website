@@ -18,6 +18,7 @@ const can = what => QL.can(role(), what);
 const wsKey = () => 'qls-ws-' + ctx.r.id;
 function loadWS() {
  W = QL.LS.get(wsKey());
+ if (ctx.demo && W && W.demoV !== QL.DEMO_V) W = null;
  if (!W) { W = ctx.demo ? QL.demoWS() : QL.blankWS(); QL.LS.set(wsKey(), W); }
  const b = QL.blankWS();
  Object.keys(b).forEach(k => { if (W[k] == null) W[k] = b[k]; });
@@ -282,7 +283,7 @@ scr('cards', 'Recipe cards', 'recipes', () => {
 /* RECIPE INDEX / SUB INDEX / ALLERGEN MATRIX / RECIPE LINES */
 /* RECIPE BOOKS: subscribers only (moved off the public site) */
 let rbLoading = false;
-function loadRecipes() { if (window.QL_RECIPES || rbLoading) return; rbLoading = true; const s = document.createElement('script'); s.src = 'app/ql-recipes.js'; s.onload = () => { rbLoading = false; if (cur === 'recipebooks') render(); }; s.onerror = () => { rbLoading = false; toast(T('Recipe Books could not load. Check the connection and open the screen again.')); }; document.head.appendChild(s); }
+function loadRecipes() { if (window.QL_RECIPES || rbLoading) return; rbLoading = true; const s = document.createElement('script'); s.src = 'app/ql-recipes.js'; s.onload = () => { rbLoading = false; if (cur === 'recipebooks' || (S[cur] && S[cur].hub)) render(); }; s.onerror = () => { rbLoading = false; toast(T('Recipe Books could not load. Check the connection and open the screen again.')); }; document.head.appendChild(s); }
 const RB_SECS = {'Coffee & Bistro': ['Bites', 'Small Plates', 'Salads & Bowls', 'Sandwiches & Toasts', 'Sweet Bites'], _: ['Soups', 'Salads', 'Starters', 'Main Courses']};
 const cuisine = () => { const c = W.settings.cuisine || (ctx.r && ctx.r.cuisine) || 'lebanese'; return QL.CUISINES[c] ? c : 'lebanese'; };
 const rbOpenTo = () => ctx.demo ? !!window.QL_PREVIEW_UNLOCK : ctx.r.status === 'active';
@@ -367,7 +368,7 @@ scr('receiving', 'Receiving & credit notes', 'daily', () => {
  const cnFor = id => W.credits.filter(c => c.grn === id).reduce((t, c) => t + N(c.value), 0);
  const reasons = ['Damaged', 'Expired / near expiry', 'Wrong item', 'Short delivery', 'Quality not accepted', 'Temperature not accepted', 'Other'];
  let form = '';
- if (g) form = panel(g.order ? T('Receive order {no}', {no: g.orderNo}) : 'Receive without an order', `<div class="qs-form2">` + field('Supplier', `<input list="dlSup" data-ui="grn.sup" value="${esc(g.sup)}"${g.order ? ' readonly' : ''}>`) + field('Date received', `<input type="date" data-ui="grn.date" value="${esc(g.date)}">`) + field('Supplier invoice no.', `<input data-ui="grn.inv" value="${esc(g.inv)}">`) + `</div>` +
+ if (g) form = panel(g.order ? T('Receive order {no}', {no: g.orderNo}) : 'Receive without an order', `<div class="qs-form2">` + field('Supplier', `<input list="dlSup" data-ui="grn.sup" value="${esc(g.sup)}"${g.order ? ' readonly' : ''}>`) + field('Date received', `<input type="date" data-ui="grn.date" value="${esc(g.date)}">`) + field('Delivery note no.', `<input data-ui="grn.dn" value="${esc(g.dn || '')}">`) + field('Supplier invoice no.', `<input data-ui="grn.inv" value="${esc(g.inv)}">`) + `</div>` +
   (g.order ? '' : `<form class="qs-add" data-act-form="grnLine"><label>${T('Item Name')}<input name="item" list="dlItems" required></label><label>${T('Qty')}<input name="qty" type="number" step="any" required></label><button type="submit">${T('Add line')}</button></form>`) +
   tbl(['Item Name', 'Purchase Unit', ['Ordered', 1], ['Received', 1], [lab('Unit Price', 1), 1], [lab('Total', 1), 1]].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), g.lines.map((l, ix) => { const it = E.itemBy[l.item]; return `<tr class="${N(l.qty) < N(l.ordered) ? 'short' : ''}">${td(esc(it ? it.name : '?'))}${td(esc(it ? it.unit : ''))}${td(l.ordered == null ? '–' : q2(l.ordered), 1)}${td(`<input class="qs-in qs-num" type="number" step="any" data-grq="${ix}" value="${esc(l.qty)}">`, 1)}${td(`<input class="qs-in qs-num" type="number" step="any" data-grp="${ix}" value="${esc(l.price)}">`, 1)}${td(m2(N(l.qty) * N(l.price)), 1)}</tr>`; }), {empty: 'Add the items that arrived.'}) +
   `<p class="qs-mute">${T('Change the received quantity if less arrived. The received stock goes into DAILY PURCHASES and the inventory.')}</p><div class="qs-actions"><button type="button" data-act="grnSave">${T('Save receiving')}</button><button type="button" class="ghost" data-act="grnCancel">${T('Cancel')}</button></div>`);
@@ -376,7 +377,7 @@ scr('receiving', 'Receiving & credit notes', 'daily', () => {
  if (cn) { const gg = W.grn.find(x => x.id === cn.grn); cnForm = panel(T('Credit note for {no}', {no: gg ? gg.no : ''}), `<form class="qs-add" data-act-form="cnSave"><label>${T('Item Name')}<select name="item">${(gg ? gg.lines : []).map(l => `<option value="${l.item}">${esc(itemName(l.item))}</option>`).join('')}</select></label><label>${T('Qty returned')}<input name="qty" type="number" step="any" required></label><label>${T('Reason')}<select name="reason">${reasons.map(r => `<option value="${esc(r)}">${esc(T(r))}</option>`).join('')}</select></label><label>${T('Attach credit note (photo or PDF)')}<input name="file" type="file" accept="image/*,application/pdf"></label><label>${T('Note')}<input name="note"></label><button type="submit">${T('Save credit note')}</button><button type="button" class="ghost" data-act="cnCancel">${T('Cancel')}</button></form><p class="qs-mute">${T('The value is the quantity times the received price. It is taken off the month\'s purchases and the stock automatically.')}</p>`); }
  return head('Receiving & credit notes', 'Receive what arrived against the order. If something is damaged or returned after receiving, make a credit note: its value is deducted automatically and the document is kept with it.') + lists() +
   (form || panel('Receive', `<div class="qs-actions">${open.length ? `<label>${T('Open order')}<select id="qsRecvSel">${open.map(o => `<option value="${o.id}">${esc(o.no)} · ${esc(o.sup)} · ${esc(o.date)}</option>`).join('')}</select></label><button type="button" data-act="grnFromOrder">${T('Receive this order')}</button>` : `<p class="qs-mute">${T('No open orders. Send one from PURCHASING, or receive without an order.')}</p>`}<button type="button" class="ghost" data-act="grnDirect">${T('Receive without an order')}</button></div>`)) + cnForm +
-  panel('Received this month', tbl(['GRN No.', 'Date', 'Supplier', 'Supplier invoice no.', 'Order No.', [lab('Total', 1), 1], [lab('Credit notes', 1), 1], ''].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), grns.map(x => `<tr>${td(esc(x.no))}${td(esc(x.date))}${td(esc(x.sup))}${td(esc(x.inv || ''))}${td(esc(x.orderNo || '–'))}${td(m2(x.lines.reduce((t, l) => t + N(l.qty) * N(l.price), 0)), 1)}${td(m2(cnFor(x.id)), 1)}${td(`<button class="ghost sm" data-cn="${x.id}">${T('Credit note')}</button>`)}</tr>`), {empty: 'Nothing received this month yet.'})) +
+  panel('Received this month', tbl(['GRN No.', 'Date', 'Supplier', 'Supplier invoice no.', 'Delivery note', 'Order No.', [lab('Total', 1), 1], [lab('Credit notes', 1), 1], ''].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), grns.map(x => `<tr>${td(esc(x.no))}${td(esc(x.date))}${td(esc(x.sup))}${td(esc(x.inv || ''))}${td(esc(x.dn || ''))}${td(esc(x.orderNo || '–'))}${td(m2(x.lines.reduce((t, l) => t + N(l.qty) * N(l.price), 0)), 1)}${td(m2(cnFor(x.id)), 1)}${td(`<button class="ghost sm" data-cn="${x.id}">${T('Credit note')}</button>`)}</tr>`), {empty: 'Nothing received this month yet.'})) +
   panel('Credit notes this month', tbl(['Credit note No.', 'Date', 'Supplier', 'Item Name', ['Qty', 1], [lab('Value', 1), 1], 'Reason', 'Document', ''].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), cns.map(c => `<tr>${td(esc(c.no))}${td(esc(c.date))}${td(esc(c.sup))}${td(esc(itemName(c.item)))}${td(q2(c.qty), 1)}${td(m2(c.value), 1)}${td(esc(T(c.reason)))}${td(c.file ? `<button class="ghost sm" data-cnfile="${c.id}">${esc(c.file.name)}</button>` : '–')}${td(del('credits|@' + c.id))}</tr>`), {empty: 'No credit notes this month.', foot: cns.length ? `<tfoot><tr><td colspan="5">${T('Total')}</td><td class="n"><b>${m2(cns.reduce((t, c) => t + N(c.value), 0))}</b></td><td colspan="3"></td></tr></tfoot>` : ''}));
 });
 
@@ -894,6 +895,135 @@ function billingHtml(gate) {
 }
 scr('billing', 'Plan & billing', 'account', () => billingHtml(false), 'billing');
 
+/* ---------- PLATFORM: the same sections as the public website, each one working on the workspace ---------- */
+const PF = [
+ ['pf-analytics', 'Analytics', 'i-chart', 'Dashboard, sales report, food cost, variance, P&L and prime cost for any month.', [['dashboard', 'Dashboard'], ['salesrep', 'Sales report'], ['foodcost', 'Food cost'], ['variance', 'Variance'], ['pnl', 'P&L'], ['menueng', 'Menu engineering']]],
+ ['pf-tasks', 'Tasks', 'i-check', 'Prep lists, opening and closing checks, food safety records, cleaning schedule and the staff rota.', [['tasks', 'Today\'s tasks'], ['prep', 'Prep list'], ['safety', 'Food Safety'], ['rota', 'Staff Rota']]],
+ ['pf-ordering', 'Ordering', 'i-box', 'Purchase orders by email or WhatsApp, receiving, credit notes and price alerts.', [['purchasing', 'Purchasing'], ['receiving', 'Receiving & credit notes'], ['alerts', 'Price alerts'], ['history', 'Price history'], ['orders', 'Order list'], ['suppliers', 'Suppliers']]],
+ ['pf-menu-planning', 'Menu Planning', 'i-plate', 'Recipe costing, sub recipes, yield tests, menu engineering and the Recipe Books.', [['mains', 'Main recipes'], ['subs', 'Sub recipes'], ['yield', 'Yield test'], ['cards', 'Recipe cards'], ['menueng', 'Menu engineering'], ['recipebooks', 'Recipe Books'], ['events', 'Events & Catering']]],
+ ['pf-inventory', 'Inventory', 'i-items', 'Monthly counts, consumption, wastage, complimentary dishes and the order list.', [['inventory', 'Inventory'], ['consumption', 'Consumption'], ['wastage', 'Wastage'], ['comps', 'Complimentary'], ['orders', 'Order list'], ['items', 'Items']]],
+ ['pf-accounting', 'Accounting', 'i-yield', 'P&L by month, labour cost, POS sales import and reports to share, print or download.', [['pnl', 'P&L'], ['labour', 'Labour'], ['sales', 'Daily sales'], ['purchases', 'Daily purchases'], ['pos', 'POS connection'], ['salesrep', 'Sales report']]],
+ ['pf-production', 'Production', 'i-pot', 'Batch recipes scaled to any quantity, prep lists by station, and cooling and blast chiller records.', [['production', 'Production planner'], ['prep', 'Prep list'], ['subs', 'Sub recipes'], ['safety', 'Food Safety']]],
+ ['pf-traceability', 'Traceability', 'i-card', 'Every item traced from the supplier invoice and delivery note to the batch and the dish, with every change logged.', [['trace', 'Traceability'], ['purchases', 'Daily purchases'], ['receiving', 'Receiving & credit notes'], ['safety', 'Food Safety'], ['changes', 'Changes log']]]
+];
+const hubTab = s => { const t = (ui.hub || {})[s.key]; return s.hub.find(x => x[0] === t && S[x[0]]) ? t : s.hub[0][0]; };
+const hubHead = (s, t) => `<div class="qs-hub"><div class="qs-hubh"><p class="qs-eyebrow">${T('Platform')}</p><h1>${T(s.title)}</h1><p>${T(s.desc)}</p></div><div class="qs-hubtabs" role="tablist">${s.hub.filter(([k]) => S[k]).map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === t}" data-ui-set="hub.${s.key}" data-v="${k}">${T(l)}</button>`).join('')}</div></div>`;
+PF.forEach(([k, title, icon, desc, tabs]) => { scr(k, title, null, () => ''); Object.assign(S[k], {hub: tabs, desc, icon}); });
+
+const dayTasks = day => (W.tasks || []).filter(t => t.rep === 'daily' ? t.date <= day : t.date === day);
+const taskDone = (t, day) => !!(t.doneOn && t.doneOn[day]);
+
+/* OVERVIEW: one screen with every section of the platform */
+scr('overview', 'Overview', null, () => {
+ const day = QL.today(), F = E.foodCost, tk = dayTasks(day), open = tk.filter(t => !taskDone(t, day)).length;
+ const openPO = W.orders.filter(o => o.status !== 'Received').length, lots = (W.batches || []).filter(b => E.inM(b.date)).length;
+ const fig = {
+  'pf-analytics': [m2(F.sales) + ' ' + C(), 'Net sales this month'],
+  'pf-tasks': [String(open), 'Tasks open today'],
+  'pf-ordering': [String(openPO), 'Orders waiting for delivery'],
+  'pf-menu-planning': [String(W.mains.length + W.subs.length), 'Recipes costed'],
+  'pf-inventory': [String(E.inv.toOrder), 'Items below par'],
+  'pf-accounting': [can('pl') ? m2(E.pnl.net[E.pnl.mi]) + ' ' + C() : pc(F.sales ? (F.actual > 0 ? F.actPct : F.theoPct) : null), can('pl') ? 'Net profit this month' : 'Food cost %'],
+  'pf-production': [String(lots), 'Batches this month'],
+  'pf-traceability': [String(inMonth(W.purchases).length), 'Invoice lines traced this month']
+ };
+ return head('Platform overview', 'Every section described on the website, working on your kitchen\'s data. Pick a section, or open one of its screens directly.') +
+  `<div class="qs-pfgrid">${PF.map(([k, title, icon, desc, tabs]) => `<article class="qs-pf"><a class="qs-pfmain" href="#app-${k}"><span class="qs-pfic"><svg width="22" height="22"><use href="#${icon}"/></svg></span><h3>${T(title)}</h3><p>${T(desc)}</p><b class="qs-pffig">${fig[k][0]}</b><small>${T(fig[k][1])}</small></a><div class="qs-pfchips">${tabs.filter(([t]) => S[t]).map(([t, l]) => `<a href="#app-${k}.${t}">${T(l)}</a>`).join('')}</div></article>`).join('')}</div>`;
+});
+
+/* TASKS: today's work for every station in one list */
+scr('tasks', 'Today\'s tasks', null, () => {
+ const day = ui.tkDay || QL.today(), list = dayTasks(day).slice().sort((a, b) => String(a.due || '99').localeCompare(String(b.due || '99')));
+ const done = list.filter(t => taskDone(t, day)), open = list.filter(t => !taskDone(t, day));
+ const prep = W.prep[day] || [], prepLeft = prep.filter(x => !x.done).length, ch = W.checks[day] || {};
+ const cnt = k => (ch[k] || []).filter(Boolean).length, tot = k => QL.CHECKS[k].length;
+ const temps = W.temps.filter(t => t.date === day).length, tempsDue = W.equip.length * 2;
+ const deliv = W.orders.filter(o => o.deliver === day && o.status !== 'Received');
+ const card = t => `<li class="qs-task${taskDone(t, day) ? ' done' : ''}"><label>${fchk('tasks|@' + t.id + '|doneOn|' + day, taskDone(t, day))}<span><b>${esc(t.title)}</b><small>${[t.due, t.station, t.who].filter(Boolean).map(esc).join(' · ')}${t.rep === 'daily' ? ' · ' + T('Every day') : ''}</small></span></label>${del('tasks|@' + t.id)}</li>`;
+ const auto = [
+  ['Prep list', T('{a} of {b} items still to prep', {a: prepLeft, b: prep.length}), prepLeft ? 'gold' : 'good', '#app-pf-tasks.prep'],
+  ['Opening checks', T('{a} of {b} done', {a: cnt('open'), b: tot('open')}), cnt('open') < tot('open') ? 'gold' : 'good', '#app-pf-tasks.safety'],
+  ['Closing checks', T('{a} of {b} done', {a: cnt('close'), b: tot('close')}), cnt('close') < tot('close') ? 'gold' : 'good', '#app-pf-tasks.safety'],
+  ['Temperature records', T('{a} of {b} done', {a: temps, b: tempsDue}), temps < tempsDue ? 'gold' : 'good', '#app-pf-tasks.safety'],
+  ['Deliveries expected', deliv.length ? deliv.map(o => o.no + ' · ' + o.sup).join(', ') : T('None today'), deliv.length ? 'gold' : 'good', '#app-pf-ordering.receiving']
+ ];
+ const pctDone = list.length ? Math.round(done.length / list.length * 100) : 0;
+ return head('Today\'s tasks', 'Every station\'s work for the day in one list: your own tasks, plus the prep list, checks, temperature records and deliveries from the other screens. Tick a task when it is done.', printBtn('qsTasks')) +
+  `<datalist id="dlStaff">${W.staff.map(s => `<option value="${esc(s.name)}">`).join('')}</datalist>` +
+  `<div class="qs-filters"><label>${T('Date')}<input type="date" data-ui="tkDay" value="${day}"></label></div>` +
+  kpis([[String(open.length), 'Open tasks', open.length ? 'warn' : ''], [String(done.length), 'Done'], [String(prepLeft), 'Prep items left'], [cnt('open') + '/' + tot('open'), 'Opening checks']]) +
+  `<div class="qs-progress" aria-label="${esc(T('Done'))}"><span style="width:${pctDone}%"></span><em>${pctDone}% ${T('done')}</em></div>` +
+  panel('Add a task', addForm('task', field('Task', ainp('title', 'text', 'required')) + field('Station', ainp('station', 'text', 'placeholder="Hot line, Cold line, Bar"')) + field('Assigned to', ainp('who', 'text', 'list="dlStaff"')) + field('Due time', ainp('due', 'time')) + field('Repeat', asel('rep', [['once', T('Today only')], ['daily', T('Every day')]])), 'Add task')) +
+  `<div id="qsTasks" class="qs-printable qs-g2">` +
+  panel(T('To do') + ` (${open.length})`, `<ul class="qs-tasks">${open.map(card).join('') || `<li class="qs-mute">${T('Nothing left for today.')}</li>`}</ul>`) +
+  panel(T('Done') + ` (${done.length})`, `<ul class="qs-tasks">${done.map(card).join('') || `<li class="qs-mute">${T('Nothing ticked yet.')}</li>`}</ul>`) + `</div>` +
+  panel('From the other screens', `<ul class="qs-autolist">${auto.map(([l, v, tone, href]) => `<li><a href="${href}"><b>${T(l)}</b><span>${esc(v)}</span>${badge(tone === 'good' ? 'Done' : 'Open', tone)}</a></li>`).join('')}</ul>`);
+});
+
+/* PRODUCTION: batch recipes scaled to any quantity, logged with a lot number */
+scr('production', 'Production planner', null, () => {
+ const p = ui.prod || (ui.prod = {sub: W.subs[0] ? W.subs[0].id : '', n: 1});
+ if (!E.subBy[p.sub] && W.subs[0]) p.sub = W.subs[0].id;
+ const s = E.subBy[p.sub], n = Math.max(0.25, +p.n || 1), today = QL.today();
+ const prep = (W.prep[today] || []).map(x => ({x, s: W.subs.find(y => y.name.toLowerCase() === String(x.what).toLowerCase())})).filter(o => o.s && !o.x.done);
+ let plan = `<p class="qs-mute">${T('Add a sub recipe first in Sub recipes.')}</p>`;
+ if (s) {
+  const c = E.subCalc(s), steps = String(s.steps || '').split(/\n+/).filter(Boolean);
+  plan = `<div id="qsProd" class="qs-printable"><h2 class="qs-printonly">${esc(s.name)} × ${q2(n)}</h2>` + kpis([[q2(c.out * n / 1000) + ' kg', 'Yield'], [m2(c.total * n) + ' ' + C(), 'Batch cost'], [m2(c.perG * 1000) + ' ' + C(), 'Cost per kg']]) +
+   tbl([T('Ingredient'), [T('Per batch (g)'), 1], [T('Needed (g)'), 1], [lab('Cost', 1), 1]], c.lines.map(l => `<tr>${td(esc(E.refName(l.r)))}${td(q2(l.q), 1)}${td(`<b>${q2(l.q * n)}</b>`, 1)}${td(m2(l.cost * n), 1)}</tr>`)) +
+   (steps.length ? `<h3 class="qs-sub3">${T('Method')}</h3><ol class="qs-steps">${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '') + `</div>` +
+   `<div class="qs-actions"><button type="button" data-act="prodLog">${T('Log this batch')}</button><button type="button" class="ghost" data-act="prodToPrep">${T('Add to today\'s prep list')}</button>${printBtn('qsProd')}</div>`;
+ }
+ const lots = (W.batches || []).slice().sort((a, b) => a.date < b.date ? 1 : -1);
+ return head('Production planner', 'Pick a sub recipe and the number of batches. The ingredients are scaled to the gram with their cost. Log the batch to give it a lot number and a use-by date for traceability.') +
+  (prep.length ? panel('From today\'s prep list', `<div class="qs-chips">${prep.map(o => { const left = Math.max(0, N(o.x.par) - N(o.x.onhand)), c = E.subCalc(o.s), b = c.out > 0 ? Math.max(0.25, Math.ceil(left * 1000 / c.out * 4) / 4) : 1; return `<button type="button" class="ghost sm" data-act="prodPick" data-sub="${o.s.id}" data-n="${b}">${esc(o.s.name)} · ${q2(left)} ${esc(o.x.unit || '')} → ${q2(b)} ${T('batches')}</button>`; }).join('')}</div>`) : '') +
+  panel('Plan a batch', `<div class="qs-form2">${field('Sub recipe', `<select data-ui="prod.sub">${W.subs.map(x => `<option value="${x.id}"${x.id === p.sub ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`)}${field('Batches', `<input type="number" min="0.25" step="0.25" data-ui="prod.n" value="${n}">`)}</div>` + plan) +
+  panel('Production log', tbl(['Lot No.', 'Date', 'Sub recipe', ['Batches', 1], ['Yield (kg)', 1], [lab('Cost', 1), 1], 'Made by', 'Use by', 'Status', ''].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), lots.map(b => { const sb = E.subBy[b.sub], c = sb ? E.subCalc(sb) : {out: 0, total: 0}, exp = b.useBy && b.useBy < today; return `<tr>${td(`<a href="#app-pf-traceability.trace" data-act="traceOpen" data-q="${esc(b.no)}">${esc(b.no)}</a>`)}${td(esc(b.date))}${td(esc(sb ? sb.name : '?'))}${td(q2(b.n), 1)}${td(q2(c.out * b.n / 1000), 1)}${td(m2(c.total * b.n), 1)}${td(esc(b.by || ''))}${td(fin('batches|@' + b.id + '|useBy', b.useBy, 'd'))}${td(badge(exp ? 'Expired' : 'In use', exp ? 'bad' : 'good'))}${td(del('batches|@' + b.id))}</tr>`; }), {empty: 'No batches logged yet.'}));
+});
+
+/* TRACEABILITY: from the supplier invoice and delivery note to the batch and the dish */
+scr('trace', 'Traceability', null, () => {
+ const q = String(ui.trQ || '').trim(), ql = q.toLowerCase();
+ const lot = (W.batches || []).find(b => b.no.toLowerCase() === ql), item = !lot && findItem(q);
+ const invLines = !lot && !item && q ? W.purchases.filter(p => String(p.inv || '').toLowerCase() === ql) : [];
+ const grnOf = p => p.src === 'grn' || p.src === 'cn' ? W.grn.find(g => g.id === p.ref) : W.grn.find(g => g.inv && g.inv === p.inv);
+ const usesItem = (ref, id, depth = 0) => { if (depth > 8) return false; if (ref === 'I:' + id) return true; if (ref[0] === 'S') { const s = E.subBy[ref.slice(2)]; return !!s && s.lines.some(l => usesItem(l.r, id, depth + 1)); } return false; };
+ const kindOf = p => p.src === 'cn' ? badge('Credit note', 'bad') : p.src === 'grn' ? badge('Received', 'good') : badge('Purchase');
+ const search = `<div class="qs-filters qs-tracebar"><label>${T('Item, lot number or invoice number')}<input data-ui="trQ" list="dlTrace" value="${esc(q)}" placeholder="${esc(T('For example: Tomato, LOT-0001, INV-1004'))}"></label></div><datalist id="dlTrace">${W.items.map(i => `<option value="${esc(i.name)}">`).join('')}${(W.batches || []).map(b => `<option value="${esc(b.no)}">`).join('')}${[...new Set(W.purchases.map(p => p.inv).filter(Boolean))].slice(-40).map(v => `<option value="${esc(v)}">`).join('')}</datalist>`;
+ const intro = 'Type an item, a lot number or an invoice number. You see where it came from (supplier, invoice, delivery note), where it went (batches, dishes, sales) and every change made to it.';
+ let body = '';
+ if (item) {
+  const it = item, ic = E.ic[it.id], sup = supOf(it.sup) || {};
+  const rows = W.purchases.filter(p => p.item === it.id).slice().sort((a, b) => a.date < b.date ? 1 : -1);
+  const subs = W.subs.filter(s => usesItem('S:' + s.id, it.id)), dishes = W.mains.filter(m => m.lines.some(l => usesItem(l.r, it.id)));
+  const sold = id => W.sales.filter(s => s.dish === id && E.inM(s.date)).reduce((t, s) => t + N(s.qty), 0);
+  const lotsUsing = (W.batches || []).filter(b => subs.find(s => s.id === b.sub));
+  const wastes = W.waste.filter(w => w.item === it.id);
+  const changes = W.log.filter(l => l.item === it.name);
+  body = kpis([[esc(it.sup || '–'), 'Supplier'], [esc(it.loc || '–'), 'Location'], [m2(ic ? ic.cur : 0) + ' ' + C() + ' / ' + esc(it.unit), 'Current price'], [String(rows.length), 'Deliveries and invoices']]) +
+   (sup.email || sup.phone || sup.contact ? `<p class="qs-contact"><b>${esc(sup.name || it.sup)}</b>${sup.contact ? ' · ' + esc(sup.contact) : ''}${sup.phone ? ' · ' + esc(sup.phone) : ''}${sup.email ? ' · ' + esc(sup.email) : ''}</p>` : '') +
+   panel('Where it came from', tbl(['Date', 'Type', 'Invoice / Ref No.', 'Delivery note', 'GRN No.', 'Supplier', ['Qty', 1], [lab('Unit Price Used', 1), 1]].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), rows.map(p => { const g = grnOf(p); return `<tr>${td(esc(p.date))}${td(kindOf(p))}${td(esc(p.inv || ''))}${td(esc(g && g.dn || ''))}${td(esc(g ? g.no : ''))}${td(esc(it.sup || ''))}${td(q2(p.qty) + ' ' + esc(it.unit), 1)}${td(m2(num(p.price) != null ? p.price : (ic ? ic.cur : 0)), 1)}</tr>`; }), {empty: 'No purchases for this item yet.'})) +
+   panel('Where it went', `<div class="qs-g2"><div><h3 class="qs-sub3">${T('Sub recipes and batches')}</h3><ul class="qs-tracelist">${subs.map(s => `<li><b>${esc(s.name)}</b>${lotsUsing.filter(b => b.sub === s.id).map(b => ` <button type="button" class="ghost sm" data-act="traceOpen" data-q="${esc(b.no)}">${esc(b.no)} · ${esc(b.date)}</button>`).join('')}</li>`).join('') || `<li class="qs-mute">${T('Not used in a sub recipe.')}</li>`}</ul></div><div><h3 class="qs-sub3">${T('Dishes and sales this month')}</h3><ul class="qs-tracelist">${dishes.map(m => `<li><b>${esc(m.name)}</b> <span>${T('{n} sold', {n: q2(sold(m.id))})}</span></li>`).join('') || `<li class="qs-mute">${T('Not used in a dish.')}</li>`}</ul></div></div>`) +
+   panel('Wastage and changes', tbl(['Date', 'Type', 'Details', 'By'].map(c => T(c)), [...wastes.map(w => [w.date, T('Wastage'), q2(w.g) + ' g · ' + T(w.reason || ''), '']), ...changes.map(l => [String(l.t).slice(0, 10), T('Change'), T(l.field) + ': ' + l.before + ' → ' + l.after, l.user])].sort((a, b) => a[0] < b[0] ? 1 : -1).map(r => `<tr>${r.map(v => td(esc(v))).join('')}</tr>`), {empty: 'Nothing recorded.'}));
+ } else if (lot) {
+  const s = E.subBy[lot.sub], c = s ? E.subCalc(s) : {lines: [], out: 0};
+  const lastBuy = ref => { if (ref[0] !== 'I') return null; const id = ref.slice(2); return E.purchasesSorted.filter(p => p.item === id && p.date <= lot.date && p.src !== 'cn').pop() || null; };
+  const dishes = s ? W.mains.filter(m => m.lines.some(l => l.r === 'S:' + s.id)) : [];
+  const cool = W.haccp.filter(h => s && h.date === lot.date && String(h.product).toLowerCase().includes(s.name.split(',')[0].toLowerCase().split(' ')[0]));
+  body = kpis([[esc(lot.no), 'Lot No.'], [esc(s ? s.name : '?'), 'Sub recipe'], [esc(lot.date), 'Made on'], [esc(lot.useBy || '–'), 'Use by']]) +
+   panel('Ingredients in this batch and where each came from', tbl(['Ingredient', ['Qty (g)', 1], 'Supplier', 'Invoice / Ref No.', 'Delivery note', 'Bought on'].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), c.lines.map(l => { const p = lastBuy(l.r), g = p && grnOf(p), it = l.r[0] === 'I' ? E.itemBy[l.r.slice(2)] : null; return `<tr>${td(it ? `<button type="button" class="qs-link" data-act="traceOpen" data-q="${esc(it.name)}">${esc(it.name)}</button>` : esc(E.refName(l.r)))}${td(q2(l.q * lot.n), 1)}${td(esc(it ? it.sup : T('(sub recipe)')))}${td(esc(p ? p.inv || '' : '–'))}${td(esc(g && g.dn || ''))}${td(esc(p ? p.date : '–'))}</tr>`; }))) +
+   panel('Where it went', `<ul class="qs-tracelist">${dishes.map(m => `<li><b>${esc(m.name)}</b> <span>${T('{n} sold since {d}', {n: q2(W.sales.filter(x => x.dish === m.id && x.date >= lot.date && (!lot.useBy || x.date <= lot.useBy)).reduce((t, x) => t + N(x.qty), 0)), d: lot.date})}</span></li>`).join('') || `<li class="qs-mute">${T('Not used in a dish.')}</li>`}</ul>` + (cool.length ? `<p class="qs-mute">${T('Food safety records that day:')} ${cool.map(h => esc(T((QL.HACCP_TYPES[h.type] || {}).label || h.type)) + ' ' + esc(h.t) + '°C').join(', ')}</p>` : ''));
+ } else if (invLines.length) {
+  const g = grnOf(invLines[0]);
+  body = kpis([[esc(q), 'Invoice / Ref No.'], [esc(invLines[0].date), 'Date'], [esc(g && g.dn || '–'), 'Delivery note'], [m2(invLines.reduce((t, p) => t + E.purchTotal(p), 0)) + ' ' + C(), 'Total']]) +
+   panel('Lines on this invoice', tbl(['Item Name', 'Supplier', ['Qty', 1], [lab('Total', 1), 1], ''].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), invLines.map(p => { const it = E.itemBy[p.item]; return `<tr>${td(esc(it ? it.name : '?'))}${td(esc(it ? it.sup : ''))}${td(q2(p.qty) + ' ' + esc(it ? it.unit : ''), 1)}${td(m2(E.purchTotal(p)), 1)}${td(it ? `<button type="button" class="ghost sm" data-act="traceOpen" data-q="${esc(it.name)}">${T('Trace')}</button>` : '')}</tr>`; })));
+ } else {
+  const lots = (W.batches || []).slice(-6).reverse(), grns = W.grn.slice(-4).reverse();
+  body = (q ? `<p class="qs-mute">${T('Nothing found for "{q}".', {q: esc(q)})}</p>` : '') + panel('Start from a recent batch, delivery or item', `<div class="qs-chips">${lots.map(b => `<button type="button" class="ghost sm" data-act="traceOpen" data-q="${esc(b.no)}">${esc(b.no)} · ${esc((E.subBy[b.sub] || {}).name || '')}</button>`).join('')}${grns.map(g => `<button type="button" class="ghost sm" data-act="traceOpen" data-q="${esc(g.inv || g.no)}">${esc(g.no)} · ${esc(g.sup)}</button>`).join('')}${W.items.slice(0, 6).map(i => `<button type="button" class="ghost sm" data-act="traceOpen" data-q="${esc(i.name)}">${esc(i.name)}</button>`).join('')}</div>`);
+ }
+ return head('Traceability', intro) + search + body;
+}, null, true);
+
 /* ---------- shell ---------- */
 const GROUPS = ['overview', 'setup', 'recipes', 'daily', 'month', 'helpers'];
 const ICON = {dashboard: 'i-dash', account: 'i-team'};
@@ -901,7 +1031,8 @@ function navHtml() {
  const vis = k => !S[k].perm || can(S[k].perm);
  const link = k => `<a href="#app-${k}" data-k="${k}">${T(S[k].title)}</a>`;
  const open = ui.mdOpen !== false;
- return `<a href="#app-dashboard" data-k="dashboard" class="qs-top-link"><svg width="20" height="20"><use href="#i-dash"/></svg>${T('Dashboard')}</a>` +
+ return `<p class="qs-navh">${T('Platform')}</p><div class="qs-pfnav">` + [['overview', 'i-dash', 'Overview'], ...PF.map(x => [x[0], x[2], x[1]])].map(([k, ic, l]) => `<a href="#app-${k}" data-k="${k}" class="qs-top-link"><svg width="20" height="20"><use href="#${ic}"/></svg>${T(l)}</a>`).join('') + `</div><p class="qs-navh">${T('Workspace')}</p>` +
+  `<a href="#app-dashboard" data-k="dashboard" class="qs-top-link"><svg width="20" height="20"><use href="#i-dash"/></svg>${T('Dashboard')}</a>` +
   (() => { const ks = Object.keys(S).filter(k => S[k].group === 'cost' && vis(k)); return ks.length ? `<div class="qs-mdl qs-sub">${ks.map(link).join('')}</div>` : ''; })() +
   `<a href="#app-recipebooks" data-k="recipebooks" class="qs-top-link"><svg width="20" height="20"><use href="#i-pot"/></svg>${T('Recipe Books')}</a>` +
   `<a href="#app-events" data-k="events" class="qs-top-link"><svg width="20" height="20"><use href="#i-pot"/></svg>${T('Events & Catering')}</a>` +
@@ -926,7 +1057,7 @@ function fillShell() {
  $('qsWho').innerHTML = `${T('Logged in:')} <b>${esc(ctx.u.name)}</b> · ${esc(T(QL.ROLES[role()]))}`;
  $('qsLang').textContent = window.QLI18N && QLI18N.lang() === 'ar' ? 'English' : 'عربي';
  const ban = $('qsBanner');
- if (ctx.demo) { ban.hidden = false; ban.innerHTML = `<span>${T('Free demo: one sample dish so you can see every screen. Changes stay in this browser.')}</span><a href="#signup">${T('Create your account')}</a>`; }
+ if (ctx.demo) { ban.hidden = false; ban.innerHTML = `<span>${T('Free demo: a sample restaurant with sample data, so you can try every section. Changes stay in this browser.')}</span><button type="button" class="ghost sm" data-act="demoReset">${T('Reset the demo')}</button><a href="#signup">${T('Create your account')}</a>`; }
  else ban.hidden = true;
 }
 
@@ -952,8 +1083,9 @@ function render() {
  document.querySelectorAll('#qsNav a[data-k]').forEach(a => a.classList.toggle('on', a.dataset.k === cur));
  $('qsMonth').value = W.settings.month; $('qsCur').value = C();
  fillShell();
- let html;
- const s = S[cur];
+ let html, hubHtml = '';
+ let s = S[cur];
+ if (s && s.hub) { const t = hubTab(s); hubHtml = hubHead(s, t); s = S[t]; }
  if (gated) html = can('billing') ? billingHtml(true) : `<div class="qs-lock"><h2>${T('This workspace is waiting for its subscription.')}</h2><p>${T('Ask the owner to complete the payment.')}</p></div>`;
  else if (!s) html = S.dashboard.render();
  else if (s.perm && !can(s.perm)) html = restricted();
@@ -962,6 +1094,7 @@ function render() {
  const y = v.dataset.k === cur ? scrollY : 0;
  const withTools = s && (s.group === 'reports' || s.tools) && !/qs-lock/.test(html.slice(0, 200));
  if (withTools) html = `<div id="qsReport" class="qs-printable">${html}</div>`;
+ if (hubHtml) html = hubHtml + html;
  v.innerHTML = html; v.dataset.k = cur;
  if (withTools) { const hd = v.querySelector('.qs-hd'); if (hd) { hd.querySelectorAll('[data-act="print"]').forEach(b => b.remove()); let x = hd.querySelector('.qs-hdx'); if (!x) { x = document.createElement('div'); x.className = 'qs-hdx'; hd.appendChild(x); } x.insertAdjacentHTML('beforeend', `<div class="qs-rtools"><button type="button" class="ghost sm" data-act="repShare">${T('Share')}</button><button type="button" class="ghost sm" data-act="repPrint">${T('Print')}</button><button type="button" class="ghost sm" data-act="repCsv">${T('Download (Excel)')}</button></div>`); } }
  if (cur === 'dashboard' && (!animDash.last || animDash.last !== E.mo + role())) { animDash.last = E.mo + role(); animDash(v); }
@@ -1022,7 +1155,8 @@ const ADD = {
  prep: f => { const day = ui.prepDay || QL.today(); (W.prep[day] = W.prep[day] || []).push({id: uid(), what: f.what.replace(/\s*\(sub recipe\)$/i, ''), unit: f.unit, par: num(f.par) ?? '', onhand: num(f.onhand) ?? '', station: f.station, who: f.who, done: false}); },
  temp: f => { W.temps.push({id: uid(), date: f.date, time: f.time, unit: f.unit, t: num(f.t), by: f.by, action: f.action}); const e = W.equip.find(x => x.id === f.unit), k = e && QL.EQUIP_KINDS[e.kind]; if (k && (num(f.t) < k.min || num(f.t) > k.max) && !f.action) toast(T('Out of range: write the corrective action.')); },
  haccp: f => { W.haccp.push({id: uid(), date: f.date, time: f.time, type: f.type, product: f.product, t: num(f.t) ?? '', t2: num(f.t2) ?? '', t6: num(f.t6) ?? '', by: f.by, action: f.action}); },
- equip: f => { W.equip.push({id: uid(), name: f.name, kind: f.kind}); }
+ equip: f => { W.equip.push({id: uid(), name: f.name, kind: f.kind}); },
+ task: f => { if (!f.title) return 'Type the task.'; W.tasks = W.tasks || []; W.tasks.push({id: uid(), title: f.title, station: f.station || '', who: f.who || '', due: f.due || '', rep: f.rep === 'daily' ? 'daily' : 'once', date: ui.tkDay || QL.today(), doneOn: {}}); }
 };
 
 /* ---------- events ---------- */
@@ -1134,7 +1268,7 @@ const A = {
  grnCancel: () => { ui.grn = null; render(); },
  grnSave: () => {
   const g = ui.grn; if (!g.lines.some(l => N(l.qty) > 0)) { toast(T('Type the received quantities.')); return; }
-  const rec = {id: uid(), no: nextNo('grn', 'GRN'), order: g.order, orderNo: g.orderNo || '', date: g.date, sup: g.sup, inv: g.inv, lines: g.lines.filter(l => N(l.qty) > 0).map(l => ({...l}))};
+  const rec = {id: uid(), no: nextNo('grn', 'GRN'), order: g.order, orderNo: g.orderNo || '', date: g.date, sup: g.sup, inv: g.inv, dn: g.dn || '', lines: g.lines.filter(l => N(l.qty) > 0).map(l => ({...l}))};
   W.grn.push(rec);
   rec.lines.forEach(l => { const c = E.ic[l.item]; const changed = c && num(l.price) != null && Math.abs(+l.price - c.cur) > 0.00001; W.purchases.push({id: uid(), date: g.date, inv: g.inv || rec.no, item: l.item, qty: N(l.qty), price: changed ? +l.price : '', src: 'grn', ref: rec.id}); });
   if (g.order) { const o = W.orders.find(x => x.id === g.order); if (o) { const got = {}; W.grn.filter(x => x.order === o.id).forEach(x => x.lines.forEach(l => got[l.item] = (got[l.item] || 0) + N(l.qty))); o.status = o.lines.every(l => (got[l.item] || 0) >= N(l.qty)) ? 'Received' : 'Partly received'; } }
@@ -1161,7 +1295,12 @@ const A = {
  posImport: () => { const pv = posPreview(); if (!pv.ok.length) { toast(T('Nothing to import.')); return; } const batch = uid(); pv.ok.forEach(r => W.sales.push({id: uid(), date: r.date, time: r.time || '', dish: r.dish, qty: r.qty, src: 'pos', batch})); W.settings.posMap = ui.posImp.map; ui.posImp = null; save(); render(); toast(T('{n} sales rows imported.', {n: pv.ok.length})); },
  posCancel: () => { ui.posImp = null; render(); },
  activatePreview: () => { QL.updateRestaurant(ctx.r.id, r => { r.status = 'active'; r.activatedAt = Date.now(); r.activatedBy = 'preview'; }); refreshCtx(); cur = 'dashboard'; location.hash = 'app-dashboard'; render(); toast(T('Workspace activated for testing.')); },
- openDemo: () => { QL.setSession({rid: 'demo', uid: 'owner'}); QL.LS.del('qls-ws-demo'); ctx = null; if (location.hash === '#app-dashboard') route('app-dashboard'); else location.hash = 'app-dashboard'; }
+ openDemo: t => { const to = 'app-' + (typeof t === 'string' && t ? t : 'overview'), was = QL.current(); if (!(was && was.demo)) { QL.setSession({rid: 'demo', uid: 'owner'}); QL.LS.del('qls-ws-demo'); ctx = null; } if (location.hash === '#' + to) route(to); else location.hash = to; },
+ demoReset: () => { W = QL.demoWS(); save(); ui = {mdOpen: ui.mdOpen}; render(); toast(T('The demo is back to its sample data.')); },
+ prodPick: t => { ui.prod = {sub: t.dataset.sub, n: +t.dataset.n || 1}; render(); },
+ prodLog: () => { const s = E.subBy[(ui.prod || {}).sub]; if (!s) return; const n = Math.max(0.25, +ui.prod.n || 1), d = QL.today(); W.batches = W.batches || []; const no = nextNo('lot', 'LOT'); W.batches.push({id: uid(), no, date: d, sub: s.id, n, by: ctx.u.name, useBy: addDays(d, 3), note: ''}); logChange('Production', s.name, 'batch logged', '', no); save(); render(); toast(T('Batch {no} logged.', {no})); },
+ prodToPrep: () => { const s = E.subBy[(ui.prod || {}).sub]; if (!s) return; const n = Math.max(0.25, +ui.prod.n || 1), d = QL.today(), c = E.subCalc(s); (W.prep[d] = W.prep[d] || []).push({id: uid(), what: s.name, unit: 'kg', par: Math.round(c.out * n / 10) / 100, onhand: 0, station: 'Production', who: '', done: false}); save(); render(); toast(T('Added to today\'s prep list.')); },
+ traceOpen: t => { ui.trQ = t.dataset.q || ''; if (!S[cur] || !(cur === 'trace' || (S[cur].hub && hubTab(S[cur]) === 'trace'))) { location.hash = 'app-pf-traceability.trace'; return; } render(); },
 };
 function savePO() {
  const d = ui.po; if (!d.sup) { toast(T('Pick the supplier.')); return null; } if (!d.lines.length) { toast(T('Add items to the order.')); return null; }
@@ -1239,12 +1378,14 @@ function printArea(id) {
 function refreshCtx() { ctx = QL.current(); }
 function route(h) {
  if (h === 'app-demo') { A.openDemo(); return true; }
+ if (/^app-demo-/.test(h)) { A.openDemo(h.slice(9)); return true; }
  if (!/^app(-|$)/.test(h)) return false;
  const prev = ctx && ctx.r.id;
  refreshCtx();
  if (!ctx) { location.hash = 'login'; return true; }
  if (!W || prev !== ctx.r.id) { loadWS(); ui = {mdOpen: QL.LS.get('qls-md') !== false}; }
- const k = h.replace(/^app-?/, '') || 'dashboard';
+ let k = h.replace(/^app-?/, '') || 'dashboard';
+ if (k.includes('.')) { const [a, b] = k.split('.'); k = a; ui.hub = ui.hub || {}; ui.hub[a] = b; }
  cur = S[k] ? k : 'dashboard';
  if (cur !== 'cards' && !/^app-cards/.test(h)) {} 
  if (!$('qsView')) { shell(); bind(); }

@@ -330,7 +330,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
    <div>
     <h1>The true cost of every plate, before it leaves the pass.</h1>
     <p class="lead">QL Costing is the back office for restaurants and central kitchens. Ingredients, yield tests, sub recipes and dishes live in one place, so one supplier price change updates every recipe, margin and menu price at once.</p>
-    <div class="ctas"><a class="btn light" href="#signup">Try the free demo</a><a class="btn line" href="#request-demo">Book a demo</a></div>
+    <div class="ctas"><a class="btn light" href="#app-demo">Try the free demo</a><a class="btn line" href="#request-demo">Book a demo</a></div>
    </div>
    <div class="facts">
     <div><b>One price</b><span>changed once, flows into every recipe that uses it</span></div>
@@ -358,6 +358,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
  <div class="in">
   <div class="sechead"><div><p class="eyebrow">Platform</p><h2>One platform for the whole kitchen office.</h2></div><p>Built from the costing workbooks QL uses with its own clients. The same formulas, without the broken links, copied tabs and version emails.</p></div>
   <div class="mods" id="mods"></div>
+  <p class="mods-cta"><a class="btn" href="#app-demo-overview">Open the platform overview in the demo →</a></p>
  </div>
 </section>
 
@@ -427,7 +428,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 <div class="blank"><b>Bank transfer</b><br>Bank name: ____<br>Account name: ____<br>Account number / IBAN: ____<br>Card / transfer details: ____</div>
 <p>Subscription price: <b>$49 / month</b> · <b>$490 / year</b></p>
 </div>
-<div class="qlcard"><h3>Free demo trial</h3><p>The demo shows <b>one sample dish only</b> so you understand every screen. Your real customer workspace is separate and starts <b>empty</b> — you add your own items, prices and recipes yourself.</p><div class="bigbtns"><a class="btn" href="#signup">Try free demo</a><a class="btn line" href="#contact">Ask about consulting</a></div></div>
+<div class="qlcard"><h3>Free demo trial</h3><p>The demo is <b>a sample restaurant with sample data</b>, so you can try every section hands-on: Analytics, Tasks, Ordering, Menu Planning, Inventory, Accounting, Production and Traceability. Your real customer workspace is separate and starts <b>empty</b> — you add your own items, prices and recipes yourself.</p><div class="bigbtns"><a class="btn" href="#app-demo">Try free demo</a><a class="btn line" href="#contact">Ask about consulting</a></div></div>
 </div></div></section>
 
 <section class="band">
@@ -452,7 +453,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
   <div><a class="logo" href="#home" style="padding:0;margin-bottom:14px"><svg width="34" height="34"><use href="#mark"/></svg><span style="color:var(--ink)">QL Costing<small>by QL Hospitality Group</small></span></a><p style="max-width:34ch">Restaurant and kitchen consulting, and the costing system behind it. Qatar and Lebanon.</p></div>
   <div><h4>Platform</h4><a href="#home">Overview</a><a href="#analytics">Analytics</a><a href="#tasks">Tasks</a><a href="#ordering">Ordering</a><a href="#menu-planning">Menu Planning</a><a href="#inventory">Inventory</a><a href="#accounting">Accounting</a></div>
   <div><h4>Solutions</h4><a href="#production">Production</a><a href="#traceability">Traceability</a><h4 style="margin-top:18px">Resources</h4><a href="#customer-stories">Customer Stories</a><a href="#blog">Blog</a></div>
-  <div><h4>Company</h4><a href="#about">About</a><a href="#contact">Contact</a><h4 style="margin-top:18px">Account</h4><a href="#login">Log in</a><a href="#signup">Try the free demo</a></div>
+  <div><h4>Company</h4><a href="#about">About</a><a href="#contact">Contact</a><h4 style="margin-top:18px">Account</h4><a href="#login">Log in</a><a href="#app-demo">Try the free demo</a></div>
  </div>
  <div class="in base"><span>© <span id="yr"></span> QL Hospitality Group</span><span>hospitalityql.com</span></div>
 </footer>
@@ -518,7 +519,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
    <button type="submit">Create workspace</button>
   </form>
   <p class="alt">Have an account? <a href="#login">Log in</a></p>
-  <p class="alt">Just looking? <a href="#app-demo">Open the free demo</a> (one sample dish).</p>
+  <p class="alt">Just looking? <a href="#app-demo">Open the free demo</a> (a sample restaurant with sample data).</p>
  </div></div>
 </div>
 
@@ -697,7 +698,7 @@ const PAGE={
   ['P&L by month','Twelve months side by side with food cost, labour, prime cost and net profit, in USD or QAR.','accounting-pnl','tablet'],
   ['Labour cost from the roster','Monthly pay pro-rated by days worked, plus overtime and bonuses, flows straight into the P&L.','accounting-labour','team'],
   ['POS sales import','Bring in the day\'s item sales from any POS that exports Excel or CSV. Dish names are matched once and remembered.','accounting-pos','scan']]},
- production:{eye:'Production',h:'Central kitchen production, scaled from the recipe.',lead:'Batch recipes and prep lists come from the same costed recipes, so production makes what every outlet needs, at a known cost.',mock:'production',rows:[
+ production:{eye:'Production',h:'Central kitchen production, scaled from the recipe.',lead:'Batch recipes and prep lists come from the same costed recipes, so production makes what each station needs, at a known cost.',mock:'production',rows:[
   ['Batch recipes','Sub recipes carry their cooked yield, so any number of batches turns into exact ingredient quantities and cost.','production-batch','portioning'],
   ['Prep lists by station','Par, on hand and what to prepare for each station, so production makes what the service needs and no more.','production-prep','pass'],
   ['Cooling and blast chilling','Cooling, blast chiller and blast freezer records keep production safe and ready for an inspection.','production-cooling','shelves']]},
@@ -706,14 +707,16 @@ const PAGE={
   ['Food safety on record','Temperatures, cooking, cooling and corrective actions recorded against your country\'s reference, with certificates kept on file.','trace-haccp','shelves'],
   ['Every change logged','Prices, quantities and recipes keep a history of what changed, when and by whom.','trace-log','tablet']]}
 };
+const ROWTAB={analytics:['dashboard','salesrep','foodcost'],tasks:['prep','safety','rota'],ordering:['purchasing','receiving','alerts'],'menu-planning':['mains','menueng','recipebooks'],inventory:['inventory','consumption','wastage'],accounting:['pnl','labour','pos'],production:['production','prep','safety'],traceability:['trace','safety','changes']};
+const tryHref=(k,i)=>{const t=(ROWTAB[k]||[])[i];return '#app-demo-pf-'+k+(t?'.'+t:'')};
 function pageHtml(k){
  const p=PAGE[k];
  const related=PLATFORM.filter(([kk])=>kk!==k).slice(0,3);
- return `<section class="band phero"><div class="in pgrid"><div><p class="eyebrow">${p.eye}</p><h1>${p.h}</h1><p class="lead">${p.lead}</p><div class="ctas"><a class="btn light" href="#request-demo">Book a demo</a><a class="btn line" href="#signup">Try the free demo</a></div></div><div>${MOCK[p.mock]()}</div></div></section>`+
-  `<section class="band soft"><div class="in"><div class="three">${p.rows.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('')}</div></div></section>`+p.rows.map(([t,d,s,a],i)=>`<section class="band${i%2?' soft':''}"><div class="in frow${i%2?' rev':''}"><div><p class="eyebrow">${p.eye.split(' · ').pop()}</p><h2>${t}</h2><p>${d}</p></div>${art(a,s,t)}</div></section>`).join('')+
+ return `<section class="band phero"><div class="in pgrid"><div><p class="eyebrow">${p.eye}</p><h1>${p.h}</h1><p class="lead">${p.lead}</p><div class="ctas"><a class="btn light" href="${tryHref(k)}">Try ${(PLATFORM.find(x=>x[0]===k)||[,p.eye.split(' · ').pop()])[1]} in the demo</a><a class="btn line" href="#request-demo">Book a demo</a></div></div><div>${MOCK[p.mock]()}</div></div></section>`+
+  `<section class="band soft"><div class="in"><div class="three">${p.rows.map(([t,d],i)=>`<a class="three-try" href="${tryHref(k,i)}"><b>${t}</b><p>${d}</p><span class="try">Open it in the demo →</span></a>`).join('')}</div></div></section>`+p.rows.map(([t,d,s,a],i)=>`<section class="band${i%2?' soft':''}"><div class="in frow${i%2?' rev':''}"><div><p class="eyebrow">${p.eye.split(' · ').pop()}</p><h2>${t}</h2><p>${d}</p><p><a class="btn line sm" href="${tryHref(k,i)}">Try it in the demo →</a></p></div>${art(a,s,t)}</div></section>`).join('')+
   `<section class="band"><div class="in"><p class="eyebrow">Works with</p><h2 style="margin-bottom:24px">The rest of the platform</h2><div class="pcards">${related.map(([kk,t,ic,d])=>`<a class="pcard" href="#${kk}">${ico(ic,28)}<b>${t}</b><span>${d}</span></a>`).join('')}</div></div></section>`+ctaBand();
 }
-const ctaBand=()=>`<section class="band cta"><div class="in"><h2>See your own menu costed in the first week.</h2><p>Book a 30-minute walkthrough. Bring one recipe and a supplier invoice, and we will cost it with you live.</p><div class="ctas"><a class="btn light" href="#request-demo">Book a demo</a><a class="btn line" href="#signup">Try the free demo</a></div></div></section>`;
+const ctaBand=()=>`<section class="band cta"><div class="in"><h2>See your own menu costed in the first week.</h2><p>Book a 30-minute walkthrough. Bring one recipe and a supplier invoice, and we will cost it with you live.</p><div class="ctas"><a class="btn light" href="#request-demo">Book a demo</a><a class="btn line" href="#app-demo">Try the free demo</a></div></div></section>`;
 const SITE={
  'customer-stories':()=>`<section class="band phero"><div class="in"><p class="eyebrow">Customer Stories</p><h1>Kitchens running on QL.</h1><p class="lead">Each story follows the same format: the problem, the solution, one documented result and a quote. Real stories are published only with the client's permission.</p></div></section><section class="band"><div class="in"><div class="chips">${['All','Lebanese restaurants','Cafés and bistros','Central kitchens','Hotels'].map((c,i)=>`<span class="${i?'':'on'}">${c}</span>`).join('')}</div><article class="story tpl"><p class="ill">Illustrative template · not a real client</p><div class="story-grid">${art('pass','story-1-photo','Client kitchen photo')}<div><p class="eyebrow">[Restaurant name] · [City] · [Kitchen type]</p><h3>[Headline: the outcome in the client's words]</h3><dl class="pssr"><dt>Problem</dt><dd>[What was going wrong before QL, as the client describes it]</dd><dt>Solution</dt><dd>[Which QL modules they use and how they set them up]</dd><dt>Result</dt><dd>[One result the client documents and approves, with its period]</dd></dl><blockquote>[Quote from the owner or chef, approved by them]<cite>[Name, role]</cite></blockquote></div></div></article><div class="first"><h3>Want your kitchen to be our first story?</h3><p>Start with a walkthrough and a trial workspace.</p><a class="btn" href="#request-demo">Book a demo</a></div></div></section>`,
  blog:()=>`<section class="band phero"><div class="in"><p class="eyebrow">Blog</p><h1>Notes from the kitchen office.</h1><p class="lead">Costing, menu engineering, food safety and running a kitchen, written by the QL team.</p></div></section><section class="band"><div class="in"><div class="chips">${['All','Costing','Menu engineering','Food safety','Operations'].map((c,i)=>`<span class="${i?'':'on'}">${c}</span>`).join('')}</div><div class="posts">${[1,2,3,4,5,6].map(i=>`<article class="post empty">${slot('blog-'+i,'Article image','16/9')}<p class="eyebrow">Article slot ${i}</p><h3>Article coming soon</h3><p>Title, date, author and summary go here when the article is written.</p></article>`).join('')}</div></div></section>`,

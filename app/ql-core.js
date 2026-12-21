@@ -144,22 +144,129 @@ QL.blankWS = () => ({
  dens: QL.DENSITIES.map(([ing, d]) => ({id: QL.uid(), ing, d, link: '', note: ''})),
  orders: [], grn: [], credits: [],
  equip: [{id: QL.uid(), name: 'Fridge 1', kind: 'chiller'}, {id: QL.uid(), name: 'Freezer 1', kind: 'freezer'}],
- temps: [], checks: {}, haccp: [], prep: {}, covers: {}, events: [], rota: {}, leave: [], fsLog: {}, cleanLog: {}, sops: {}, certs: [], sickCerts: [], log: [], seq: {}
+ temps: [], checks: {}, haccp: [], prep: {}, covers: {}, events: [], rota: {}, leave: [], tasks: [], batches: [], fsLog: {}, cleanLog: {}, sops: {}, certs: [], sickCerts: [], log: [], seq: {}
 });
-/* demo: one sample dish so a visitor understands the screens (generic sample, not client data) */
+/* demo: a sample Lebanese restaurant so every screen can be tried hands-on (generic sample data, not a client) */
+QL.DEMO_V = 2;
 QL.demoWS = () => {
- const W = QL.blankWS(), I = (name, sup, cat, unit, price, qty, ap, ep, alg = []) => { const it = {id: QL.uid(), name, sup, unit, price, qty, cat, ap: ap || '', ep: ep || '', alg: QL.ALG.map(a => alg.includes(a))}; W.items.push(it); return it; };
- const ch = I('Chicken breast', 'Sample Meats', 'Poultry', 'kg', 9, 1000, 1000, 920);
- const po = I('Potato', 'Sample Produce', 'Vegetables', 'kg', 1.2, 1000, 1000, 820);
- const bu = I('Butter', 'Sample Dairy', 'Dairy & Cheese', 'kg', 8, 1000, '', '', ['Dairy']);
- const cr = I('Cream 35%', 'Sample Dairy', 'Dairy & Cheese', 'l', 4.5, 1000, '', '', ['Dairy']);
- const sa = I('Sea salt', 'Sample Dry Store', 'Spices & Salt', 'kg', 1, 1000);
- W.suppliers = [{id: QL.uid(), name: 'Sample Meats', contact: '', phone: '', email: ''}, {id: QL.uid(), name: 'Sample Produce', contact: '', phone: '', email: ''}, {id: QL.uid(), name: 'Sample Dairy', contact: '', phone: '', email: ''}, {id: QL.uid(), name: 'Sample Dry Store', contact: '', phone: '', email: ''}];
- const mash = {id: QL.uid(), name: 'Mashed potato', serv: 1, price: '', cooked: 1100, lines: [{r: 'I:' + po.id, q: 1000}, {r: 'I:' + bu.id, q: 100}, {r: 'I:' + cr.id, q: 150}, {r: 'I:' + sa.id, q: 10}], photo: '', steps: 'Peel and boil the potatoes until soft.\nDrain, mash with hot cream and butter.\nSeason with salt.'};
- W.subs.push(mash);
- W.mains.push({id: QL.uid(), name: 'Roast chicken with mash', serv: 1, price: 18, target: 0.3, cat: 'Mains', lines: [{r: 'I:' + ch.id, q: 220}, {r: 'S:' + mash.id, q: 180}, {r: 'I:' + bu.id, q: 10}, {r: 'I:' + sa.id, q: 2}], photo: '', steps: 'Season the chicken and roast at 200°C to 75°C core.\nRest 5 minutes.\nPlate with warm mash.'});
- const t = QL.today();
- W.sales.push({id: QL.uid(), date: t, dish: W.mains[0].id, qty: 12, src: 'manual'});
+ const W = QL.blankWS(), today = QL.today(), mo = today.slice(0, 7), pm = QL.addMonths(mo, -1);
+ let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+ const addD = (d, k) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + k); return x.toISOString().slice(0, 10); };
+ const SUP = [['Sample Poultry Co.', 'poultry'], ['Sample Meats', 'meats'], ['Sample Produce', 'produce'], ['Sample Dairy', 'dairy'], ['Sample Dry Store', 'drystore'], ['Sample Bakery', 'bakery'], ['Sample Coffee Roasters', 'coffee']];
+ W.suppliers = SUP.map(([name, k]) => ({id: QL.uid(), name, contact: 'Sales desk (sample)', phone: '', email: 'orders@' + k + '.example'}));
+ const IT = {};
+ const I = (key, name, sup, cat, unit, price, ap, ep, loc = 'Main Kitchen', alg = []) => { const it = {id: QL.uid(), name, loc, sup, unit, price: Math.round(price * 1.2 * 100) / 100, qty: 1000, cat, ap: ap || '', ep: ep || '', alg: QL.ALG.map(a => alg.includes(a))}; W.items.push(it); IT[key] = it; return it; };
+ I('chb', 'Chicken breast', 'Sample Poultry Co.', 'Poultry', 'kg', 9.5, 1000, 920);
+ I('cht', 'Chicken thigh, boneless', 'Sample Poultry Co.', 'Poultry', 'kg', 7.5, 1000, 900);
+ I('lam', 'Lamb shoulder', 'Sample Meats', 'Meat', 'kg', 16, 1000, 780);
+ I('bee', 'Beef mince', 'Sample Meats', 'Meat', 'kg', 11);
+ I('chk', 'Chickpeas, dry', 'Sample Dry Store', 'Dry Goods & Pasta', 'kg', 2.2);
+ I('tah', 'Tahini', 'Sample Dry Store', 'Oils, Vinegar & Sauces', 'kg', 6, '', '', 'Main Kitchen', ['Sesame']);
+ I('lem', 'Lemon', 'Sample Produce', 'Fruits', 'kg', 2.5, 1000, 450);
+ I('gar', 'Garlic', 'Sample Produce', 'Vegetables', 'kg', 4, 1000, 850);
+ I('tom', 'Tomato', 'Sample Produce', 'Vegetables', 'kg', 1.8, 1000, 950);
+ I('cuc', 'Cucumber', 'Sample Produce', 'Vegetables', 'kg', 1.6, 1000, 950);
+ I('let', 'Romaine lettuce', 'Sample Produce', 'Vegetables', 'kg', 3, 1000, 750);
+ I('pot', 'Potato', 'Sample Produce', 'Vegetables', 'kg', 1.2, 1000, 820);
+ I('par', 'Parsley', 'Sample Produce', 'Herbs', 'kg', 5, 1000, 700);
+ I('min', 'Mint', 'Sample Produce', 'Herbs', 'kg', 8, 1000, 600, 'Bar');
+ I('brd', 'Arabic bread', 'Sample Bakery', 'Bread & Bakery', 'kg', 2.5, '', '', 'Main Kitchen', ['Gluten']);
+ I('oli', 'Olive oil', 'Sample Dry Store', 'Oils, Vinegar & Sauces', 'l', 9);
+ I('veg', 'Vegetable oil', 'Sample Dry Store', 'Oils, Vinegar & Sauces', 'l', 3);
+ I('sum', 'Sumac', 'Sample Dry Store', 'Spices & Salt', 'kg', 14);
+ I('sal', 'Sea salt', 'Sample Dry Store', 'Spices & Salt', 'kg', 1);
+ I('but', 'Butter', 'Sample Dairy', 'Dairy & Cheese', 'kg', 8, '', '', 'Main Kitchen', ['Dairy']);
+ I('cre', 'Cream 35%', 'Sample Dairy', 'Dairy & Cheese', 'l', 4.5, '', '', 'Main Kitchen', ['Dairy']);
+ I('lab', 'Labneh', 'Sample Dairy', 'Dairy & Cheese', 'kg', 6, '', '', 'Main Kitchen', ['Dairy']);
+ I('mil', 'Milk, full fat', 'Sample Dairy', 'Dairy & Cheese', 'l', 1.4, '', '', 'Barista', ['Dairy']);
+ I('cof', 'Coffee beans', 'Sample Coffee Roasters', 'Frozen & Others', 'kg', 22, '', '', 'Barista');
+ W.equip.push({id: QL.uid(), name: 'Hot holding cabinet', kind: 'hot'}, {id: QL.uid(), name: 'Bar fridge', kind: 'chiller'});
+ const SB = {};
+ const sub = (key, name, cooked, lines, steps, loc = 'Main Kitchen') => { const s = {id: QL.uid(), name, loc, serv: 1, price: '', cooked, lines: lines.map(([k, q]) => ({r: (IT[k] ? 'I:' + IT[k].id : 'S:' + SB[k].id), q})), photo: '', steps}; W.subs.push(s); SB[key] = s; return s; };
+ sub('hum', 'Hummus base', 1200, [['chk', 400], ['tah', 150], ['lem', 80], ['gar', 15], ['oli', 40], ['sal', 8]], 'Soak the chickpeas overnight and cook until very soft.\nBlend with tahini, lemon juice, garlic and salt until smooth.\nCool fast and keep at 5°C or below.');
+ sub('tou', 'Garlic toum', 1100, [['gar', 200], ['veg', 800], ['lem', 100], ['sal', 10]], 'Blend the garlic and salt to a paste.\nAdd the oil slowly with the lemon juice until it turns white and thick.');
+ sub('mas', 'Mashed potato', 1100, [['pot', 1000], ['but', 100], ['cre', 150], ['sal', 10]], 'Peel and boil the potatoes until soft.\nDrain, mash with hot cream and butter.\nSeason with salt.');
+ sub('sha', 'Chicken shawarma, marinated and roasted', 750, [['cht', 1000], ['gar', 30], ['lem', 60], ['oli', 50], ['sum', 10], ['sal', 15]], 'Marinate the thighs for 12 hours.\nRoast at 200°C to 75°C core.\nSlice and keep hot at 63°C or above.');
+ sub('fdr', 'Fattoush dressing', 540, [['oli', 300], ['lem', 200], ['sum', 20], ['sal', 10], ['gar', 10]], 'Whisk everything together. Keep chilled for up to 3 days.');
+ const MN = {};
+ const main = (key, name, cat, price, lines, steps, loc = 'Main Kitchen') => { const m = {id: QL.uid(), name, loc, serv: 1, price, target: 0.3, cat, lines: lines.map(([k, q]) => ({r: (IT[k] ? 'I:' + IT[k].id : 'S:' + SB[k].id), q})), photo: '', steps}; W.mains.push(m); MN[key] = m; return m; };
+ main('hum', 'Hummus', 'Starters', 7, [['hum', 220], ['oli', 10], ['par', 5], ['brd', 60]], 'Spread the hummus in a bowl, finish with olive oil and parsley. Serve with warm bread.');
+ main('lab', 'Labneh with mint', 'Starters', 6, [['lab', 150], ['oli', 15], ['min', 3], ['brd', 50]], 'Spread the labneh, add olive oil and dried mint. Serve with bread.');
+ main('fat', 'Fattoush', 'Salads', 8, [['tom', 90], ['cuc', 80], ['let', 80], ['par', 15], ['brd', 40], ['fdr', 50], ['sum', 2]], 'Toss the vegetables with the dressing. Top with toasted bread and sumac.');
+ main('sha', 'Chicken shawarma plate', 'Mains', 14, [['sha', 200], ['tou', 40], ['pot', 150], ['veg', 20], ['brd', 60], ['tom', 30]], 'Plate the shawarma with fries, toum, pickles and bread.');
+ main('grl', 'Mixed grill', 'Mains', 22, [['lam', 180], ['chb', 120], ['bee', 100], ['tou', 30], ['brd', 60], ['tom', 40], ['sal', 3]], 'Grill the lamb, chicken and kafta to order. Serve with toum, grilled tomato and bread.');
+ main('rch', 'Roast chicken with mash', 'Mains', 18, [['chb', 220], ['mas', 180], ['but', 10], ['sal', 2]], 'Season the chicken and roast at 200°C to 75°C core.\nRest 5 minutes.\nPlate with warm mash.');
+ main('flw', 'Flat white', 'Beverages', 4.5, [['cof', 18], ['mil', 180]], 'Double espresso with steamed milk.', 'Barista');
+ main('lmn', 'Lemon and mint', 'Beverages', 4, [['lem', 120], ['min', 6]], 'Blend lemon juice, mint and ice.', 'Bar');
+ /* sales: last month to today, by hour */
+ const BASE = {hum: 28, lab: 11, fat: 22, sha: 38, grl: 15, rch: 13, flw: 30, lmn: 24};
+ const HRS = [['12:30', .2], ['13:30', .25], ['19:30', .25], ['20:30', .3]];
+ const use = {};
+ const useRef = (ref, g) => { const id = ref.slice(2); if (ref[0] === 'I') { use[id] = (use[id] || 0) + g; return; } const s = W.subs.find(x => x.id === id), raw = s.lines.reduce((t, l) => t + l.q, 0), k = g / (s.cooked || raw); s.lines.forEach(l => useRef(l.r, l.q * k)); };
+ const daily = {};
+ for (let d = pm + '-01'; d <= today; d = addD(d, 1)) {
+  const wd = new Date(d + 'T00:00:00Z').getUTCDay(), f = (wd === 5 || wd === 6) ? 1.3 : 1; let cov = 0;
+  Object.entries(BASE).forEach(([k, b]) => { const n = Math.max(1, Math.round(b * f * (0.8 + rnd() * 0.4))); cov += n; let left = n;
+   HRS.forEach(([h, s], i) => { const q = i === HRS.length - 1 ? left : Math.round(n * s); left -= q; if (q > 0) W.sales.push({id: QL.uid(), date: d, time: h, dish: MN[k].id, qty: q, src: 'manual'}); });
+   MN[k].lines.forEach(l => useRef(l.r, l.q * n)); });
+  W.covers[d] = Math.round(cov / 2.4);
+  daily[d] = Object.assign({}, use); Object.keys(use).forEach(x => delete use[x]);
+ }
+ /* purchases: every 3 days, enough for the next 3 days, with invoice numbers */
+ const bySup = {}; W.items.forEach(i => (bySup[i.sup] = bySup[i.sup] || []).push(i));
+ let inv = 1000;
+ for (let d = pm + '-01'; d <= today; d = addD(d, 3)) {
+  Object.entries(bySup).forEach(([sup, its]) => { const no = 'INV-' + (++inv); its.forEach(it => {
+   let g = 0; for (let k = 0; k < 3; k++) { const dd = addD(d, k); if (daily[dd]) g += daily[dd][it.id] || 0; else g += (daily[today] || {})[it.id] || 0; }
+   const y = it.ap && it.ep ? it.ep / it.ap : 1, units = Math.ceil(g / y / it.qty * 1.04 * 2) / 2; if (units <= 0) return;
+   const rise = it.name === 'Lemon' && d >= mo + '-10' ? 3.6 : it.name === 'Lamb shoulder' && d >= mo + '-13' ? 20.5 : '';
+   W.purchases.push({id: QL.uid(), date: d, inv: no, item: it.id, qty: units, price: rise, src: 'manual'}); }); });
+ }
+ /* inventory: last month counted, this month opening and par */
+ const avg = id => { let g = 0, n = 0; Object.values(daily).forEach(u => { g += u[id] || 0; n++; }); return n ? g / n : 0; };
+ W.inv[pm] = {}; W.inv[mo] = {};
+ W.items.forEach((it, k) => { const y = it.ap && it.ep ? it.ep / it.ap : 1, perDay = avg(it.id) / y / it.qty;
+  W.inv[pm][it.id] = {open: Math.round(perDay * 3 * 100) / 100};
+  W.inv[mo][it.id] = {open: Math.round(perDay * 2.8 * 100) / 100, par: Math.round(perDay * (k % 3 ? 3 : 6) * 2) / 2 || 1}; });
+ /* purchasing, receiving, credit note */
+ const prod = 'Sample Produce', pit = bySup[prod];
+ const o1 = {id: QL.uid(), no: 'PO-0001', date: addD(today, -4), deliver: addD(today, -3), sup: prod, note: '', lines: pit.slice(0, 5).map(i => ({item: i.id, qty: 10, price: i.price})), status: 'Received', via: 'email', sentAt: addD(today, -4) + 'T09:10:00Z'};
+ const dai = bySup['Sample Dairy'];
+ const o2 = {id: QL.uid(), no: 'PO-0002', date: addD(today, -1), deliver: addD(today, 1), sup: 'Sample Dairy', note: 'Deliver before 10 AM please.', lines: dai.map(i => ({item: i.id, qty: 6, price: i.price})), status: 'Sent', via: 'wa', sentAt: addD(today, -1) + 'T16:40:00Z'};
+ W.orders.push(o1, o2);
+ const g1 = {id: QL.uid(), no: 'GRN-0001', order: o1.id, orderNo: o1.no, date: o1.deliver, sup: prod, inv: 'SP-55210', dn: 'DN-8841', lines: o1.lines.map((l, k) => ({item: l.item, ordered: l.qty, qty: k === 2 ? 8 : l.qty, price: l.price}))};
+ W.grn.push(g1);
+ g1.lines.forEach(l => W.purchases.push({id: QL.uid(), date: g1.date, inv: g1.inv, item: l.item, qty: l.qty, price: '', src: 'grn', ref: g1.id}));
+ const tomL = g1.lines.find(l => l.item === IT.tom.id) || g1.lines[0];
+ const cv = Math.round(2 * tomL.price * 100) / 100;
+ W.credits.push({id: QL.uid(), no: 'CN-0001', grn: g1.id, date: g1.date, sup: prod, item: tomL.item, qty: 2, price: tomL.price, value: cv, reason: 'Damaged', note: 'Crushed box (sample)', file: null});
+ W.purchases.push({id: QL.uid(), date: g1.date, inv: 'CN-0001', item: tomL.item, qty: -2, price: tomL.price, src: 'cn', ref: g1.id});
+ /* wastage and complimentary */
+ W.waste.push({id: QL.uid(), date: addD(today, -6), item: IT.let.id, g: 1200, type: 'RAW', reason: 'Spoilage / Expired', notes: ''}, {id: QL.uid(), date: addD(today, -2), item: 'S:' + SB.hum.id, g: 900, type: 'PREPARED', reason: 'Over-production', notes: ''}, {id: QL.uid(), date: addD(today, -1), item: IT.chb.id, g: 400, type: 'RAW', reason: 'Prep / Trim loss', notes: ''});
+ W.comps.push({id: QL.uid(), date: addD(today, -3), dish: MN.fat.id, qty: 1, reason: 'Guest recovery / complaint', by: 'Floor manager'}, {id: QL.uid(), date: addD(today, -1), dish: MN.grl.id, qty: 2, reason: 'Tasting / Menu trial', by: 'Head Chef'});
+ /* staff, rota, leave */
+ const ST = [['Head Chef (sample)', 'Head Chef', 'Kitchen', 2400, 150, 300], ['Sous Chef (sample)', 'Sous Chef', 'Kitchen', 1700, 120, 200], ['Chef de Partie (sample)', 'Chef de Partie', 'Kitchen', 1150, 90, 150], ['Commis 1 (sample)', 'Commis', 'Kitchen', 750, 60, 100], ['Commis 2 (sample)', 'Commis', 'Kitchen', 750, 60, 100], ['Steward (sample)', 'Steward', 'Kitchen', 500, 40, 80], ['Waiter 1 (sample)', 'Waiter', 'Service', 800, 60, 100], ['Waiter 2 (sample)', 'Waiter', 'Service', 800, 60, 100], ['Barista (sample)', 'Barista', 'Service', 750, 60, 100]];
+ ST.forEach(([name, pos, dept, salary, ss, allow]) => W.staff.push({id: QL.uid(), name, pos, dept, salary, ss, allow, start: '2025-01-01', end: ''}));
+ const mon = (() => { const x = new Date(today + 'T00:00:00Z'), w = (x.getUTCDay() + 6) % 7; return addD(today, -w); })();
+ for (let wk = -1; wk <= 0; wk++) for (let i = 0; i < 7; i++) { const day = addD(mon, wk * 7 + i); W.rota[day] = {}; W.staff.forEach((s, k) => { if ((i + k) % 7 === 6) return; W.rota[day][s.id] = k % 2 ? '14:00-23:00' : '08:00-17:00'; }); }
+ W.leave.push({id: QL.uid(), staff: W.staff[3].id, type: 'Annual', from: addD(today, 4), to: addD(today, 10), note: 'Sample leave'});
+ W.extras.push({id: QL.uid(), date: addD(today, -5), emp: 'Sous Chef (sample)', type: (QL.EXTRA_TYPES || ['Overtime'])[0], amount: 120, notes: 'Private event'});
+ /* prep list, checks, temperatures, HACCP */
+ W.prep[today] = [['Hummus base', 'kg', 8, 3, 'Cold line', 'Commis 1 (sample)', true], ['Garlic toum', 'kg', 3, 1, 'Cold line', 'Commis 1 (sample)', false], ['Chicken shawarma, marinated and roasted', 'kg', 10, 2, 'Hot line', 'Chef de Partie (sample)', false], ['Fattoush dressing', 'l', 2, 0.5, 'Cold line', 'Commis 2 (sample)', true], ['Mashed potato', 'kg', 4, 0, 'Hot line', 'Commis 2 (sample)', false]].map(([what, unit, par, onhand, station, who, done]) => ({id: QL.uid(), what, unit, par, onhand, station, who, done}));
+ W.checks[today] = {open: QL.CHECKS.open.map((c, i) => i < QL.CHECKS.open.length - 2), openBy: 'Sous Chef (sample)'};
+ W.checks[addD(today, -1)] = {open: QL.CHECKS.open.map(() => true), openBy: 'Sous Chef (sample)', close: QL.CHECKS.close.map(() => true), closeBy: 'Chef de Partie (sample)'};
+ [addD(today, -1), today].forEach(d => W.equip.forEach((e, k) => { const t = e.kind === 'freezer' ? -20 : e.kind === 'hot' ? 68 : 3 + (k % 2); W.temps.push({id: QL.uid(), date: d, time: '08:15', unit: e.id, t, by: 'Sous Chef (sample)', action: ''}); }));
+ W.temps.push({id: QL.uid(), date: today, time: '15:00', unit: W.equip[0].id, t: 7, by: 'Chef de Partie (sample)', action: 'Door left open. Moved high-risk food to Fridge 2, rechecked at 15:30: 4°C.'});
+ W.haccp.push({id: QL.uid(), date: today, time: '11:20', type: 'cook', product: 'Chicken shawarma', t: 78, t2: '', t6: '', by: 'Chef de Partie (sample)', action: ''}, {id: QL.uid(), date: addD(today, -1), time: '16:00', type: 'cool', product: 'Hummus base', t: 60, t2: 19, t6: 4, by: 'Commis 1 (sample)', action: ''}, {id: QL.uid(), date: addD(today, -1), time: '09:05', type: 'recv_chill', product: 'Labneh (Sample Dairy)', t: 4, t2: '', t6: '', by: 'Sous Chef (sample)', action: ''});
+ /* event */
+ W.events.push({id: QL.uid(), style: 'buffet', venue: 'Private villa (sample)', name: 'Family lunch for 60 (sample)', date: addD(today, 9), guests: 60, target: 0.3, price: '', lines: [MN.hum, MN.fat, MN.sha, MN.grl].map(m => ({id: QL.uid(), dish: m.id, course: '', per: '', portions: ''}))});
+ /* tasks and production batches */
+ W.tasks = [['Check the dairy delivery and its temperature', 'Receiving', 'Sous Chef (sample)', '09:30', 'once', false], ['Label and date all prep from yesterday', 'Cold line', 'Commis 1 (sample)', '10:00', 'daily', true], ['Deep clean the grill', 'Hot line', 'Steward (sample)', '16:00', 'daily', false], ['Count the bar stock', 'Bar', 'Barista (sample)', '22:30', 'once', false], ['Update the specials board', 'Pass', 'Head Chef (sample)', '11:30', 'once', false]].map(([title, station, who, due, rep, done]) => ({id: QL.uid(), title, station, who, due, rep, date: today, doneOn: done ? {[today]: true} : {}}));
+ W.batches = [[addD(today, -1), 'hum', 2, 'Commis 1 (sample)'], [addD(today, -1), 'tou', 1, 'Commis 1 (sample)'], [today, 'sha', 3, 'Chef de Partie (sample)']].map(([date, k, n, by], i) => ({id: QL.uid(), no: 'LOT-' + String(i + 1).padStart(4, '0'), date, sub: SB[k].id, n, by, useBy: addD(date, 3), note: ''}));
+ W.log = [{t: addD(today, -11) + 'T10:12:00Z', user: 'Head Chef (sample) (Head Chef)', screen: 'Items', item: 'Lemon', field: 'price', before: 2.2, after: 2.5}, {t: addD(today, -7) + 'T15:40:00Z', user: 'Demo user (Owner)', screen: 'Main recipes', item: 'Mixed grill', field: 'price', before: 20, after: 22}];
+ W.seq = {po: 2, grn: 1, cn: 1, lot: W.batches.length};
+ W.settings.pmName = 'Purchasing (sample)'; W.settings.pmEmail = 'purchasing@restaurant.example';
+ W.demoV = QL.DEMO_V;
  return W;
 };
 
@@ -273,7 +380,7 @@ QL.engine = function (W, opts = {}) {
 
  /* INVENTORY (per month, quantities in purchase unit) */
  E.invMonth = (month) => {
-  const ex = month === mo ? E : QL.engine(W, {month});
+  const ex = month === mo ? E : QL.engine(W, {month, lite: true});
   const rec = W.inv[month] || {};
   const rows = W.items.map(i => {
    const r = rec[i.id] || {}, c = IC[i.id];
@@ -386,7 +493,7 @@ QL.engine = function (W, opts = {}) {
   const bev = row('bev').map(N), oth = row('other').map(N), rev = food.map((f, k) => f + bev[k] + oth[k]);
   const openIn = row('open'), closeIn = row('close');
   const monthKey = k => y + '-' + String(k + 1).padStart(2, '0');
-  const invOf = k => monthKey(k) === mo ? E.inv : (W.inv[monthKey(k)] ? E.invMonth(monthKey(k)) : null);
+  const invOf = k => monthKey(k) === mo ? E.inv : (!opts.lite && W.inv[monthKey(k)] ? E.invMonth(monthKey(k)) : null);
   const openU = M.map((b, k) => openIn[k] != null ? openIn[k] : (invOf(k) ? invOf(k).openVal : null));
   const purch = M.map(b => W.purchases.filter(p => p.date >= b.from && p.date <= b.to).reduce((t, p) => t + E.purchTotal(p), 0));
   const closeU = M.map((b, k) => closeIn[k] != null ? closeIn[k] : (invOf(k) ? invOf(k).closeVal : null));
