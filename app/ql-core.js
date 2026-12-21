@@ -135,7 +135,7 @@ QL.updateRestaurant = (rid, fn) => { const a = QL.accounts(), r = a.restaurants[
 QL.blankWS = () => ({
  v: 1,
  settings: {currency: 'USD', month: QL.thisMonth(), alert: 0.05, varLimit: 0.02, pop: 0.7,
-  itemCats: [...QL.ITEM_CATS], locations: ['Main Kitchen', 'Bar', 'Barista'], menuCats: [...QL.MENU_CATS], wasteReasons: [...QL.WASTE_REASONS], compReasons: [...QL.COMP_REASONS],
+  itemCats: [...QL.ITEM_CATS], locations: ['Main Kitchen', 'Bar', 'Barista'], monthlyHours: 208, breakMin: 30, labourTarget: 0.3, leaveDays: 21, menuCats: [...QL.MENU_CATS], wasteReasons: [...QL.WASTE_REASONS], compReasons: [...QL.COMP_REASONS],
   pmName: '', pmEmail: '', pmPhone: '', posSystem: '', posAliases: {}, posMap: {}},
  items: [], suppliers: [], subs: [], mains: [],
  purchases: [], sales: [], waste: [], comps: [], staff: [], extras: [],
@@ -144,7 +144,7 @@ QL.blankWS = () => ({
  dens: QL.DENSITIES.map(([ing, d]) => ({id: QL.uid(), ing, d, link: '', note: ''})),
  orders: [], grn: [], credits: [],
  equip: [{id: QL.uid(), name: 'Fridge 1', kind: 'chiller'}, {id: QL.uid(), name: 'Freezer 1', kind: 'freezer'}],
- temps: [], checks: {}, haccp: [], prep: {}, covers: {}, log: [], seq: {}
+ temps: [], checks: {}, haccp: [], prep: {}, covers: {}, events: [], rota: {}, leave: [], log: [], seq: {}
 });
 /* demo: one sample dish so a visitor understands the screens (generic sample, not client data) */
 QL.demoWS = () => {
