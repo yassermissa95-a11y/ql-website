@@ -1,0 +1,49 @@
+# QL System (logged-in app)
+
+The system that opens after log in. It is built from **QL Template 1 - Food Costing**, **QL Template 2 - Full Menu** and **QL Template 3 - Full Package** (Template 3 holds everything in 1 and 2), with the dashboard modelled on the **DASHBOARD** sheet of **QL Template 4 - Opening**. Every workspace starts empty: no items, prices or suppliers from the template files.
+
+The marketing pages, Recipe Books and prices in `index.html` are unchanged.
+
+## Files
+
+| File | What it does |
+| --- | --- |
+| `app/ql-core.js` | Accounts, roles, storage and the calculation engine. The engine follows the template formulas sheet by sheet. |
+| `app/ql-ui.js` | The shell (header, Master Details menu) and every screen. |
+| `app/ql-i18n.js` | English / Arabic switch with right-to-left layout, for the website and the system. |
+| `app/ql-system.css` | Styles, in the site's own colours. |
+
+## Screens (Master Details menu)
+
+- **Overview:** Charts, How to use
+- **Items & setup:** Items, Suppliers (with contact details), Yield test, Costing automatic, Conversion, Lists & settings
+- **Recipes:** Sub recipes, Main recipes, Recipe cards (photo, steps, print, download, share), Recipe index, Sub index, Allergen matrix, Recipe lines
+- **Daily work:** Daily purchases, Purchasing (orders by email or WhatsApp), Receiving & credit notes, Daily sales, Wastage, Complimentary, Labour, Prep list, Food safety (temperatures, opening and closing checks, HACCP records, equipment), POS connection
+- **Month-end reports:** Inventory, Order list, Price alerts, Price history, Consumption (From/To dates, print), Food cost, P&L, Variance, Menu engineering
+- **Automatic helpers:** Changes log
+- **Account:** Users & roles, Plan & billing
+
+The month picked at the top filters every screen, so months never mix. Currency (USD or QAR) changes the labels only, as in the templates.
+
+## Roles
+
+Owner plus 5 users per subscription.
+
+| | Owner | General Manager | Executive Chef | Head Chef | Sous Chef | Purchasing Manager |
+| --- | --- | --- | --- | --- | --- | --- |
+| Daily screens, Consumption | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |
+| P&L and Labour (salaries) | ✓ | ✓ | ✓ | – | – | – |
+| Delete items, recipes, rows | ✓ | – | ✓ | ✓ | – | – |
+| Users and subscription | ✓ | – | – | – | – | – |
+
+## What needs the live server
+
+This is a static site, so in this version accounts and data are kept in the visitor's browser (`localStorage`). Before real customers use it, connect a backend (for example Supabase, Firebase or Netlify Identity + a database). The places to connect are:
+
+- **Accounts and log in:** `QL.signup`, `QL.login`, `QL.findUser` in `app/ql-core.js`.
+- **Subscription status:** `restaurant.status` (`pending` / `active`). QL activates it after payment. The "Activate for testing" button on Plan & billing is for the preview only and should be removed when the server is connected.
+- **Login email to the owner:** every login calls `QL.recordLogin`, which queues the email and calls `QL.backend.notifyLogin(mail)` when it exists. Implement that function on the server side (send `mail.to`, `mail.subject`, `mail.body`).
+- **Workspace data:** saved with `save()` / `loadWS()` in `app/ql-ui.js` under the key `qls-ws-<restaurant id>`.
+- **POS automatic connection:** the POS screen documents a `POST /api/pos/sales` endpoint. It needs the server and the POS provider's keys. Until then, sales come in by CSV or Excel file import with column mapping.
+
+Purchase orders open the user's own mail app (`mailto:`) or WhatsApp (`wa.me`); nothing is sent by the site itself.

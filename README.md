@@ -2,7 +2,8 @@
 
 Website and working preview of **QL Costing** by QL Hospitality Group.
 
-- `index.html`: the whole site in one file (marketing pages, request demo, sign up, log in, costing workspace, billing).
+- `index.html`: the website (marketing pages, Recipe Books, request demo, sign up, log in).
+- `app/`: the logged-in QL System built from the QL costing templates. See `SYSTEM.md`.
 - `netlify.toml`: tells Netlify to serve this folder with no build step.
 
 Every push to `main` deploys automatically once the repository is linked to the Netlify site.
