@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<!-- Photos: free under the Unsplash License (unsplash.com/license).
+ present.jpg  Tommaso Ubezio   https://unsplash.com/photos/a-chef-presents-a-beautifully-plated-dish-6jVutqtcgQs
+ plating.jpg  redcharlie       https://unsplash.com/photos/man-cooking-t-7KEq9M0b0
+ sauce.jpg    Urban Gyllström  https://unsplash.com/photos/a-plate-of-food-MaWMfm-HCqQ
+ brigade.jpg  Al Elmes         https://unsplash.com/photos/a-group-of-chefs-preparing-food-in-a-kitchen-RMsGLGdzyBw
+ busy.jpg     Peter Muniz      https://unsplash.com/photos/a-chef-prepares-food-in-a-busy-kitchen-rtpikxSLbYQ
+ dish.jpg     Andreas Conrad   https://unsplash.com/photos/gourmet-appetizers-arranged-on-a-dark-background-bwubRKnKiTg -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QL Hospitality homepage preview</title>
+<meta name="claude:search" content="A homepage design preview for QL Hospitality, a kitchen costing platform and restaurant consulting service. It opens on a slideshow of real kitchen photos (the pass, plating, the brigade) with order tickets sliding along a rail, and two buttons, Subscribe and Explore our platform. Below are a three-step explainer, platform sections, project services and a footer, in navy, cream and brass.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--navy:#12203a;--deep:#0b1526;--cream:#f4eee2;--paper:#fbf8f1;--gold:#c9a14a;--brass:#e2bd6b;--glow:#ffb54a;--steel:#9aa5ae;--ink:#12203a;--soft:#5a6476}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;margin:0;line-height:1.08}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--gold);transition:transform .25s,background .25s,color .25s;cursor:pointer;font-size:16px}
+.btn:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.btn.fill{background:var(--gold);color:var(--deep)}
+.btn.fill:hover{background:var(--brass);transform:translateY(-2px)}
+.btn.line{color:var(--cream);border-color:rgba(244,238,226,.7)}
+.btn.line:hover{background:var(--cream);color:var(--navy);transform:translateY(-2px)}
+
+/* top bar */
+header{position:fixed;inset:0 0 auto;z-index:20;transition:background .3s,box-shadow .3s}
+header.solid{background:rgba(11,21,38,.94);box-shadow:0 1px 0 rgba(201,161,74,.25)}
+.bar{display:flex;align-items:center;gap:24px;height:72px;color:var(--cream)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Fraunces,serif;font-size:20px}
+.logo b{display:grid;place-items:center;width:38px;height:38px;border:1.5px solid var(--gold);border-radius:50%;color:var(--gold);font-size:15px;letter-spacing:.02em}
+nav{display:flex;gap:22px;margin-inline-start:auto;font-size:15px}
+nav a{text-decoration:none;opacity:.85}
+nav a:hover{opacity:1;color:var(--brass)}
+.bar .login{text-decoration:none;font-size:15px;opacity:.85}
+.logo span{display:flex;flex-direction:column;line-height:1.1}.logo small{font-family:Manrope,sans-serif;font-size:11px;opacity:.65}
+.dd{position:relative}.dd .menu{position:absolute;top:100%;inset-inline-start:-14px;min-width:200px;background:var(--deep);border:1px solid rgba(201,161,74,.35);border-radius:14px;padding:8px;display:none;box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.dd .menu a{display:block;padding:8px 12px;border-radius:8px}.dd .menu a:hover{background:rgba(201,161,74,.15)}
+.dd:hover .menu,.dd:focus-within .menu{display:block}.dd>a{display:inline-block;padding:24px 0}
+.bar .btn{min-height:42px;padding:0 20px;font-size:15px}
+@media(max-width:1100px){nav{display:none}.bar .login{margin-inline-start:auto}.bar .login+.login{margin-inline-start:0}}
+@media(max-width:520px){.bar .login{display:none}.bar .btn{margin-inline-start:auto}.logo small{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:100svh;background:var(--deep);color:var(--cream);overflow:hidden;display:flex;flex-direction:column}
+.rail{position:absolute;top:72px;inset-inline:0;height:58px;border-bottom:3px solid #6d7780;background:linear-gradient(#2a3442,#1a2330);overflow:hidden;z-index:3}
+.rail::after{content:"";position:absolute;inset:auto 0 6px;height:4px;background:linear-gradient(90deg,#8d979f,#c7ced3,#8d979f)}
+.tickets{display:flex;gap:16px;width:max-content;animation:slide 48s linear infinite;padding-top:6px}
+.tk{background:var(--paper);color:var(--navy);font-size:12px;line-height:1.3;padding:5px 12px 8px;width:150px;flex:none;border-top:3px dashed #d9cfbd;box-shadow:0 4px 8px rgba(0,0,0,.35);transform:rotate(var(--r,0deg));transform-origin:top center}
+.tk b{display:block;font-size:11px;color:#a5442f}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+.slides{position:absolute;inset:0}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.4s ease}
+.slide.on{opacity:1}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:var(--o,70% 40%)}
+.slide.on img{animation:zoom 7.5s ease-out forwards}
+.slide img.flip{scale:-1 1}
+@keyframes zoom{from{transform:scale(1)}to{transform:scale(1.07)}}
+.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,21,38,.94) 0%,rgba(11,21,38,.72) 36%,rgba(11,21,38,.1) 68%),linear-gradient(0deg,rgba(11,21,38,.7),rgba(11,21,38,0) 30%);z-index:1}
+.copy{position:relative;z-index:2;margin-top:auto;margin-bottom:auto;padding-top:170px;padding-bottom:120px;max-width:640px}
+.copy h1{text-wrap:balance}
+@media(max-width:760px){.copy{padding-top:150px}.cta .btn{flex:1 1 200px}}
+.copy .tag{color:var(--brass);font-weight:700;font-size:15px;margin:0 0 18px}
+.copy h1{font-size:clamp(38px,5.4vw,64px)}
+.copy p.sub{font-size:clamp(17px,1.6vw,19px);opacity:.85;margin:20px 0 34px;max-width:30em}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.station{position:absolute;z-index:2;inset-inline-start:0;bottom:28px;width:100%}
+.station .wrap{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.station strong{font-family:Fraunces,serif;font-size:18px;color:var(--brass);min-width:11em}
+.dots{display:flex;gap:10px}
+.dots button{width:56px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;align-items:center}
+.dots button span{display:block;height:3px;background:rgba(244,238,226,.25);border-radius:2px;overflow:hidden}
+.dots button span i{display:block;height:100%;width:0;background:var(--gold)}
+.dots button.on span i{animation:fill 6s linear forwards}
+.dots button:focus-visible{outline:2px solid var(--brass)}
+@keyframes fill{to{width:100%}}
+@media(max-width:760px){.shade{background:linear-gradient(180deg,rgba(11,21,38,.45),rgba(11,21,38,.92) 62%)}.station strong{min-width:0}}
+
+/* svg animation helpers */
+.lamp{animation:flick 3.2s ease-in-out infinite}
+@keyframes flick{0%,100%{opacity:.75}50%{opacity:1}45%{opacity:.6}}
+.steam{fill:none;stroke:rgba(244,238,226,.5);stroke-width:4;stroke-linecap:round;stroke-dasharray:60 200;animation:rise 3.4s linear infinite}
+.steam.b{animation-delay:1.1s}.steam.c{animation-delay:2.2s}
+@keyframes rise{from{stroke-dashoffset:260;opacity:0}20%{opacity:1}to{stroke-dashoffset:0;opacity:0}}
+.flame{transform-box:fill-box;transform-origin:50% 100%;animation:burn .9s ease-in-out infinite alternate}
+.flame.b{animation-duration:1.2s}.flame.c{animation-duration:.75s}
+@keyframes burn{from{transform:scaleY(.85) skewX(-3deg)}to{transform:scaleY(1.12) skewX(4deg)}}
+.spark{animation:spark 2.6s linear infinite;transform-box:fill-box}
+.spark.b{animation-delay:.9s}.spark.c{animation-delay:1.7s}
+@keyframes spark{from{transform:translateY(0);opacity:0}15%{opacity:1}to{transform:translateY(-220px);opacity:0}}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 4s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.chop{transform-box:fill-box;transform-origin:90% 50%;animation:chop 1.6s ease-in-out infinite}
+@keyframes chop{0%,100%{transform:rotate(0)}40%{transform:rotate(-9deg)}55%{transform:rotate(0)}}
+.dust{animation:dust 5s linear infinite;transform-box:fill-box}
+.dust.b{animation-delay:1.6s}.dust.c{animation-delay:3.2s}
+@keyframes dust{from{transform:translate(0,0);opacity:0}20%{opacity:.9}to{transform:translate(40px,-160px);opacity:0}}
+.whisk{transform-box:fill-box;transform-origin:50% 0;animation:sway 1.4s ease-in-out infinite alternate}
+
+/* sections */
+section{padding:clamp(72px,9vw,120px) 0}
+.head{max-width:640px;margin-bottom:48px}
+.head h2{font-size:clamp(32px,4vw,48px)}
+.head p{color:var(--soft);font-size:18px;margin:14px 0 0}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s ease}
+.reveal.in{opacity:1;transform:none}
+
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative}
+.step{background:var(--paper);border-radius:22px;padding:30px;border:1px solid #e6dcc8;transition:transform .35s,box-shadow .35s}
+.step:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(18,32,58,.1)}
+.step svg{width:72px;height:72px;margin-bottom:18px}
+.step h3{font-size:24px;margin-bottom:8px}
+.step p{margin:0;color:var(--soft)}
+.step .n{font-weight:700;color:var(--gold);font-size:14px;margin-bottom:6px;display:block}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+.strip{overflow:hidden;padding:0 0 clamp(56px,7vw,96px)}
+.reel{display:flex;gap:16px;width:max-content;animation:slide 70s linear infinite}
+.strip:hover .reel{animation-play-state:paused}
+.reel img{height:clamp(180px,24vw,300px);aspect-ratio:4/3;object-fit:cover;border-radius:18px;flex:none;filter:saturate(.92)}
+.reel img:nth-child(even){aspect-ratio:3/4}
+.brigade{background:var(--navy);color:var(--cream)}
+.brigade .head p{color:rgba(244,238,226,.75)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{background:var(--deep);border:1px solid rgba(201,161,74,.3);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .35s,border-color .35s}
+.card:hover{transform:translateY(-6px);border-color:var(--gold)}
+.card .vis{aspect-ratio:16/10;background:radial-gradient(circle at 50% 120%,#24365a,#0b1526 70%);display:grid;place-items:center}
+.card .vis svg{width:78%;height:auto}
+.card .txt{padding:26px 26px 30px}
+.card h3{font-size:28px;color:var(--brass);margin-bottom:8px}
+.card p{margin:0 0 14px;color:rgba(244,238,226,.82)}
+.card ul{margin:0;padding:0;list-style:none;font-size:15px}
+.card li{padding:7px 0;border-top:1px solid rgba(244,238,226,.12)}
+.card li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-inline-end:10px;vertical-align:middle}
+.note{font-size:13px;opacity:.6;margin-top:22px}
+@media(max-width:900px){.cards{grid-template-columns:minmax(0,1fr)}}
+
+.nums{background:var(--gold);color:var(--deep);padding:56px 0}
+.nums .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;text-align:center}
+.nums b{display:block;font-family:Fraunces,serif;font-size:clamp(32px,3.6vw,46px);line-height:1.1;margin-bottom:8px}
+.nums span{font-weight:700;font-size:16px}
+@media(max-width:600px){.nums .wrap{grid-template-columns:minmax(0,1fr);gap:34px}}
+
+.projects{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.proj{position:relative;border-radius:26px;padding:clamp(26px,4vw,40px);min-height:380px;color:var(--cream);overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end}
+.proj{background:#0b1526;isolation:isolate}
+.proj>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.proj:hover>img{transform:scale(1.06)}
+.proj::after{content:"";position:absolute;inset:0;z-index:0}
+.proj.open::after{background:linear-gradient(180deg,rgba(18,32,58,.35),rgba(11,21,38,.95) 70%)}
+.proj.fix::after{background:linear-gradient(180deg,rgba(60,24,18,.35),rgba(29,15,12,.95) 70%)}
+.proj>*:not(img){z-index:1}
+.proj svg{position:absolute;inset-inline-end:-30px;top:-20px;width:220px;opacity:.75}
+.proj h3{font-size:32px;margin-bottom:10px;position:relative}
+.proj p{margin:0 0 20px;opacity:.85;max-width:26em;position:relative}
+.proj ul{position:relative;margin:0 0 24px;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.proj li{border:1px solid rgba(244,238,226,.35);border-radius:999px;padding:5px 14px;font-size:14px}
+.proj .btn{align-self:flex-start;position:relative}
+@media(max-width:820px){.projects{grid-template-columns:minmax(0,1fr)}}
+
+.close{position:relative;background:var(--deep);color:var(--cream);text-align:center;overflow:hidden}
+.close h2{font-size:clamp(36px,5vw,60px);margin-bottom:16px}
+.close p{opacity:.8;margin:0 auto 34px;max-width:32em;font-size:18px}
+.close .cta{justify-content:center}
+.close .photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.42;animation:drift 18s ease-in-out infinite alternate}
+.close .wrap{position:relative}
+@keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.12) translateX(-2%)}}
+.close .lamps{display:flex;justify-content:center;gap:clamp(40px,12vw,160px);margin-bottom:46px}
+.close .lamps i{width:86px;height:120px;background:radial-gradient(ellipse at 50% 0,rgba(255,181,74,.85),rgba(255,181,74,0) 70%);clip-path:polygon(35% 0,65% 0,100% 100%,0 100%);animation:flick 3s ease-in-out infinite}
+.close .lamps i:nth-child(2){animation-delay:1s}.close .lamps i:nth-child(3){animation-delay:2s}
+
+footer{background:#081020;color:rgba(244,238,226,.8);padding:64px 0 30px;font-size:15px}
+.cols{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr));gap:30px}
+.cols h4{color:var(--brass);font-size:14px;margin:0 0 14px;font-weight:700}
+.cols a{display:block;text-decoration:none;padding:4px 0}
+.cols a:hover{color:var(--brass)}
+.cols p{margin:12px 0 0;max-width:22em}
+.legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgba(244,238,226,.12);margin-top:44px;padding-top:22px;font-size:13px;opacity:.7}
+@media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols>div:first-child{grid-column:1/-1}}
+
+.toast{position:fixed;inset-inline:0;bottom:22px;margin:auto;width:max-content;max-width:90vw;background:var(--paper);color:var(--navy);padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.3);font-weight:700;font-size:15px;opacity:0;transform:translateY(20px);transition:.35s;pointer-events:none;z-index:40}
+.toast.on{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="top"><div class="wrap bar">
+  <a class="logo" href="#top"><b>QL</b><span>QL Costing<small>by QL Hospitality Group</small></span></a>
+  <nav aria-label="Main">
+    <div class="dd"><a href="#brigade">Platform ▾</a><div class="menu"><a href="#brigade">Overview</a><a href="#" data-soon>Analytics</a><a href="#" data-soon>Tasks</a><a href="#" data-soon>Ordering</a><a href="#" data-soon>Menu Planning</a><a href="#" data-soon>Inventory</a><a href="#" data-soon>Accounting</a></div></div>
+    <a href="#brigade">Production</a><a href="#brigade">Traceability</a><a href="#" data-soon>Customer Stories</a><a href="#" data-soon>Blog</a>
+    <div class="dd"><a href="#" data-soon>Company ▾</a><div class="menu"><a href="#" data-soon>About</a><a href="#" data-soon>Contact</a></div></div>
+  </nav>
+  <a class="login" href="#" data-soon lang="ar">عربي</a>
+  <a class="login" href="#" data-soon>Log in</a>
+  <a class="btn fill" href="#" data-soon>Subscribe</a>
+</div></header>
+
+<main>
+<section class="hero" aria-label="Welcome" style="padding:0">
+  <div class="rail" aria-hidden="true"><div class="tickets" id="tickets"></div></div>
+  <div class="slides" id="slides" aria-hidden="true"></div>
+  <div class="shade"></div>
+  <div class="wrap copy">
+    <p class="tag">Kitchen costing and control, built by chefs</p>
+    <h1>The true cost of every plate, before it leaves the pass.</h1>
+    <p class="sub">One system for your recipes, purchases, stock and food cost, run the way a brigade runs a kitchen.</p>
+    <div class="cta">
+      <a class="btn fill" href="#" data-soon>Subscribe</a>
+      <a class="btn line" href="#how">Explore our platform</a>
+    </div>
+  </div>
+  <div class="station"><div class="wrap">
+    <strong id="stname">The pass</strong>
+    <div class="dots" id="dots" role="group" aria-label="Kitchen stations"></div>
+  </div></div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>From the cold room to the plate, in three steps.</h2>
+      <p>No spreadsheets to fight with. Your team works the way it already works.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal">
+        <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="10" y="14" width="52" height="46" rx="6" fill="#12203a"/><rect x="18" y="24" width="20" height="4" rx="2" fill="#c9a14a"><animate attributeName="width" values="4;30;30;4" dur="3s" repeatCount="indefinite"/></rect><rect x="18" y="34" width="34" height="4" rx="2" fill="#f4eee2" opacity=".6"/><rect x="18" y="44" width="26" height="4" rx="2" fill="#f4eee2" opacity=".6"/><circle cx="56" cy="16" r="9" fill="#c9a14a"/><path d="M52 16h8M56 12v8" stroke="#12203a" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <span class="n">Step one</span>
+        <h3>Add your items</h3>
+        <p>Every ingredient with its supplier, price and yield.</p>
+      </div>
+      <div class="step reveal">
+        <svg viewBox="0 0 72 72" aria-hidden="true"><ellipse cx="36" cy="50" rx="28" ry="9" fill="#12203a"/><ellipse cx="36" cy="47" rx="20" ry="6" fill="#f4eee2"/><circle cx="30" cy="44" r="5" fill="#c9a14a"><animate attributeName="cy" values="20;44;44" dur="3s" repeatCount="indefinite"/></circle><circle cx="41" cy="45" r="4" fill="#7a9a5a"><animate attributeName="cy" values="20;20;45;45" dur="3s" repeatCount="indefinite"/></circle><path d="M36 10v10" stroke="#9aa5ae" stroke-width="3" stroke-linecap="round"/></svg>
+        <span class="n">Step two</span>
+        <h3>Build your recipes</h3>
+        <p>Recipes and sub-recipes, costed as you write them.</p>
+      </div>
+      <div class="step reveal">
+        <svg viewBox="0 0 72 72" aria-hidden="true"><rect x="10" y="12" width="52" height="48" rx="6" fill="#12203a"/><rect x="18" y="40" width="8" height="12" fill="#9aa5ae"><animate attributeName="height" values="4;12;4" dur="2.4s" repeatCount="indefinite"/><animate attributeName="y" values="48;40;48" dur="2.4s" repeatCount="indefinite"/></rect><rect x="32" y="30" width="8" height="22" fill="#c9a14a"><animate attributeName="height" values="8;22;8" dur="2.4s" begin=".3s" repeatCount="indefinite"/><animate attributeName="y" values="44;30;44" dur="2.4s" begin=".3s" repeatCount="indefinite"/></rect><rect x="46" y="22" width="8" height="30" fill="#e2bd6b"><animate attributeName="height" values="10;30;10" dur="2.4s" begin=".6s" repeatCount="indefinite"/><animate attributeName="y" values="42;22;42" dur="2.4s" begin=".6s" repeatCount="indefinite"/></rect></svg>
+        <span class="n">Step three</span>
+        <h3>See your food cost</h3>
+        <p>Cost per plate and food cost % on every dish, every day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="strip" aria-hidden="true"><div class="reel" id="reel"></div></div>
+
+<section class="brigade" id="brigade">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Every station, one system.</h2>
+      <p>Open each part like you would open a fridge on a new shift.</p>
+    </div>
+    <div class="cards">
+      <article class="card reveal">
+        <div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="40" y="18" width="160" height="114" rx="10" fill="#fbf8f1"/><rect x="56" y="34" width="70" height="8" rx="4" fill="#12203a"/><g fill="#c9a14a"><rect x="56" y="56" width="10" height="10" rx="2"/><rect x="56" y="76" width="10" height="10" rx="2"/><rect x="56" y="96" width="10" height="10" rx="2"/></g><g fill="#9aa5ae"><rect x="74" y="58" height="6" rx="3" width="90"><animate attributeName="width" values="0;90;90" dur="4s" repeatCount="indefinite"/></rect><rect x="74" y="78" height="6" rx="3" width="70"><animate attributeName="width" values="0;0;70;70" dur="4s" repeatCount="indefinite"/></rect><rect x="74" y="98" height="6" rx="3" width="100"><animate attributeName="width" values="0;0;0;100;100" dur="4s" repeatCount="indefinite"/></rect></g><text x="184" y="42" font-family="Manrope" font-weight="700" font-size="13" fill="#12203a" text-anchor="end">28%</text></svg></div>
+        <div class="txt"><h3>Platform</h3><p>One platform for the whole kitchen office.</p><ul><li>Menu planning and recipe books</li><li>Ordering and inventory</li><li>Analytics and P&amp;L</li></ul></div>
+      </article>
+      <article class="card reveal">
+        <div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true"><rect x="30" y="100" width="180" height="12" rx="3" fill="#9aa5ae"/><g><rect x="44" y="60" width="44" height="40" rx="4" fill="#fbf8f1"/><rect x="98" y="60" width="44" height="40" rx="4" fill="#fbf8f1"/><rect x="152" y="60" width="44" height="40" rx="4" fill="#fbf8f1"/></g><g fill="none" stroke="#c9a14a" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M55 80l8 8 14-16" stroke-dasharray="40" stroke-dashoffset="40"><animate attributeName="stroke-dashoffset" values="40;0;0;0;40" keyTimes="0;.15;.8;.95;1" dur="4.5s" repeatCount="indefinite"/></path><path d="M109 80l8 8 14-16" stroke-dasharray="40" stroke-dashoffset="40"><animate attributeName="stroke-dashoffset" values="40;40;0;0;40" keyTimes="0;.25;.4;.95;1" dur="4.5s" repeatCount="indefinite"/></path><path d="M163 80l8 8 14-16" stroke-dasharray="40" stroke-dashoffset="40"><animate attributeName="stroke-dashoffset" values="40;40;0;0;40" keyTimes="0;.5;.65;.95;1" dur="4.5s" repeatCount="indefinite"/></path></g><path class="steam" d="M120 54c-8-12 8-18 0-32"/></svg></div>
+        <div class="txt"><h3>Production</h3><p>Central kitchen production, scaled from the recipe.</p><ul><li>Batch recipes</li><li>Prep lists by station</li><li>Cooling records</li></ul></div>
+      </article>
+      <article class="card reveal">
+        <div class="vis"><svg viewBox="0 0 240 150" aria-hidden="true"><path d="M40 75 H200" stroke="#9aa5ae" stroke-width="3" stroke-dasharray="6 8"/><g fill="#fbf8f1"><rect x="22" y="55" width="40" height="40" rx="8"/><rect x="100" y="55" width="40" height="40" rx="8"/><circle cx="198" cy="75" r="22"/></g><g fill="#12203a" font-family="Manrope" font-weight="700" font-size="10" text-anchor="middle"><text x="42" y="79">Supplier</text><text x="120" y="79">Kitchen</text><text x="198" y="79">Plate</text></g><circle r="7" fill="#c9a14a" cy="75"><animate attributeName="cx" values="42;120;198;198" keyTimes="0;.45;.9;1" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;1;1;0" keyTimes="0;.85;.92;1" dur="4s" repeatCount="indefinite"/></circle></svg></div>
+        <div class="txt"><h3>Traceability</h3><p>Follow every item from invoice to plate.</p><ul><li>Linked to the invoice</li><li>Food safety on record</li><li>A log of every change</li></ul></div>
+      </article>
+    </div>
+    <p class="note">Section names and wording from Ali's demo.</p>
+  </div>
+</section>
+
+<div class="nums" id="nums">
+  <div class="wrap">
+    <div><b>One price</b><span>changed once, flows into every recipe that uses it</span></div>
+    <div><b>Live margins</b><span>food cost % and suggested price on every dish</span></div>
+    <div><b>Priced in USD</b><span>for kitchens in Qatar, Lebanon and the region</span></div>
+  </div>
+</div>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="head reveal">
+      <h2>Need a chef beside you?</h2>
+      <p>Two hands-on projects, priced once, for the moments that matter most.</p>
+    </div>
+    <div class="projects">
+      <article class="proj open reveal">
+        <img src="photos/brigade.jpg" alt="" loading="lazy">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="70" fill="none" stroke="#c9a14a" stroke-width="2" stroke-dasharray="4 10"><animateTransform attributeName="transform" type="rotate" from="0 100 100" to="360 100 100" dur="30s" repeatCount="indefinite"/></circle><path d="M70 130V85l30-22 30 22v45z" fill="none" stroke="#e2bd6b" stroke-width="3"/><path d="M92 130v-24h16v24" fill="none" stroke="#e2bd6b" stroke-width="3"/></svg>
+        <h3>Opening a restaurant</h3>
+        <p>Menu, costing and suppliers set up before your first service.</p>
+        <ul><li>Menu</li><li>Costing</li><li>Suppliers</li></ul>
+        <a class="btn fill" href="#" data-soon>Book a call</a>
+      </article>
+      <article class="proj fix reveal">
+        <img src="photos/sauce.jpg" alt="" loading="lazy">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><polyline points="40,70 80,110 110,90 160,140" fill="none" stroke="rgba(244,238,226,.35)" stroke-width="3"/><polyline points="40,140 80,120 110,125 160,60" fill="none" stroke="#e2bd6b" stroke-width="4" stroke-dasharray="200" stroke-dashoffset="200"><animate attributeName="stroke-dashoffset" values="200;0;0" keyTimes="0;.5;1" dur="5s" repeatCount="indefinite"/></polyline></svg>
+        <h3>Fixing a losing restaurant</h3>
+        <p>We find where the money leaks and close it, dish by dish.</p>
+        <ul><li>Food cost review</li><li>Menu changes</li><li>Waste control</li></ul>
+        <a class="btn fill" href="#" data-soon>Book a call</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <img class="photo" src="photos/dish.jpg" alt="" loading="lazy">
+  <div class="wrap reveal">
+    <h2>Ready for service?</h2>
+    <p>Start with the platform, or walk through it first. Either way, it takes minutes.</p>
+    <div class="cta">
+      <a class="btn fill" href="#" data-soon>Subscribe</a>
+      <a class="btn line" href="#how">Explore our platform</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><a class="logo" href="#top" style="color:var(--cream)"><b>QL</b><span>QL Costing<small>by QL Hospitality Group</small></span></a><p>The back office for restaurants and central kitchens, built by chefs.</p></div>
+      <div><h4>Platform</h4><a href="#brigade">Overview</a><a href="#" data-soon>Menu Planning</a><a href="#" data-soon>Inventory</a><a href="#" data-soon>Accounting</a></div>
+      <div><h4>Solutions</h4><a href="#brigade">Production</a><a href="#brigade">Traceability</a><a href="#projects">Consulting</a></div>
+      <div><h4>Resources</h4><a href="#" data-soon>Customer Stories</a><a href="#" data-soon>Blog</a><h4 style="margin-top:20px">Company</h4><a href="#" data-soon>About</a><a href="#" data-soon>Contact</a></div>
+      <div><h4>Account</h4><a href="#" data-soon>Log in</a><a href="#" data-soon>Subscribe</a><a href="#how">Explore our platform</a></div>
+    </div>
+    <div class="legal"><span>© 2026 QL Hospitality Group. All rights reserved. Photos from Unsplash.</span><span>Doha, Qatar</span></div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status">This page comes in the next step</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const stations=[
+ {name:'The pass',img:'photos/present.jpg',pos:'62% 30%'},
+ {name:'Plating',img:'photos/plating.jpg',pos:'60% 30%'},
+ {name:'Finishing',img:'photos/sauce.jpg',pos:'30% 45%',flip:1},
+ {name:'The brigade',img:'photos/brigade.jpg',pos:'35% 50%',flip:1},
+ {name:'Mise en place',img:'photos/busy.jpg',pos:'25% 40%',flip:1}
+];
+const slides=$('#slides'),dots=$('#dots');
+slides.innerHTML=stations.map((s,i)=>`<div class="slide${i?'':' on'}"><img src="${s.img}" alt="" class="${s.flip?'flip':''}" style="object-position:${s.pos};--o:${s.pos}" ${i?'loading="lazy"':'fetchpriority="high"'}></div>`).join('');
+dots.innerHTML=stations.map((s,i)=>`<button type="button" aria-label="${s.name}" class="${i?'':'on'}"><span><i></i></span></button>`).join('');
+const sl=[...slides.children],db=[...dots.children];
+let cur=0,timer;
+const go=n=>{cur=(n+stations.length)%stations.length;sl.forEach((e,i)=>e.classList.toggle('on',i===cur));db.forEach((e,i)=>{e.classList.remove('on');void e.offsetWidth;e.classList.toggle('on',i===cur)});$('#stname').textContent=stations[cur].name;clearTimeout(timer);timer=setTimeout(()=>go(cur+1),6000)};
+db.forEach((b,i)=>b.addEventListener('click',()=>go(i)));
+go(0);
+
+const orders=[['Table 4','2 risotto, 1 sea bream'],['Table 12','4 fritto misto'],['Table 7','1 ribeye, medium'],['Table 2','3 escargot'],['Table 9','2 tarte tatin'],['Table 15','1 lamb rack, 2 salad'],['Table 6','2 bouillabaisse'],['Table 11','5 crème brûlée']];
+const tk=orders.map((o,i)=>`<div class="tk" style="--r:${(i%3-1)*1.5}deg"><b>${o[0]}</b>${o[1]}</div>`).join('');
+$('#tickets').innerHTML=tk+tk;
+
+const pics=['present','plating','sauce','brigade','busy','dish'].map(n=>`<img src="photos/${n}.jpg" alt="" loading="lazy">`).join('');
+$('#reel').innerHTML=pics+pics;
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+
+
+const hd=$('header');
+const onScroll=()=>hd.classList.toggle('solid',scrollY>40);
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+const toast=$('#toast');let tt;
+document.querySelectorAll('[data-soon]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();toast.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove('on'),2200)}));
+}
+</script>
+</body>
+</html>
