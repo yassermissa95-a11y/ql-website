@@ -1105,7 +1105,14 @@ const AR = {
 "{n} recipes": "{n} وصفة",
 "No recipe matches.": "لا توجد وصفة مطابقة.",
 "Please do not screenshot recipes. Use Download recipe instead.": "الرجاء عدم تصوير الشاشة. استعمل تحميل الوصفة بدلًا من ذلك.",
-"Open": "فتح"
+"Open": "فتح",
+"Location": "الموقع",
+"Location:": "الموقع:",
+"Locations": "المواقع",
+"Location list (main kitchen, bar, barista and any other)": "قائمة المواقع (المطبخ الرئيسي، البار، الباريستا وأي موقع آخر)",
+"Main Kitchen": "المطبخ الرئيسي",
+"Bar": "البار",
+"Barista": "الباريستا"
 };
 const KEY = 'ql-lang';
 let lang = 'en';
