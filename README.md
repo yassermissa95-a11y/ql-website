@@ -12,3 +12,4 @@ The forms, login and billing are a preview only: data stays in the visitor's bro
 ## Demo requests
 
 The **Request a demo** form uses Netlify Forms (form name `demo-request`). On hospitalityql.com or a `*.netlify.app` address, submissions are posted to Netlify and appear under **Forms** in the Netlify site; set up an email notification there. Anywhere else (for example a preview) the form runs in preview mode and sends nothing.
+commit changes update
