@@ -58,10 +58,13 @@ QL.addMonths = (mo, k) => { let [y, m] = mo.split('-').map(Number); m += k; whil
 const dayN = d => Math.round(Date.parse(d + 'T00:00:00Z') / 864e5);
 QL.dayN = dayN;
 
+/* browser storage, with an in-memory fallback where the browser blocks it (data then lasts until the page closes) */
+const MEM = {};
+let canLS = false; try { localStorage.setItem('qls-test', '1'); localStorage.removeItem('qls-test'); canLS = true; } catch (e) {}
 const LS = QL.LS = {
- get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } },
- set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } },
- del(k) { try { localStorage.removeItem(k); } catch (e) {} }
+ get(k) { try { const v = canLS ? localStorage.getItem(k) : MEM[k]; return v == null ? null : JSON.parse(v); } catch (e) { return null; } },
+ set(k, v) { const s = JSON.stringify(v); if (!canLS) { MEM[k] = s; return true; } try { localStorage.setItem(k, s); return true; } catch (e) { return false; } },
+ del(k) { if (!canLS) { delete MEM[k]; return; } try { localStorage.removeItem(k); } catch (e) {} }
 };
 
 /* ---------- accounts (preview: kept in this browser; see SYSTEM.md for the live backend) ---------- */
