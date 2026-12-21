@@ -90,14 +90,14 @@ QL.session = () => LS.get(SKEY);
 QL.setSession = s => s ? LS.set(SKEY, s) : LS.del(SKEY);
 
 QL.CUISINES = {lebanese: {label: 'Lebanese restaurant', book: 'Lebanese'}, french: {label: 'French restaurant', book: 'French'}, mediterranean: {label: 'Mediterranean restaurant', book: 'Mediterranean'}, turkish: {label: 'Turkish restaurant', book: 'Turkish'}, coffee: {label: 'Coffee shop / bites / bistro', book: 'Coffee & Bistro'}};
-QL.signup = async ({name, restaurant, phone, email, pass, plan, cuisine}) => {
+QL.signup = async ({name, restaurant, phone, email, pass, plan, cuisine, country}) => {
  const a = QL.accounts();
  if (QL.findUser(email, a)) throw new Error('exists');
  const rid = 'r' + Date.now().toString(36);
  a.restaurants[rid] = {id: rid, name: restaurant, plan: plan || 'monthly', cuisine: QL.CUISINES[cuisine] ? cuisine : 'lebanese', status: 'pending', created: Date.now(),
   owner: {id: 'owner', name, email: email.trim(), phone: phone || '', role: 'owner', pass: await hash(pass)}, users: [], logins: [], outbox: []};
  QL.saveAccounts(a);
- LS.set('qls-ws-' + rid, QL.blankWS());
+ { const ws = QL.blankWS(); ws.settings.country = country === 'LB' ? 'LB' : 'QA'; LS.set('qls-ws-' + rid, ws); }
  QL.recordLogin(rid, 'owner');
  QL.setSession({rid, uid: 'owner'});
  return rid;
@@ -135,7 +135,7 @@ QL.updateRestaurant = (rid, fn) => { const a = QL.accounts(), r = a.restaurants[
 QL.blankWS = () => ({
  v: 1,
  settings: {currency: 'USD', month: QL.thisMonth(), alert: 0.05, varLimit: 0.02, pop: 0.7,
-  itemCats: [...QL.ITEM_CATS], locations: ['Main Kitchen', 'Bar', 'Barista'], monthlyHours: 208, breakMin: 30, labourTarget: 0.3, leaveDays: 21, menuCats: [...QL.MENU_CATS], wasteReasons: [...QL.WASTE_REASONS], compReasons: [...QL.COMP_REASONS],
+  itemCats: [...QL.ITEM_CATS], locations: ['Main Kitchen', 'Bar', 'Barista'], monthlyHours: 208, breakMin: 30, labourTarget: 0.3, leaveDays: 21, country: 'QA', fsLimits: {}, menuCats: [...QL.MENU_CATS], wasteReasons: [...QL.WASTE_REASONS], compReasons: [...QL.COMP_REASONS],
   pmName: '', pmEmail: '', pmPhone: '', posSystem: '', posAliases: {}, posMap: {}},
  items: [], suppliers: [], subs: [], mains: [],
  purchases: [], sales: [], waste: [], comps: [], staff: [], extras: [],
@@ -144,7 +144,7 @@ QL.blankWS = () => ({
  dens: QL.DENSITIES.map(([ing, d]) => ({id: QL.uid(), ing, d, link: '', note: ''})),
  orders: [], grn: [], credits: [],
  equip: [{id: QL.uid(), name: 'Fridge 1', kind: 'chiller'}, {id: QL.uid(), name: 'Freezer 1', kind: 'freezer'}],
- temps: [], checks: {}, haccp: [], prep: {}, covers: {}, events: [], rota: {}, leave: [], log: [], seq: {}
+ temps: [], checks: {}, haccp: [], prep: {}, covers: {}, events: [], rota: {}, leave: [], fsLog: {}, cleanLog: {}, sops: {}, certs: [], sickCerts: [], log: [], seq: {}
 });
 /* demo: one sample dish so a visitor understands the screens (generic sample, not client data) */
 QL.demoWS = () => {

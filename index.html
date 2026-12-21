@@ -524,6 +524,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
    <div class="two"><label>Full name<input id="uName" autocomplete="name"></label><label>Restaurant<input id="uCo" autocomplete="organization"></label></div>
    <label>Phone<input id="uPhone" type="tel" autocomplete="tel"></label><label>Work email<input id="uEmail" type="email" autocomplete="email"></label>
    <label>Password <small>at least 8 characters</small><input id="uPass" type="password" autocomplete="new-password"></label>
+   <label>Country<select id="uCountry"><option value="QA">Qatar</option><option value="LB">Lebanon</option></select></label>
    <label>Restaurant type<select id="uCuisine"><option value="lebanese">Lebanese restaurant</option><option value="french">French restaurant</option><option value="mediterranean">Mediterranean restaurant</option><option value="turkish">Turkish restaurant</option><option value="coffee">Coffee shop / bites / bistro</option></select></label>
    <label>Subscription<select id="uPlan"><option value="monthly">Monthly subscription: $49/month</option><option value="yearly">Yearly subscription: $490/year</option></select></label>
    <p class="err" id="uErr" aria-live="polite"></p>
@@ -761,7 +762,7 @@ $('fUp').addEventListener('submit',async e=>{
  if(!n||!okMail(m)){$('uErr').textContent='Please add your name and a valid email.';return}
  if(p.length<8){$('uErr').textContent='The password needs at least 8 characters.';return}
  $('uErr').textContent='';
- try{await QLS.signup({name:n,restaurant:c||'My kitchen',phone:$('uPhone').value.trim(),email:m,pass:p,plan:$('uPlan').value,cuisine:$('uCuisine').value});e.target.reset();toast('Account created. Welcome to QL Costing.')}
+ try{await QLS.signup({name:n,restaurant:c||'My kitchen',phone:$('uPhone').value.trim(),email:m,pass:p,plan:$('uPlan').value,cuisine:$('uCuisine').value,country:$('uCountry').value});e.target.reset();toast('Account created. Welcome to QL Costing.')}
  catch(err){$('uErr').textContent=err.message==='exists'?'This email already has an account. Log in instead.':'Sorry, the account could not be created.'}
 });
 $('fIn').addEventListener('submit',async e=>{

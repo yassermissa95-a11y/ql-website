@@ -61,3 +61,11 @@ Purchase orders open the user's own mail app (`mailto:`) or WhatsApp (`wa.me`); 
 - Recipe Books.
 - Reports: Sales report, Consumption, Inventory, Order list, Price alerts, Price history.
 - Master Details: everything else (setup, recipes, daily work, helpers).
+
+## Food Safety (top menu)
+- HACCP reference by country, chosen at sign-up and changeable on the screen.
+  - Qatar: limits and section numbers from the Ministry of Public Health's Food Safety Code of Practice for Food Services, Revision 0, October 2020 (read from a copy of that document; the MoPH site blocks automated download).
+  - Lebanon: Food Safety Law No. 35 of 2015 is cited as the framework. It does not state temperature limits, and no official Lebanese figures were confirmed, so the screen shows none until the restaurant enters its own.
+  - Each restaurant can set its own limit per step; on-screen records are checked against it.
+- Daily logs (temperatures, opening and closing checks, HACCP records, equipment), 13 record types to print blank or fill in on screen, a daily / weekly / monthly cleaning schedule, 9 SOP templates, certificates and licences with files, sick-leave certificates (optionally added to the vacation tracker), and 4 wall posters.
+- Posters are QL's own design written from official guidance (WHO hand hygiene guidance, MoPH code sections 6.5 and 6.7); no third-party poster artwork is copied.
