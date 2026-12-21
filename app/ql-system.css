@@ -292,3 +292,4 @@ button.danger{color:var(--bad);border-color:var(--bad)}
 .qd-alerts li{animation:qdUp .5s ease-out both}.qd-alerts li:nth-child(1){animation-delay:.55s}.qd-alerts li:nth-child(2){animation-delay:.62s}.qd-alerts li:nth-child(3){animation-delay:.69s}.qd-alerts li:nth-child(4){animation-delay:.76s}.qd-alerts li:nth-child(5){animation-delay:.83s}
 .qd-k.down .qd-dot,.qd-alerts .qd-dot{animation:qdPulse 2.2s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.qd-k,.qd-card,.qd-g .nd,.qd-line path,.qd-donut svg,.qd-alerts li,.qd-k.down .qd-dot,.qd-alerts .qd-dot{animation:none!important;transition:none!important}.qd-line .l1{stroke-dasharray:none}}
+.qs-mdl.qs-sub{margin-top:2px;margin-bottom:6px}

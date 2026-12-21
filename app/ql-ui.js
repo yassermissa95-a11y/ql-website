@@ -83,7 +83,7 @@ const fileToData = file => new Promise((res, rej) => { const r = new FileReader(
 
 /* ---------- screens ---------- */
 const S = {};
-const G = {overview: 'Overview', setup: 'Items & setup', recipes: 'Recipes', daily: 'Daily work', month: 'Month-end reports', helpers: 'Automatic helpers'};
+const G = {cost: 'Cost', reports: 'Reports', overview: 'Overview', setup: 'Items & setup', recipes: 'Recipes', daily: 'Daily work', month: 'Month-end reports', helpers: 'Automatic helpers'};
 const scr = (key, title, group, render, perm) => S[key] = {key, title, group, render, perm};
 
 /* DASHBOARD (modelled on Template 4 DASHBOARD) */
@@ -512,7 +512,7 @@ function parseCSV(text) {
 }
 
 /* INVENTORY */
-scr('inventory', 'Inventory', 'month', () => {
+scr('inventory', 'Inventory', 'reports', () => {
  const I = E.inv, f = ui.invF || {q: '', sup: '', nc: false};
  const rows = I.rows.filter(r => (!f.q || r.i.name.toLowerCase().includes(f.q.toLowerCase())) && (!f.sup || r.i.sup === f.sup) && (!f.nc || !r.chk));
  return head('Inventory: monthly stock count & actual usage', 'Opening Qty = last month\'s closing (Close month carries it over). Auto Stock = Opening + Purchases - recipe usage from DAILY SALES - WASTAGE. Walk the store: pick ✓ if the shelf matches, or ✗ and type what you found. All quantities are in the item\'s purchase unit.', `<button type="button" data-act="closeMonth">${T('Close month: carry closing to next month')}</button><button type="button" class="ghost" data-act="invCsv">${T('Export CSV')}</button>`) +
@@ -524,16 +524,16 @@ scr('inventory', 'Inventory', 'month', () => {
 });
 
 /* ORDER LIST */
-scr('orders', 'Order list', 'month', () => {
+scr('orders', 'Order list', 'reports', () => {
  const by = {}; E.inv.rows.filter(r => r.order).forEach(r => (by[r.i.sup || T('(no supplier)')] = by[r.i.sup || T('(no supplier)')] || []).push(r));
  return head('Order list by supplier', 'Set the Par Level in INVENTORY. After the stock count, every item below its par appears here under its supplier, with the qty to order (in purchase unit).') +
   (Object.keys(by).length ? `<div class="qs-g3">${Object.entries(by).map(([s, rs]) => panel(esc(s), `<p class="qs-mute">${T('Lines to order')}: ${rs.length}</p><ol class="qs-top5">${rs.map(r => `<li><span>${esc(r.i.name)}</span><b>× ${q2(r.order)} ${esc(r.i.unit)}</b></li>`).join('')}</ol><button type="button" data-act="poFromList" data-sup="${esc(s)}">${T('Make purchase order')}</button>`)).join('')}</div>` : `<p class="qs-empty">${T('Nothing below par. Set Par Levels and count the stock in INVENTORY.')}</p>`);
 });
 
 /* PRICE ALERTS / HISTORY */
-scr('alerts', 'Price alerts', 'month', () => head('Price alerts', 'Every item whose last invoice price differs from its base price in ITEMS by more than the alert limit.', `<span class="qs-chip">${T('Alerts:')} <b>${E.alerts.length}</b> · ${T('Limit:')} <b>${pc(W.settings.alert)}</b></span>`) +
+scr('alerts', 'Price alerts', 'reports', () => head('Price alerts', 'Every item whose last invoice price differs from its base price in ITEMS by more than the alert limit.', `<span class="qs-chip">${T('Alerts:')} <b>${E.alerts.length}</b> · ${T('Limit:')} <b>${pc(W.settings.alert)}</b></span>`) +
  tbl(['#', 'Item Name', 'Supplier', 'Category', [lab('Base Price', 1), 1], [lab('Last Invoice Price', 1), 1], ['Change %', 1]].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), E.alerts.map((i, k) => `<tr>${td(k + 1, 1)}${td(esc(i.name))}${td(esc(i.sup))}${td(esc(i.cat))}${td(m2(i.price), 1)}${td(m2(E.ic[i.id].last), 1)}${td(`<span class="${E.ic[i.id].chg > 0 ? 'bad' : 'good'}">${pc(E.ic[i.id].chg)}</span>`, 1)}</tr>`), {empty: 'No price alerts.'}));
-scr('history', 'Price history', 'month', () => {
+scr('history', 'Price history', 'reports', () => {
  const all = ui.histAll, rows = (all ? E.history : E.historyM).slice().reverse();
  return head('Price history', 'Every time an invoice price in DAILY PURCHASES is different from the last price of that item, it is logged here. Red = rise above the alert limit, green = drop.', `<span class="qs-chip">${T('Changes this Bill Month:')} <b>${E.historyM.length}</b> · ${T('Rises above limit:')} <b>${E.historyM.filter(h => h.alert === 'RISE').length}</b></span>`) +
   `<div class="qs-filters"><label class="qs-cl"><input type="checkbox" data-ui="histAll"${all ? ' checked' : ''}><span>${T('Show all months')}</span></label></div>` +
@@ -541,7 +541,7 @@ scr('history', 'Price history', 'month', () => {
 });
 
 /* CONSUMPTION */
-scr('consumption', 'Consumption', 'month', () => {
+scr('consumption', 'Consumption', 'reports', () => {
  if (!ui.cons || ui.cons.mo !== E.mo) ui.cons = {mo: E.mo, from: E.B.from, to: E.B.to, cat: 'All'};
  const c = ui.cons, X = E.explode(c.from, c.to), days = Math.max(1, QL.dayN(c.to) - QL.dayN(c.from) + 1);
  let rows;
@@ -556,7 +556,7 @@ scr('consumption', 'Consumption', 'month', () => {
 });
 
 /* FOOD COST */
-scr('foodcost', 'Food cost', 'month', () => {
+scr('foodcost', 'Food cost', 'cost', () => {
  const F = E.foodCost, vl = W.settings.varLimit;
  const sum = [[lab('Total Sales', 1), m2(F.sales)], [lab('Theoretical Food Cost', 1), m2(F.theo)], ['Theoretical Food Cost %', pc(F.theoPct)], [lab('Actual Food Cost = Opening + Purchases - Closing (INVENTORY)', 1), m2(F.actual)], ['Actual Food Cost %', pc(F.actPct)], [lab('Variance (Actual - Theoretical)', 1), m2(F.varV)], ['Variance (% pts)', (F.varP * 100).toFixed(2)], [lab('Recorded Wastage (WASTAGE)', 1), m2(F.waste)], ['Wastage % of Sales', pc(F.wastePct)], [lab('Variance after Recorded Wastage', 1), m2(F.varAfterWaste)], [lab('Total Purchases in Month (DAILY PURCHASES, invoice prices)', 1), m2(F.purch)], [lab('Opening Stock Value', 1), m2(F.openVal)], [lab('Closing Stock Value', 1), m2(F.closeVal)], [lab('Check: sum of item Actual Costs minus Actual Food Cost', 1), F.itemActSum ? m2(F.itemActSum - F.actual) : ''], [lab('Complimentary Cost (COMPLIMENTARY)', 1), m2(F.comps)], ['Complimentary % of Sales', pc(F.compsPct)], [lab('Variance after Wastage & Complimentary', 1), m2(F.varAfterAll)]];
  return head('Monthly food cost: theoretical vs actual', 'Qty Sold comes from DAILY SALES for the selected month. Recipes, prices and costs come from Main recipes. Menu engineering: STAR = popular & profitable (keep), PLOWHORSE = popular, low margin (re-cost / raise price), PUZZLE = profitable, low sales (promote), DOG = low both (remove / redo).') +
@@ -569,7 +569,7 @@ scr('foodcost', 'Food cost', 'month', () => {
 });
 
 /* P&L */
-scr('pnl', 'P&L', 'month', () => {
+scr('pnl', 'P&L', 'cost', () => {
  const P = E.pnl, M = P.M, sel = P.mi, mn = k => new Date(M[k].from + 'T00:00:00').toLocaleDateString(window.QLI18N && QLI18N.lang() === 'ar' ? 'ar' : 'en-GB', {month: 'short'});
  const yt = a => a.reduce((t, v) => t + N(v), 0), rev = yt(P.rev);
  const line = (label, arr, opt = {}) => `<tr class="${opt.cls || ''}">${td(opt.html || T(label))}${arr.map((v, k) => td(opt.inp ? fin('pl|' + P.y + '|' + opt.inp + '|' + k, v, 'n') : (opt.pct ? pc(v) : m2(v)), 1, k === sel ? 'sel' : '')).join('')}${td(opt.pct ? pc(opt.ytot) : m2(yt(arr)), 1)}${td(opt.pct || opt.noPct ? '' : pc(rev ? yt(arr) / rev : null), 1)}</tr>`;
@@ -587,7 +587,7 @@ scr('pnl', 'P&L', 'month', () => {
 }, 'pl');
 
 /* VARIANCE */
-scr('variance', 'Variance', 'month', () => {
+scr('variance', 'Variance', 'cost', () => {
  const V = E.variance;
  return head('Theoretical vs actual usage per item', 'Actual = INVENTORY (Opening + Purchases - Closing). Theoretical = what the recipes should have used for dishes sold + comps in the month, converted to AP with the yield. Unexplained = variance not covered by recorded wastage.') +
   kpis([[m2(V.actC), lab('Actual Cost', 1)], [m2(V.theoC), lab('Theoretical Cost', 1)], [m2(V.v), lab('Variance', 1), V.v > 0 ? 'warn' : ''], [m2(V.w), lab('Recorded Wastage', 1)], [m2(V.unexp), lab('Unexplained', 1), V.unexp > 0 ? 'warn' : '']]) +
@@ -597,7 +597,7 @@ scr('variance', 'Variance', 'month', () => {
 });
 
 /* MENU ENGINEERING */
-scr('menueng', 'Menu engineering', 'month', () => {
+scr('menueng', 'Menu engineering', 'cost', () => {
  const M = E.menuEng;
  return head('Menu engineering by category', 'Each dish is compared only with dishes of the same Menu Category (soups with soups, mains with mains). Set the category in Main recipes. Uses the selected month.') +
   tbl(['Dish', 'Menu Category', ['Qty Sold', 1], [lab('Selling Price', 1), 1], [lab('Cost per Serving', 1), 1], ['Food Cost %', 1], [lab('Contribution Margin', 1), 1], [lab('Sales', 1), 1], [lab('Theoretical Cost', 1), 1], [lab('Total Margin', 1), 1], ['Category Qty Sold', 1], ['Menu Mix % (in category)', 1], ['Dishes Sold in Category', 1], [lab('Category Avg Margin', 1), 1], 'Popularity', 'Profitability', 'Class', 'Action', ['Target Food Cost %', 1], 'vs Target'].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)),
@@ -616,6 +616,26 @@ scr('charts', 'Charts', 'overview', () => {
   panel('Theoretical food cost % by dish', `<p class="qs-mute">${T('Gold line is the target. Red bars are over it.')}</p>` + bars(fc, mx, pc)) +
   panel(lab('Purchases by supplier', 1), bars(sr, Math.max(...sr.map(r => r.v), 0), m2)) +
   panel(lab('Waste by reason', 1), bars(wr, Math.max(...wr.map(r => r.v), 0), m2)) + `</div>`;
+});
+
+/* SALES REPORT */
+scr('salesrep', 'Sales report', 'reports', () => {
+ const c = ui.srep = ui.srep && ui.srep.mo === E.mo ? ui.srep : {mo: E.mo, from: E.B.from, to: E.B.to};
+ const inR = d => d && d >= c.from && d <= c.to;
+ const S = W.sales.filter(x => inR(x.date)), CP = W.comps.filter(x => inR(x.date));
+ const by = {}; S.forEach(x => { const o = by[x.dish] = by[x.dish] || {q: 0, v: 0, cq: 0}; o.q += N(x.qty); o.v += E.saleValue(x); }); CP.forEach(x => { const o = by[x.dish] = by[x.dish] || {q: 0, v: 0, cq: 0}; o.cq += N(x.qty); });
+ const tot = Object.values(by).reduce((t, o) => t + o.v, 0), totQ = Object.values(by).reduce((t, o) => t + o.q, 0);
+ const rows = Object.entries(by).map(([id, o]) => ({id, m: W.mains.find(x => x.id === id), ...o})).filter(r => r.m).sort((a, b) => b.v - a.v);
+ const days = {}; S.forEach(x => days[x.date] = (days[x.date] || 0) + E.saleValue(x));
+ const dl = Object.keys(days).sort(), dmax = Math.max(0, ...Object.values(days));
+ const cats = {}; rows.forEach(r => { const k = r.m.cat || T('Uncategorized'); cats[k] = (cats[k] || 0) + r.v; });
+ return head('Sales report', 'What sold, how much it brought in and which days were busiest. Pick a date range inside the month.', printBtn('qsSalesRep')) +
+  `<div class="qs-filters"><label>${T('From:')}<input type="date" data-ui="srep.from" value="${c.from}" min="${E.B.from}" max="${E.B.to}"></label><label>${T('To:')}<input type="date" data-ui="srep.to" value="${c.to}" min="${E.B.from}" max="${E.B.to}"></label></div>` +
+  `<div id="qsSalesRep" class="qs-printable"><h2 class="qs-printonly">${T('Sales report')} · ${esc(c.from)} – ${esc(c.to)} · ${esc(ctx.r.name)}</h2>` +
+  kpis([[m2(tot), lab('Total Sales', 1)], [q2(totQ), 'Dishes sold'], [totQ ? m2(tot / totQ) : '–', lab('Average price per dish', 1)], [dl.length ? m2(tot / dl.length) : '–', lab('Average sales per day', 1)]]) +
+  `<div class="qs-g2">` + panel(lab('Sales by day', 1), bars(dl.map(d => ({l: d.slice(8) + '/' + d.slice(5, 7), v: days[d]})), dmax, m2)) +
+  panel(lab('Sales by menu category', 1), bars(Object.entries(cats).map(([l, v]) => ({l, v})).sort((a, b) => b.v - a.v), Math.max(0, ...Object.values(cats)), m2)) + `</div>` +
+  panel('Sales by dish', tbl(['Dish', 'Menu Category', ['Qty sold', 1], ['Complimentary', 1], [lab('Sales', 1), 1], ['% of sales', 1]].map(x => Array.isArray(x) ? [x[0].includes('(') ? x[0] : T(x[0]), 1] : T(x)), rows.map(r => `<tr>${td(esc(r.m.name))}${td(esc(r.m.cat || ''))}${td(q2(r.q), 1)}${td(q2(r.cq), 1)}${td(m2(r.v), 1)}${td(tot ? pc(r.v / tot) : '–', 1)}</tr>`), {empty: 'No sales in this date range yet. Add them in Daily sales or import them from your POS.'})) + `</div>`;
 });
 
 /* CHANGES LOG */
@@ -654,7 +674,9 @@ function navHtml() {
  const link = k => `<a href="#app-${k}" data-k="${k}">${T(S[k].title)}</a>`;
  const open = ui.mdOpen !== false;
  return `<a href="#app-dashboard" data-k="dashboard" class="qs-top-link"><svg width="20" height="20"><use href="#i-dash"/></svg>${T('Dashboard')}</a>` +
+  (() => { const ks = Object.keys(S).filter(k => S[k].group === 'cost' && vis(k)); return ks.length ? `<div class="qs-mdl qs-sub">${ks.map(link).join('')}</div>` : ''; })() +
   `<a href="#app-recipebooks" data-k="recipebooks" class="qs-top-link"><svg width="20" height="20"><use href="#i-pot"/></svg>${T('Recipe Books')}</a>` +
+  `<p class="qs-navh">${T('Reports')}</p><div class="qs-rep">${['salesrep', 'consumption', 'inventory', 'orders', 'alerts', 'history', ...Object.keys(S).filter(k => S[k].group === 'reports')].filter((k, i, x) => S[k] && S[k].group === 'reports' && x.indexOf(k) === i && vis(k)).map(link).join('')}</div>` +
   `<button type="button" class="qs-md" aria-expanded="${open}" data-act="mdToggle"><svg width="20" height="20"><use href="#i-items"/></svg><span>${T('Master Details')}</span><i class="arr" aria-hidden="true">▾</i></button>` +
   `<div class="qs-mdl"${open ? '' : ' hidden'}>${GROUPS.map(g => { const ks = Object.keys(S).filter(k => S[k].group === g && vis(k)); return ks.length ? `<p>${T(G[g])}</p>${ks.map(link).join('')}` : ''; }).join('')}</div>` +
   `<p class="qs-navh">${T('Account')}</p>${['users', 'billing'].filter(vis).map(k => `<a href="#app-${k}" data-k="${k}">${T(S[k].title)}</a>`).join('')}`;

@@ -1112,7 +1112,18 @@ const AR = {
 "Location list (main kitchen, bar, barista and any other)": "قائمة المواقع (المطبخ الرئيسي، البار، الباريستا وأي موقع آخر)",
 "Main Kitchen": "المطبخ الرئيسي",
 "Bar": "البار",
-"Barista": "الباريستا"
+"Barista": "الباريستا",
+"Reports": "التقارير",
+"Sales report": "تقرير المبيعات",
+"What sold, how much it brought in and which days were busiest. Pick a date range inside the month.": "ما الذي بيع، وكم جلب، وأي الأيام كانت الأكثر حركة. اختر فترة داخل الشهر.",
+"Average price per dish": "متوسط سعر الطبق",
+"Average sales per day": "متوسط المبيعات اليومية",
+"Sales by day": "المبيعات حسب اليوم",
+"Sales by menu category": "المبيعات حسب فئة المنيو",
+"Sales by dish": "المبيعات حسب الطبق",
+"Qty sold": "الكمية المباعة",
+"% of sales": "% من المبيعات",
+"No sales in this date range yet. Add them in Daily sales or import them from your POS.": "لا مبيعات في هذه الفترة بعد. أضفها في المبيعات اليومية أو استوردها من نظام نقاط البيع."
 };
 const KEY = 'ql-lang';
 let lang = 'en';
