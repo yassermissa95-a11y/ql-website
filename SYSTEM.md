@@ -50,8 +50,8 @@ Purchase orders open the user's own mail app (`mailto:`) or WhatsApp (`wa.me`); 
 
 ## Recipe Books (subscribers only)
 - Removed from the public home page. They open from the system menu, next to Dashboard, only for an active subscription (the free demo shows them locked).
-- Each restaurant sees one book, for the restaurant type picked at sign-up (Lebanese, Italian, French, Mediterranean, Turkish, Coffee shop / bites / bistro). The owner, GM or Executive Chef can change the type on the Recipe Books screen.
-- Books kept: Lebanese, French, Mediterranean, Turkish, Coffee & Bistro (100 each). Greek, Spanish and Mexican were removed. The Italian book has no recipes yet.
+- Each restaurant sees one book, for the restaurant type picked at sign-up (Lebanese, French, Mediterranean, Turkish, Coffee shop / bites / bistro). The owner, GM or Executive Chef can change the type on the Recipe Books screen.
+- Books kept: Lebanese, French, Mediterranean, Turkish, Coffee & Bistro (100 each). Greek, Spanish and Mexican were removed. 
 - Inside a book, recipes are split by section (Soups, Salads, Starters, Main Courses; the coffee book uses Bites, Small Plates, Salads & Bowls, Sandwiches & Toasts, Sweet Bites).
 - The recipes live in app/ql-recipes.js and load only when a subscriber opens the screen. On a static site that file can still be fetched by anyone who knows its address; the live server should serve it only to signed-in, active accounts.
 - Photo slot: a recipe row can carry a photo URL at index 8 and a photo credit at index 9. Use only photos with a licence that allows commercial use, and record each credit.

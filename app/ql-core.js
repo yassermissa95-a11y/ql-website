@@ -89,7 +89,7 @@ QL.findUser = (email, a = QL.accounts()) => {
 QL.session = () => LS.get(SKEY);
 QL.setSession = s => s ? LS.set(SKEY, s) : LS.del(SKEY);
 
-QL.CUISINES = {lebanese: {label: 'Lebanese restaurant', book: 'Lebanese'}, italian: {label: 'Italian restaurant', book: 'Italian'}, french: {label: 'French restaurant', book: 'French'}, mediterranean: {label: 'Mediterranean restaurant', book: 'Mediterranean'}, turkish: {label: 'Turkish restaurant', book: 'Turkish'}, coffee: {label: 'Coffee shop / bites / bistro', book: 'Coffee & Bistro'}};
+QL.CUISINES = {lebanese: {label: 'Lebanese restaurant', book: 'Lebanese'}, french: {label: 'French restaurant', book: 'French'}, mediterranean: {label: 'Mediterranean restaurant', book: 'Mediterranean'}, turkish: {label: 'Turkish restaurant', book: 'Turkish'}, coffee: {label: 'Coffee shop / bites / bistro', book: 'Coffee & Bistro'}};
 QL.signup = async ({name, restaurant, phone, email, pass, plan, cuisine}) => {
  const a = QL.accounts();
  if (QL.findUser(email, a)) throw new Error('exists');
