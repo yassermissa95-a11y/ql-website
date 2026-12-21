@@ -88,27 +88,71 @@ const scr = (key, title, group, render, perm) => S[key] = {key, title, group, re
 
 /* DASHBOARD (modelled on Template 4 DASHBOARD) */
 scr('dashboard', 'Dashboard', null, () => {
- const F = E.foodCost, P = E.pnl, k = P.mi, inv = E.inv, V = E.variance;
- const ME = c => E.foodCost.rows.filter(r => r.cls === c).length;
- const topW = Object.entries(E.wasteByItem).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1]).slice(0, 5);
- const topP = W.items.filter(i => E.ic[i.id].chg > 0).sort((a, b) => E.ic[b.id].chg - E.ic[a.id].chg).slice(0, 5);
- const over = E.menuEng.rows.filter(r => r.vsT === 'OVER').length;
- const fcRows = E.foodCost.rows.filter(r => r.price > 0).map(r => ({l: r.m.name, v: r.c.fc, t: N(r.m.target) || null, over: r.c.over})).sort((a, b) => b.v - a.v).slice(0, 10);
- const fcMax = Math.max(0.4, ...fcRows.map(r => Math.max(r.v, r.t || 0))) * 1.08;
- const mon = new Date(E.B.from + 'T00:00:00').toLocaleDateString(window.QLI18N && QLI18N.lang() === 'ar' ? 'ar' : 'en-GB', {month: 'long', year: 'numeric'});
- const li = arr => `<ol class="qs-top5">${arr.length ? arr.join('') : `<li class="qs-mute">${T('Nothing yet this month.')}</li>`}</ol>`;
- return head('Dashboard', 'Pick the month at the top. Everything here follows it.', `<span class="qs-chip">${esc(mon)}</span>`) +
-  `<h2 class="qs-h2">${T('Month summary')}</h2>` +
-  kpis([[m2(F.sales), lab('Total Sales', 1)], [pc(F.theoPct), 'Theoretical Food Cost %'], [pc(F.actPct), 'Actual Food Cost %', F.actPct > F.theoPct + W.settings.varLimit ? 'warn' : ''], [(F.varP * 100).toFixed(1), 'Variance (% pts)', Math.abs(F.varP) > W.settings.varLimit ? 'warn' : ''], [m2(F.waste), lab('Recorded Wastage', 1)], [pc(F.wastePct), 'Wastage % of Sales'], [m2(F.purch), lab('Purchases in Month', 1)], [m2(F.closeVal), lab('Closing Stock Value', 1)], [E.alerts.length, 'Price Alerts', E.alerts.length ? 'warn' : ''], [inv.toOrder, 'Items to Order'], [m2(F.comps), lab('Complimentary', 1)]]) +
-  (can('pl') ? `<h2 class="qs-h2">${T('P&L (selected month)')}</h2>` + kpis([[m2(P.rev[k]), lab('Total Revenue', 1)], [pc(P.pct(P.fcost, k)), 'Food Cost %'], [pc(P.pct(P.labour, k)), 'Labour %'], [pc(P.pct(P.prime, k)), 'Prime Cost %'], [m2(P.opexT[k]), lab('Operating Expenses', 1)], [m2(P.net[k]), lab('Net Profit', 1), P.net[k] < 0 ? 'warn' : ''], [pc(P.pct(P.net, k)), 'Net Profit %']]) : '') +
-  `<div class="qs-g3">` +
-  panel('Stock check', kpis([[inv.notChecked, 'Items not checked yet', inv.notChecked ? 'warn' : ''], [m2(inv.diffVal), lab('Stock difference (✗ items)', 1)]])) +
-  panel('Menu engineering (dishes)', kpis([[ME('STAR'), 'STAR'], [ME('PLOWHORSE'), 'PLOWHORSE'], [ME('PUZZLE'), 'PUZZLE'], [ME('DOG'), 'DOG']])) +
-  panel('Alerts (selected month)', `<dl class="qs-dl"><dt>${T('Dishes over target food cost %')}</dt><dd class="${over ? 'bad' : ''}">${over}</dd><dt>${T('Price changes this month')}</dt><dd>${E.historyM.length}</dd><dt>${T('Price rises above limit')}</dt><dd>${E.historyM.filter(h => h.alert === 'RISE').length}</dd><dt>${lab('Item variance: Actual - Theoretical', 1)}</dt><dd>${m2(V.v)}</dd><dt>${lab('Unexplained loss after wastage', 1)}</dt><dd>${m2(V.unexp)}</dd><dt>${T('Biggest unexplained loss (item)')}</dt><dd>${V.top[0] ? esc(V.top[0].i.name) : '–'}</dd></dl>`) +
-  `</div><div class="qs-g2">` +
-  panel('Top 5 wastage items (month)', li(topW.map(([id, v]) => `<li><span>${esc(itemName(id))}</span><b>${m2(v)} ${C()}</b></li>`))) +
-  panel('Top 5 price increases', li(topP.map(i => `<li><span>${esc(i.name)}</span><b class="bad">+${pc(E.ic[i.id].chg)}</b></li>`))) +
-  `</div>` + panel('Food cost by dish', `<p class="qs-mute">${T('Gold line is the target. Red bars are over it.')}</p>` + bars(fcRows, fcMax, pc));
+ const F = E.foodCost, P = E.pnl, k = P.mi, inv = E.inv, pl = can('pl');
+ const pm = QL.addMonths(E.mo, -1), PE = QL.engine(W, {month: pm});
+ const PF = PE.foodCost, PP = PE.pnl, pk = PP.mi;
+ const tgt = (() => { const t = W.mains.map(m => N(m.target)).filter(x => x > 0); return t.length ? t.reduce((a, b) => a + b, 0) / t.length : 0.3; })();
+ const fcp = (f, e) => f.actual > 0 && f.sales ? f.actPct : f.theoPct;
+ const lab = (p, i) => p.rev[i] ? p.labour[i] / p.rev[i] : 0;
+ const mon = d => new Date(d + 'T00:00:00').toLocaleDateString(window.QLI18N && QLI18N.lang() === 'ar' ? 'ar' : 'en-GB', {month: 'long', year: 'numeric'});
+ /* a KPI: value, previous, good?, format, change kind */
+ const delta = (v, p, kind) => { if (!p && !v) return ''; if (kind === 'pts') { const d = (v - p) * 100; return `${d >= 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)} ${T('pts')}`; } if (!p) return ''; const d = (v - p) / Math.abs(p); return `${d >= 0 ? '▲' : '▼'} ${Math.abs(d * 100).toFixed(0)}%`; };
+ const kpi = (label, val, good, dl, hint) => `<div class="qd-k ${good == null ? '' : good ? 'up' : 'down'}"><span class="qd-l"><i class="qd-dot" aria-hidden="true"></i>${T(label)}</span><b class="qd-num">${val}</b><small>${dl ? `<em>${dl}</em> ${T('vs last month')}` : esc(T(hint || ''))}</small></div>`;
+ /* speedometer dial: green up to the target, amber to 1.25 x target, red beyond */
+ const gauge = (label, v, target, dl, has) => {
+  const max = target * 2, pt = f => { const a = Math.PI * (1 - Math.max(0, Math.min(1, f))); return [100 + 78 * Math.cos(a), 96 - 78 * Math.sin(a)]; };
+  const arc = (f0, f1, cls) => { const [x0, y0] = pt(f0), [x1, y1] = pt(f1); return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A78 78 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" class="${cls}"/>`; };
+  const f = has ? v / max : 0, [nx, ny] = pt(f), good = has ? v <= target : null, warn = has && v > target && v <= target * 1.25;
+  return `<div class="qd-k qd-g ${good == null ? '' : good ? 'up' : warn ? 'mid' : 'down'}"><span class="qd-l"><i class="qd-dot" aria-hidden="true"></i>${T(label)}</span><svg viewBox="0 0 200 112" role="img" aria-label="${esc(T(label) + ' ' + pc(v))}">${arc(0, .5, 'z1')}${arc(.5, .625, 'z2')}${arc(.625, 1, 'z3')}${has ? `<line x1="100" y1="96" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" class="nd" style="--a:${(-180 * Math.max(0, Math.min(1, f))).toFixed(1)}deg"/>` : ''}<circle cx="100" cy="96" r="6" class="hub"/><text x="100" y="80" text-anchor="middle" class="gv qd-num">${has ? pc(v) : '–'}</text></svg><small>${dl ? `<em>${dl}</em> ${T('vs last month')} · ` : ''}${T('Target {t}', {t: pc(target)})}</small></div>`;
+ };
+ const sales = F.sales, ps = PF.sales, fc = fcp(F), pfc = fcp(PF);
+ const tiles = [
+  kpi('Sales', m2(sales) + ' <u>' + C() + '</u>', sales === 0 && ps === 0 ? null : sales >= ps, delta(sales, ps)),
+  gauge('Food cost', fc, tgt, sales ? delta(fc, pfc, 'pts') : '', !!sales)
+ ];
+ if (pl) {
+  const lp = lab(P, k), plp = lab(PP, pk), net = P.net[k], pnet = PP.net[pk];
+  tiles.splice(1, 0, kpi('Net profit', m2(net) + ' <u>' + C() + '</u>', P.rev[k] || net ? net >= 0 : null, delta(net, pnet)));
+  tiles.push(gauge('Labour', lp, 0.3, P.rev[k] ? delta(lp, plp, 'pts') : '', !!P.rev[k]));
+ } else {
+  const wp = F.wastePct, pwp = PF.wastePct;
+  tiles.splice(1, 0, kpi('Items to order', String(inv.toOrder), inv.toOrder ? false : true, '', 'below par level'));
+  tiles.push(gauge('Wastage', wp, 0.02, sales ? delta(wp, pwp, 'pts') : '', !!sales));
+ }
+ /* daily line chart: sales vs food cost */
+ const days = E.B.days, ds = Array(days).fill(0), dc = Array(days).fill(0);
+ W.sales.forEach(s => { if (E.inM(s.date)) { const d = +s.date.slice(8) - 1; ds[d] += E.saleValue(s); dc[d] += N(s.qty) * (E.mc[s.dish] ? E.mc[s.dish].cps : 0); } });
+ W.comps.forEach(c => { if (E.inM(c.date)) dc[+c.date.slice(8) - 1] += N(c.qty) * E.compCostPer(c); });
+ const max = Math.max(1, ...ds, ...dc), Wd = 640, Hd = 220, px = 38, py = 16;
+ const X = i => px + i * (Wd - px - 10) / Math.max(1, days - 1), Y = v => Hd - py - v / max * (Hd - py * 2);
+ const path = a => a.map((v, i) => (i ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v).toFixed(1)).join(' ');
+ const area = a => path(a) + ` L${X(days - 1).toFixed(1)} ${Hd - py} L${X(0).toFixed(1)} ${Hd - py} Z`;
+ const grid = [0, .5, 1].map(f => `<line x1="${px}" x2="${Wd - 10}" y1="${Y(max * f)}" y2="${Y(max * f)}" class="g"/><text x="${px - 6}" y="${Y(max * f) + 4}" text-anchor="end">${max * f >= 1000 ? (max * f / 1000).toFixed(1) + 'k' : Math.round(max * f)}</text>`).join('');
+ const ticks = [1, 8, 15, 22, days].map(d => `<text x="${X(d - 1)}" y="${Hd - 2}" text-anchor="middle">${d}</text>`).join('');
+ const hasDaily = ds.some(v => v) || dc.some(v => v);
+ const line = hasDaily ? `<svg viewBox="0 0 ${Wd} ${Hd}" class="qd-line" role="img" aria-label="${esc(T('Daily sales and food cost'))}">${grid}${ticks}<path d="${area(ds)}" class="a1"/><path d="${path(ds)}" class="l1" pathLength="1"/><path d="${path(dc)}" class="l2" pathLength="1"/></svg>` : `<p class="qd-none">${T('Sales appear here day by day once you add them.')}</p>`;
+ /* donut: where the money goes */
+ let parts;
+ if (pl) parts = [[T('Food cost'), Math.max(0, P.fcost[k]), 'var(--wine2)'], [T('Labour'), P.labour[k], 'var(--acc)'], [T('Other expenses'), P.opexT[k], 'var(--champ)'], [T('Net profit'), Math.max(0, P.net[k]), 'var(--good)']];
+ else parts = [[T('Recipes (theoretical)'), F.theo, 'var(--wine2)'], [T('Wastage'), F.waste, 'var(--bad)'], [T('Complimentary'), F.comps, 'var(--champ)']];
+ const tot = parts.reduce((t, p) => t + p[1], 0);
+ let acc = 0; const R = 70, Cc = 2 * Math.PI * R;
+ const segs = tot ? parts.filter(p => p[1] > 0).map(p => { const len = p[1] / tot * Cc, s = `<circle r="${R}" cx="90" cy="90" fill="none" stroke="${p[2]}" stroke-width="26" stroke-dasharray="${len.toFixed(2)} ${(Cc - len).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90 90 90)"/>`; acc += len; return s; }).join('') : '';
+ const donut = tot ? `<div class="qd-donut"><svg viewBox="0 0 180 180" role="img" aria-label="${esc(T(pl ? 'Where the money goes' : 'Where food cost goes'))}">${segs}<text x="90" y="86" text-anchor="middle" class="big">${pl ? pc(P.rev[k] ? P.net[k] / P.rev[k] : 0) : m2(tot)}</text><text x="90" y="106" text-anchor="middle">${T(pl ? 'net margin' : C())}</text></svg><ul>${parts.map(p => `<li><i style="background:${p[2]}"></i><span>${esc(p[0])}</span><b>${tot ? Math.round(p[1] / tot * 100) : 0}%</b></li>`).join('')}</ul></div>` : `<p class="qd-none">${T('Fills in once sales, purchases and costs are entered for the month.')}</p>`;
+ /* red alerts only, 5 at most */
+ const al = [];
+ E.historyM.filter(h => h.alert === 'RISE').slice(-3).forEach(h => al.push([T('{i} price up {p}', {i: h.it.name, p: pc(h.chg)}), 'history']));
+ E.menuEng.rows.filter(r => r.vsT === 'OVER').slice(0, 2).forEach(r => al.push([T('{d} is over its target food cost ({p})', {d: r.m.name, p: pc(r.fcp)}), 'mains']));
+ if (inv.toOrder) al.push([T('{n} items are below par level', {n: inv.toOrder}), 'orders']);
+ if (Math.abs(F.varP) > W.settings.varLimit && F.sales) al.push([T('Food cost variance is {p} pts', {p: (F.varP * 100).toFixed(1)}), 'variance']);
+ const outT = W.temps.filter(r => { if (!E.inM(r.date)) return false; const e = W.equip.find(x => x.id === r.unit), q = e && QL.EQUIP_KINDS[e.kind]; return q && num(r.t) != null && (r.t < q.min || r.t > q.max); }).length;
+ if (outT) al.push([T('{n} temperature readings out of range', {n: outT}), 'safety']);
+ const alerts = al.length ? `<ul class="qd-alerts">${al.slice(0, 5).map(([t, s]) => `<li><i class="qd-dot" aria-hidden="true"></i><a href="#app-${s}">${esc(t)}</a></li>`).join('')}</ul>` : `<p class="qd-ok"><i class="qd-dot" aria-hidden="true"></i>${T('All clear this month.')}</p>`;
+ return `<div class="qd-head"><div><h1>${T('Dashboard')}</h1><p>${esc(mon(E.B.from))}</p></div><p class="qd-key"><span class="up"><i class="qd-dot"></i>${T('good')}</span><span class="down"><i class="qd-dot"></i>${T('needs attention')}</span></p></div>` +
+  `<div class="qd-kpis">${tiles.join('')}</div>` +
+  `<div class="qd-charts"><section class="qd-card"><h3>${T('Sales and food cost, day by day')}</h3><p class="qd-leg"><span class="s1">${T('Sales')}</span><span class="s2">${T('Food cost')}</span></p>${line}</section>` +
+  `<section class="qd-card"><h3>${T(pl ? 'Where the money goes' : 'Where food cost goes')}</h3>${donut}</section></div>` +
+  `<section class="qd-card qd-al"><h3>${T('Needs attention')}</h3>${alerts}</section>`;
 });
 
 /* HOW TO USE */
@@ -239,6 +283,39 @@ scr('cards', 'Recipe cards', 'recipes', () => {
 });
 
 /* RECIPE INDEX / SUB INDEX / ALLERGEN MATRIX / RECIPE LINES */
+/* RECIPE BOOKS: subscribers only (moved off the public site) */
+let rbLoading = false;
+function loadRecipes() { if (window.QL_RECIPES || rbLoading) return; rbLoading = true; const s = document.createElement('script'); s.src = 'app/ql-recipes.js'; s.onload = () => { rbLoading = false; if (cur === 'recipebooks') render(); }; s.onerror = () => { rbLoading = false; toast(T('Recipe Books could not load. Check the connection and open the screen again.')); }; document.head.appendChild(s); }
+const RB_SECS = {'Coffee & Bistro': ['Bites', 'Small Plates', 'Salads & Bowls', 'Sandwiches & Toasts', 'Sweet Bites'], _: ['Soups', 'Salads', 'Starters', 'Main Courses']};
+const cuisine = () => { const c = W.settings.cuisine || (ctx.r && ctx.r.cuisine) || 'lebanese'; return QL.CUISINES[c] ? c : 'lebanese'; };
+const rbOpenTo = () => ctx.demo ? !!window.QL_PREVIEW_UNLOCK : ctx.r.status === 'active';
+scr('recipebooks', 'Recipe Books', null, () => {
+ const cz = QL.CUISINES[cuisine()], book = cz.book;
+ const typeSel = can('settings') ? `<label>${T('Restaurant type')}<select data-cuisine="1">${Object.entries(QL.CUISINES).map(([k, v]) => `<option value="${k}"${k === cuisine() ? ' selected' : ''}>${esc(T(v.label))}</option>`).join('')}</select></label>` : '';
+ const intro = 'Professional recipes with full ingredients, quantities and procedure, for your type of restaurant. Included with your subscription.';
+ const title = T('{b} Recipe Book', {b: T(book)});
+ if (!rbOpenTo()) return head('Recipe Books', intro) + panel('', `<div class="qs-lock"><p><b>${T('Recipe Books open for subscribers.')}</b></p><p class="qs-mute">${T('Subscribe and the recipe book for your type of restaurant opens here, inside your system.')}</p>${ctx.demo ? `<a class="btn" href="#signup">${T('Create your account')}</a>` : `<a class="btn" href="#app-billing">${T('Plan & billing')}</a>`}</div>`);
+ const R = window.QL_RECIPES;
+ if (!R) { loadRecipes(); return head('Recipe Books', intro) + `<p class="qs-mute">${T('Loading the recipes…')}</p>`; }
+ const all = R.map((r, i) => [r, i]).filter(([r]) => r[0] === book);
+ const f = ui.rb = ui.rb || {};
+ if (f.book !== book) { f.book = book; f.sec = ''; f.open = ''; f.q = f.q || ''; }
+ const secs = (RB_SECS[book] || RB_SECS._).filter(s => all.some(([r]) => r[1] === s));
+ const sec = secs.includes(f.sec) ? f.sec : secs[0];
+ const q = String(f.q || '').toLowerCase();
+ const rows = all.filter(([r]) => q ? (r[2] + ' ' + r[1]).toLowerCase().includes(q) : r[1] === sec);
+ const r = f.open !== '' && f.open != null && R[+f.open] && R[+f.open][0] === book ? R[+f.open] : null;
+ const photo = x => x[8] ? `<img src="${esc(x[8])}" alt="${esc(x[2])}" loading="lazy">` : `<span class="rb-ph" aria-hidden="true">${esc(x[2].trim().charAt(0))}</span>`;
+ if (!all.length) return head('Recipe Books', intro, typeSel ? `<div class="qs-filters">${typeSel}</div>` : '') + panel(title, `<p class="qs-mute">${T('This book is being prepared. Its recipes will appear here when it is ready.')}</p>`);
+ const detail = r ? `<article class="recipe-detail qs-panel" data-no-i18n><div class="rb-dhead">${photo(r)}<div><p class="qs-mute">${esc(T(r[1]))} · ${T('Servings')}: ${esc(r[3])}</p><h2>${esc(r[2])}</h2>${r[7] ? `<p><i>${esc(r[7])}</i></p>` : ''}<div class="qs-rowact"><button type="button" class="sm" data-act="rbDownload">${T('Download recipe')}</button><button type="button" class="ghost sm" data-ui-set="rb.open" data-v="">${T('Back to the book')}</button></div></div></div><div class="rb-cols"><div><h4>${T('Ingredients')}</h4><ul>${String(r[4]).split('\n').map(x => `<li>${esc(x)}</li>`).join('')}</ul></div><div><h4>${T('Procedure')}</h4><p style="white-space:pre-line">${esc(r[5])}</p><p><b>${T('Yield / portion')}:</b> ${esc(r[6])}</p></div></div>${r[9] ? `<p class="qs-mute rb-credit">${T('Photo')}: ${esc(r[9])}</p>` : ''}</article>` : '';
+ return head('Recipe Books', intro) +
+  `<div class="qs-filters">${typeSel}<label>${T('Search this book')}<input type="search" data-ui="rb.q" value="${esc(f.q || '')}" placeholder="${esc(T('Search recipe...'))}"></label></div>` +
+  `<h2 class="qs-h2">${esc(title)} <small class="qs-mute">${T('{n} recipes', {n: all.length})}</small></h2>` + detail +
+  (r ? '' : (q ? '' : `<div class="qs-tabs" role="tablist">${secs.map(s => `<button type="button" role="tab" aria-selected="${s === sec}" data-ui-set="rb.sec" data-v="${esc(s)}">${esc(T(s))} <small>${all.filter(([x]) => x[1] === s).length}</small></button>`).join('')}</div>`) +
+  `<div class="rb-grid" data-no-i18n>${rows.map(([x, i]) => `<button type="button" class="rb-card" data-ui-set="rb.open" data-v="${i}">${photo(x)}<b>${esc(x[2])}</b>${q ? `<small>${esc(T(x[1]))}</small>` : ''}</button>`).join('') || `<p class="qs-mute">${T('No recipe matches.')}</p>`}</div>`) +
+  `<p class="qs-mute rb-note">${T('Please do not screenshot recipes. Use Download recipe instead.')}</p>`;
+});
+
 scr('rindex', 'Recipe index', 'recipes', () => head('Recipe index', 'Automatic: one row per dish in Main recipes. It feeds FOOD COST.') +
  tbl(['#', 'Recipe Name', ['Servings', 1], [lab('Selling Price', 1), 1], [lab('Cost per Serving', 1), 1], 'Menu Category', 'Allergens', ['Target Food Cost %', 1], ['Food Cost %', 1], 'vs Target'].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)),
   W.mains.map((m, k) => { const c = E.mc[m.id], fc = N(m.price) > 0 ? c.cps / m.price : null, vs = fc == null || !N(m.target) ? '' : (fc > m.target ? 'OVER' : 'OK'); return `<tr>${td(k + 1, 1)}${td(esc(m.name))}${td(q2(m.serv), 1)}${td(m2(m.price), 1)}${td(m2(c.cps), 1)}${td(esc(m.cat || ''))}${td(c.alg.map(a => T(a)).join(', '))}${td(pc(m.target), 1)}${td(pc(fc), 1)}${td(vs ? badge(vs, vs === 'OVER' ? 'bad' : 'good') : '')}</tr>`; }), {empty: 'No dishes yet.'}));
@@ -573,6 +650,7 @@ function navHtml() {
  const link = k => `<a href="#app-${k}" data-k="${k}">${T(S[k].title)}</a>`;
  const open = ui.mdOpen !== false;
  return `<a href="#app-dashboard" data-k="dashboard" class="qs-top-link"><svg width="20" height="20"><use href="#i-dash"/></svg>${T('Dashboard')}</a>` +
+  `<a href="#app-recipebooks" data-k="recipebooks" class="qs-top-link"><svg width="20" height="20"><use href="#i-pot"/></svg>${T('Recipe Books')}</a>` +
   `<button type="button" class="qs-md" aria-expanded="${open}" data-act="mdToggle"><svg width="20" height="20"><use href="#i-items"/></svg><span>${T('Master Details')}</span><i class="arr" aria-hidden="true">▾</i></button>` +
   `<div class="qs-mdl"${open ? '' : ' hidden'}>${GROUPS.map(g => { const ks = Object.keys(S).filter(k => S[k].group === g && vis(k)); return ks.length ? `<p>${T(G[g])}</p>${ks.map(link).join('')}` : ''; }).join('')}</div>` +
   `<p class="qs-navh">${T('Account')}</p>${['users', 'billing'].filter(vis).map(k => `<a href="#app-${k}" data-k="${k}">${T(S[k].title)}</a>`).join('')}`;
@@ -596,6 +674,19 @@ function fillShell() {
 }
 
 let focusSig = null;
+/* dashboard movement: numbers count up from zero (the CSS draws the dials and charts in) */
+function animDash(v) {
+ if (!window.requestAnimationFrame || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+ v.querySelectorAll('.qd-num').forEach(el => {
+  const n = [...el.childNodes].find(x => x.nodeType === 3 && /\d/.test(x.nodeValue)); if (!n) return;
+  const txt = n.nodeValue, mt = txt.match(/-?[\d,]*\.?\d+/); if (!mt) return;
+  const end = parseFloat(mt[0].replace(/,/g, '')), dec = (mt[0].split('.')[1] || '').length, comma = mt[0].includes(',') || Math.abs(end) >= 1000;
+  const fmt = x => comma ? x.toLocaleString('en-US', {minimumFractionDigits: dec, maximumFractionDigits: dec}) : x.toFixed(dec);
+  const t0 = performance.now(), dur = 1100;
+  const step = t => { const k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3); n.nodeValue = txt.replace(mt[0], fmt(end * e)); if (k < 1 && el.isConnected) requestAnimationFrame(step); };
+  n.nodeValue = txt.replace(mt[0], fmt(0)); requestAnimationFrame(step);
+ });
+}
 function render() {
  if (!ctx) return;
  engine();
@@ -613,6 +704,7 @@ function render() {
  const v = $('qsView');
  const y = v.dataset.k === cur ? scrollY : 0;
  v.innerHTML = html; v.dataset.k = cur;
+ if (cur === 'dashboard' && (!animDash.last || animDash.last !== E.mo + role())) { animDash.last = E.mo + role(); animDash(v); }
  if (window.QLI18N) QLI18N.apply(v);
  if (focusSig) { const el = v.querySelector(focusSig); if (el) { el.focus(); if (el.select && el.type !== 'date' && el.tagName === 'INPUT') try { el.select(); } catch (e) {} } focusSig = null; }
  scrollTo(0, y);
@@ -678,6 +770,7 @@ function bind() {
   if (el.id === 'qsMonth') { if (el.value) { W.settings.month = el.value; save(); render(); } return; }
   if (el.id === 'qsCur') { W.settings.currency = el.value; save(); render(); return; }
   if (el.dataset.p) { focusSig = nextSig(el); setPath(el); return; }
+  if (el.dataset.cuisine) { if (!can('settings') || !QL.CUISINES[el.value]) return; W.settings.cuisine = el.value; save(); if (!ctx.demo) { QL.updateRestaurant(ctx.r.id, r => { r.cuisine = el.value; }); refreshCtx(); } ui.rb = {}; render(); return; }
   if (el.dataset.ui) { setUi(el.dataset.ui, el.type === 'checkbox' ? el.checked : el.value); render(); return; }
   if (el.dataset.list) { W.settings[el.dataset.list] = el.value.split('\n').map(s => s.trim()).filter(Boolean); save(); render(); toast(T('List saved.')); return; }
   if (el.dataset.photo) { const f = el.files[0]; if (!f) return; try { const d = await resizeImage(f); const {o} = walk(el.dataset.photo + '|photo', false); if (o) { o.photo = d; save(); render(); toast(T('Photo saved.')); } } catch (err) { toast(T('Could not read this picture.')); } return; }
@@ -712,7 +805,7 @@ function bind() {
   if (t.dataset.delline) { if (!can('del')) return; const [p, ix] = [t.dataset.delline.replace(/\|\d+$/, ''), +t.dataset.delline.split('|').pop()]; const {o} = walk(p + '|lines', false); if (o && o.lines) { logChange(screenOfPath(p), o.name, 'line deleted', E.refName(o.lines[ix].r), ''); o.lines.splice(ix, 1); save(); render(); } return; }
   if (t.dataset.opencard) { ui.card = t.dataset.opencard; ui.cardPort = null; render(); return; }
   if (t.dataset.card) { ui.card = t.dataset.card; ui.cardPort = null; return; }
-  if (t.dataset.uiSet) { ui[t.dataset.uiSet] = t.dataset.v; render(); return; }
+  if (t.dataset.uiSet) { setUi(t.dataset.uiSet, t.dataset.v); if (/^rb\./.test(t.dataset.uiSet)) window.scrollTo({top: 0, behavior: 'smooth'}); render(); return; }
   if (t.dataset.poedit) { const o = W.orders.find(x => x.id === t.dataset.poedit); if (o) { ui.po = JSON.parse(JSON.stringify(o)); render(); scrollTo(0, 0); } return; }
   if (t.dataset.podel != null) { ui.po.lines.splice(+t.dataset.podel, 1); render(); return; }
   if (t.dataset.recv) { const o = W.orders.find(x => x.id === t.dataset.recv); if (o) startGrn(o); return; }
@@ -773,6 +866,7 @@ const A = {
  cnCancel: () => { ui.cn = null; render(); },
  cardBack: () => { ui.card = null; render(); },
  cardPrint: () => printArea('qsPrintCard'),
+ rbDownload: () => { const r = window.QL_RECIPES && window.QL_RECIPES[+ui.rb.open]; if (!r) return; download(r[2].replace(/[^a-z0-9]+/gi, '-') + '.txt', r[2] + '\n' + r[0] + ' · ' + r[1] + ' · Servings: ' + r[3] + '\n\n' + (r[7] ? r[7] + '\n\n' : '') + 'Ingredients\n' + r[4] + '\n\nProcedure\n' + r[5] + '\n\nYield / portion: ' + r[6] + '\n\nQL Hospitality Group'); },
  cardDownload: () => { const d = cardData(ui.card); download(d.r.name.replace(/[^\w\- ]+/g, '').trim() + '.html', cardDoc(d), 'text/html'); },
  cardShare: async () => {
   const d = cardData(ui.card), port = ui.cardPort || d.serv, text = `${d.r.name}\n\n${T('Ingredients')}:\n${(d.r.lines || []).map(l => `- ${E.refName(l.r)}: ${q2(N(l.q) * port / d.serv)} g`).join('\n')}\n\n${T('Procedure')}:\n${String(d.r.steps || '').trim()}`;

@@ -89,11 +89,12 @@ QL.findUser = (email, a = QL.accounts()) => {
 QL.session = () => LS.get(SKEY);
 QL.setSession = s => s ? LS.set(SKEY, s) : LS.del(SKEY);
 
-QL.signup = async ({name, restaurant, phone, email, pass, plan}) => {
+QL.CUISINES = {lebanese: {label: 'Lebanese restaurant', book: 'Lebanese'}, italian: {label: 'Italian restaurant', book: 'Italian'}, french: {label: 'French restaurant', book: 'French'}, mediterranean: {label: 'Mediterranean restaurant', book: 'Mediterranean'}, turkish: {label: 'Turkish restaurant', book: 'Turkish'}, coffee: {label: 'Coffee shop / bites / bistro', book: 'Coffee & Bistro'}};
+QL.signup = async ({name, restaurant, phone, email, pass, plan, cuisine}) => {
  const a = QL.accounts();
  if (QL.findUser(email, a)) throw new Error('exists');
  const rid = 'r' + Date.now().toString(36);
- a.restaurants[rid] = {id: rid, name: restaurant, plan: plan || 'monthly', status: 'pending', created: Date.now(),
+ a.restaurants[rid] = {id: rid, name: restaurant, plan: plan || 'monthly', cuisine: QL.CUISINES[cuisine] ? cuisine : 'lebanese', status: 'pending', created: Date.now(),
   owner: {id: 'owner', name, email: email.trim(), phone: phone || '', role: 'owner', pass: await hash(pass)}, users: [], logins: [], outbox: []};
  QL.saveAccounts(a);
  LS.set('qls-ws-' + rid, QL.blankWS());
