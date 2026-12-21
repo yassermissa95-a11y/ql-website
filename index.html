@@ -15,6 +15,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app/ql-system.css">
+<link rel="stylesheet" href="app/ql-site.css">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#120d0f);--ink:light-dark(#1b1416,#f3ecee);--mute:light-dark(#6b5f63,#b4a7ab);
@@ -160,7 +161,6 @@ td>input:hover{border-color:var(--line)}
 .about .cols b{color:var(--ink)}
 @media(max-width:860px){.about{grid-template-columns:minmax(0,1fr)}}
 
-.plans{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 .plan{border:1px solid var(--line);border-radius:18px;padding:30px 28px;display:flex;flex-direction:column;gap:18px;background:var(--panel)}
 .plan.pick{background:var(--deep);color:var(--on);border-color:var(--deep)}
 .plan.pick .pm,.plan.pick li{color:var(--onm)}
@@ -174,7 +174,6 @@ td>input:hover{border-color:var(--line)}
 .plan li::before{content:"";width:14px;height:8px;border-left:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(-45deg);margin-top:6px}
 .plan.pick li::before{border-color:var(--champ)}
 .note{font-size:13.5px;color:var(--mute);margin-top:18px}
-@media(max-width:900px){.plans{grid-template-columns:minmax(0,1fr)}}
 
 .faq{display:grid;gap:0;border-top:1px solid var(--line)}
 .faq details{border-bottom:1px solid var(--line);padding:20px 0}
@@ -314,20 +313,23 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 <header class="nav">
  <div class="in">
   <a class="logo" href="#home"><svg width="36" height="36"><use href="#mark"/></svg><span>QL Costing<small>by QL Hospitality Group</small></span></a>
-  <nav class="links" aria-label="Main">
-   <a href="#about" data-scroll>About Us</a><a href="#modules" data-scroll>Modules</a><a href="#pos" data-scroll>POS</a><a href="#consulting" data-scroll>Consulting</a><a href="#subscribe" data-scroll>Subscribe</a>
+  <nav class="links" id="siteNav" aria-label="Main">
+   <div class="dd"><button type="button" class="ddb" aria-expanded="false" data-nav="platform">Platform <i aria-hidden="true">▾</i></button><div class="ddp mega"><a href="#home" class="ov"><b>Overview</b><span>One platform for the whole kitchen office.</span></a><a href="#analytics"><b>Analytics</b><span>Dashboard, sales and P&amp;L</span></a><a href="#tasks"><b>Tasks</b><span>Prep, checks and rota</span></a><a href="#ordering"><b>Ordering</b><span>Orders, receiving, credit notes</span></a><a href="#menu-planning"><b>Menu Planning</b><span>Costing, engineering, recipe books</span></a><a href="#inventory"><b>Inventory</b><span>Counts and consumption</span></a><a href="#accounting"><b>Accounting</b><span>P&amp;L, labour, POS import</span></a></div></div>
+   <a href="#production" data-nav="production">Production</a><a href="#traceability" data-nav="traceability">Traceability</a><a href="#customer-stories" data-nav="customer-stories">Customer Stories</a><a href="#blog" data-nav="blog">Blog</a>
+   <div class="dd"><button type="button" class="ddb" aria-expanded="false" data-nav="company">Company <i aria-hidden="true">▾</i></button><div class="ddp"><a href="#about"><b>About</b></a><a href="#contact"><b>Contact</b></a></div></div>
   </nav>
-  <div class="navcta"><button type="button" class="ghost qlang" data-qlang>عربي</button><a class="t" href="#login">Log in</a><a class="btn" href="#signup">Try free demo</a></div>
+  <div class="navcta"><button type="button" class="ghost menu-b" aria-controls="siteNav" aria-expanded="false" aria-label="Menu">☰</button><button type="button" class="ghost qlang" data-qlang>عربي</button><a class="t" href="#login">Log in</a><a class="btn" href="#request-demo">Book a demo</a></div>
  </div>
 </header>
 
+<main id="homeMain">
 <section class="band hero" id="platform">
  <div class="in">
   <div class="top">
    <div>
     <h1>The true cost of every plate, before it leaves the pass.</h1>
     <p class="lead">QL Costing is the back office for restaurants and central kitchens. Ingredients, yield tests, sub recipes and dishes live in one place, so one supplier price change updates every recipe, margin and menu price at once.</p>
-    <div class="ctas"><a class="btn light" href="#signup">Try the free demo</a><a class="btn line" href="#subscribe">Subscribe</a></div>
+    <div class="ctas"><a class="btn light" href="#signup">Try the free demo</a><a class="btn line" href="#request-demo">Book a demo</a></div>
    </div>
    <div class="facts">
     <div><b>One price</b><span>changed once, flows into every recipe that uses it</span></div>
@@ -350,9 +352,10 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
  </div>
 </section>
 
+<section class="band proof" aria-label="QL in numbers"><div class="in"><div class="proof-row"><div><b>500</b><span>professional recipes in 5 Recipe Books</span></div><div><b>2</b><span>countries: Lebanon and Qatar</span></div><div><b>6</b><span>users per subscription: the owner and 5 team members</span></div><div><b>2</b><span>languages: Arabic and English</span></div></div><p class="proof-note">Product facts. Client results are added only when a client documents and approves them.</p></div></section>
 <section class="band" id="modules">
  <div class="in">
-  <div class="sechead"><div><p class="eyebrow">Modules</p><h2>Everything the kitchen office runs on, in one system.</h2></div><p>Built from the costing workbooks QL uses with its own clients. The same formulas, without the broken links, copied tabs and version emails.</p></div>
+  <div class="sechead"><div><p class="eyebrow">Platform</p><h2>One platform for the whole kitchen office.</h2></div><p>Built from the costing workbooks QL uses with its own clients. The same formulas, without the broken links, copied tabs and version emails.</p></div>
   <div class="mods" id="mods"></div>
  </div>
 </section>
@@ -394,26 +397,6 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
  </div>
 </section>
 
-<section class="band" id="about">
- <div class="in">
-  <div class="sechead"><div><p class="eyebrow">About Us</p><h2>Meet the chefs behind QL.</h2></div><p>QL Hospitality Group is a ready hospitality team between Lebanon and Qatar. We help restaurants open, cost their menus, engineer recipes and margins, and run their kitchens with a clear system. Consulting is available if you want our team alongside the software.</p></div>
-  <div class="qlgrid">
-   <div class="qlcard"><div class="photo">Photo placeholder<br>Ali</div><h3>Ali</h3><p>Position: Chef</p><p>Chef behind QL Hospitality Group, working between Lebanon and Qatar on openings, costing, recipes and kitchen systems.</p></div>
-   <div class="qlcard"><div class="photo">Photo placeholder<br>Yasser</div><h3>Yasser</h3><p>Position: Partner Chef</p><p>Partner chef at QL Hospitality Group, working with Ali on restaurant openings, consulting and kitchen operations.</p></div>
-   <div class="qlcard"><h3>What we do</h3><p>Opening support, consulting, menu costing, menu engineering, recipes, kitchen systems and staffing for kitchen positions.</p><div class="bigbtns"><a class="btn" href="#signup">Try free demo</a><a class="btn line" href="#consulting">Consulting</a></div></div>
-  </div>
- </div>
-</section>
-
-<section class="band" id="consulting">
- <div class="in">
-  <div class="sechead"><div><p class="eyebrow">Consulting</p><h2>Software is half of it. The other half is the kitchen.</h2></div><p>QL Hospitality Group plans, opens and tunes restaurants and central kitchens. Clients can take the system on its own, or with our team alongside.</p></div>
-  <div class="svc" id="svc"></div>
-  <p style="margin-top:36px"><a class="btn" href="#request-demo">Talk to a consultant</a></p>
- </div>
-</section>
-
-
 <section class="band" id="pos"><div class="in">
 <div class="sechead"><div><p class="eyebrow">POS connection</p><h2>Connect your POS. Sales do the maths.</h2></div><p>Connect the POS you already use — for example Omega or Foodics — by API where available, or by easy Excel/CSV import. Sales and revenue flow in, ingredients are deducted from recipes, and variance, wastage, comps and losses are calculated automatically.</p></div>
 <div class="qlgrid">
@@ -442,7 +425,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 <div class="blank"><b>Bank transfer</b><br>Bank name: ____<br>Account name: ____<br>Account number / IBAN: ____<br>Card / transfer details: ____</div>
 <p>Subscription price: <b>$49 / month</b> · <b>$490 / year</b></p>
 </div>
-<div class="qlcard"><h3>Free demo trial</h3><p>The demo shows <b>one sample dish only</b> so you understand every screen. Your real customer workspace is separate and starts <b>empty</b> — you add your own items, prices and recipes yourself.</p><div class="bigbtns"><a class="btn" href="#signup">Try free demo</a><a class="btn line" href="#consulting">Ask about consulting</a></div></div>
+<div class="qlcard"><h3>Free demo trial</h3><p>The demo shows <b>one sample dish only</b> so you understand every screen. Your real customer workspace is separate and starts <b>empty</b> — you add your own items, prices and recipes yourself.</p><div class="bigbtns"><a class="btn" href="#signup">Try free demo</a><a class="btn line" href="#contact">Ask about consulting</a></div></div>
 </div></div></section>
 
 <section class="band">
@@ -460,12 +443,14 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
  </div>
 </section>
 
+</main>
+<div id="sitePage" hidden></div>
 <footer class="site">
  <div class="in">
   <div><a class="logo" href="#home" style="padding:0;margin-bottom:14px"><svg width="34" height="34"><use href="#mark"/></svg><span style="color:var(--ink)">QL Costing<small>by QL Hospitality Group</small></span></a><p style="max-width:34ch">Restaurant and kitchen consulting, and the costing system behind it. Qatar and Lebanon.</p></div>
-  <div><h4>Product</h4><a href="#modules" data-scroll>Modules</a><a href="#request-demo">Request a demo</a></div>
-  <div><h4>Account</h4><a href="#login">Log in</a><a href="#signup">Start a free trial</a></div>
-  <div><h4>Company</h4><a href="https://hospitalityql.com">hospitalityql.com</a><a href="#about" data-scroll>About QL</a><a href="#consulting" data-scroll>Consulting</a></div>
+  <div><h4>Platform</h4><a href="#home">Overview</a><a href="#analytics">Analytics</a><a href="#tasks">Tasks</a><a href="#ordering">Ordering</a><a href="#menu-planning">Menu Planning</a><a href="#inventory">Inventory</a><a href="#accounting">Accounting</a></div>
+  <div><h4>Solutions</h4><a href="#production">Production</a><a href="#traceability">Traceability</a><h4 style="margin-top:18px">Resources</h4><a href="#customer-stories">Customer Stories</a><a href="#blog">Blog</a></div>
+  <div><h4>Company</h4><a href="#about">About</a><a href="#contact">Contact</a><h4 style="margin-top:18px">Account</h4><a href="#login">Log in</a><a href="#signup">Try the free demo</a></div>
  </div>
  <div class="in base"><span>© <span id="yr"></span> QL Hospitality Group</span><span>hospitalityql.com</span></div>
 </footer>
@@ -652,6 +637,98 @@ function kpiHtml(){
  return [[pct(avg),'Average food cost',''],[over,'Dishes above target',over?'warn':''],[S.items.length,'Items costed',''],[S.subs.length+' / '+S.mains.length,'Sub recipes / dishes','']].map(([b,s,c])=>`<div class="kpi ${c}"><b>${b}</b><span>${s}</span></div>`).join('');
 }
 
+/* Original QL illustrations (no third-party assets). Each sits in a labelled media slot so a real photo can replace it later. */
+const AC={w:'#4d1420',w2:'#651b2a',c:'#e8c69a',cr:'#fbf5f2',a:'#b0743b',s1:'#d9dde1',s2:'#9aa3ab',s3:'#5d6770',k:'#24292e'};
+const ARTS={
+ pass:()=>`<rect width="480" height="320" fill="${AC.k}"/><rect y="0" width="480" height="70" fill="#1b1f23"/>${[90,240,390].map(x=>`<path d="M${x-40} 40h80l-14 26h-52z" fill="${AC.s2}"/><ellipse cx="${x}" cy="72" rx="60" ry="14" fill="${AC.c}" opacity=".18"/><circle cx="${x}" cy="66" r="6" fill="#ffd9a0"/>`).join('')}<rect x="20" y="96" width="440" height="8" rx="2" fill="${AC.s1}"/>${[60,130,200,270,340].map((x,i)=>`<path d="M${x} 104h46v${50+i%2*8}l-6 6-6-6-6 6-6-6-6 6-6-6-4 6z" fill="${AC.cr}"/><rect x="${x+6}" y="114" width="26" height="3" fill="${AC.s2}"/><rect x="${x+6}" y="122" width="34" height="3" fill="${AC.s2}"/><rect x="${x+6}" y="130" width="20" height="3" fill="${AC.s2}"/>`).join('')}<rect x="0" y="228" width="480" height="92" fill="#c7ccd1"/><rect x="0" y="222" width="480" height="10" fill="${AC.s1}"/>${[110,240,370].map(x=>`<ellipse cx="${x}" cy="250" rx="54" ry="14" fill="#fff"/><ellipse cx="${x}" cy="246" rx="30" ry="8" fill="${AC.a}"/><ellipse cx="${x-8}" cy="243" rx="10" ry="4" fill="#7a9b52"/>`).join('')}`,
+ tablet:()=>`<rect width="480" height="320" fill="${AC.cr}"/><rect x="0" y="230" width="480" height="90" fill="${AC.s1}"/><circle cx="150" cy="96" r="34" fill="#c99a78"/><path d="M118 70c0-30 64-30 64 0z" fill="#fff"/><rect x="116" y="62" width="68" height="14" rx="6" fill="#fff"/><path d="M90 230c0-60 30-96 60-96s60 36 60 96z" fill="#fff"/><path d="M150 140v90" stroke="${AC.s1}" stroke-width="2"/><g transform="rotate(-6 300 170)"><rect x="220" y="100" width="190" height="130" rx="12" fill="${AC.k}"/><rect x="230" y="110" width="170" height="110" rx="6" fill="#fff"/>${[[244,170,22],[274,150,42],[304,160,32],[334,135,57],[364,145,47]].map(([x,y,h])=>`<rect x="${x}" y="${y}" width="18" height="${h}" rx="2" fill="${AC.w2}"/>`).join('')}<rect x="244" y="122" width="60" height="8" rx="2" fill="${AC.c}"/><rect x="312" y="122" width="40" height="8" rx="2" fill="${AC.s1}"/></g><path d="M200 196c20-6 30-2 40 6" stroke="#c99a78" stroke-width="14" stroke-linecap="round" fill="none"/>`,
+ portioning:()=>`<rect width="480" height="320" fill="#eef0f2"/><rect x="0" y="210" width="480" height="110" fill="${AC.s1}"/><rect x="40" y="150" width="150" height="66" rx="8" fill="${AC.k}"/><rect x="58" y="164" width="70" height="24" rx="4" fill="#9fe0b4"/><rect x="30" y="140" width="170" height="14" rx="4" fill="${AC.s2}"/>${[0,1,2,3,4,5].map(i=>`<rect x="${230+(i%3)*76}" y="${120+Math.floor(i/3)*52}" width="64" height="40" rx="6" fill="#fff" stroke="${AC.s2}"/><ellipse cx="${262+(i%3)*76}" cy="${140+Math.floor(i/3)*52}" rx="20" ry="9" fill="${i%2?AC.a:AC.w2}"/>`).join('')}<path d="M110 60v60" stroke="${AC.s3}" stroke-width="6" stroke-linecap="round"/><path d="M90 120a20 14 0 0 0 40 0z" fill="${AC.s3}"/><ellipse cx="115" cy="142" rx="34" ry="8" fill="${AC.a}" opacity=".85"/>`,
+ scan:()=>`<rect width="480" height="320" fill="${AC.k}"/><rect x="0" y="230" width="480" height="90" fill="#1b1f23"/><rect x="70" y="120" width="200" height="120" rx="6" fill="#c9a27a"/><path d="M70 150h200" stroke="#a8825c" stroke-width="4"/><rect x="110" y="170" width="120" height="46" rx="4" fill="#fff"/>${Array.from({length:18},(_, i)=>`<rect x="${118+i*6}" y="178" width="${i%3?2:4}" height="26" fill="${AC.k}"/>`).join('')}<path d="M300 110l60-40 26 20-50 50z" fill="${AC.s1}"/><rect x="330" y="120" width="34" height="80" rx="10" fill="${AC.s3}" transform="rotate(-25 347 160)"/><path d="M300 112L232 190" stroke="#ff6b5f" stroke-width="3"/><path d="M296 106L226 182M304 118L238 198" stroke="#ff6b5f" stroke-width="1.5" opacity=".5"/><rect x="380" y="40" width="70" height="44" rx="6" fill="${AC.w2}"/><path d="M392 62l10 10 22-20" stroke="${AC.c}" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+ shelves:()=>`<rect width="480" height="320" fill="#e9ecef"/>${[70,150,230].map(y=>`<rect x="40" y="${y}" width="400" height="8" fill="${AC.s3}"/>`).join('')}<rect x="40" y="20" width="8" height="280" fill="${AC.s3}"/><rect x="432" y="20" width="8" height="280" fill="${AC.s3}"/>${[[60,30,AC.w2],[120,36,AC.c],[176,30,'#fff'],[236,40,AC.a],[300,30,'#fff'],[356,34,AC.w2],[60,110,'#fff'],[130,104,AC.a],[200,110,AC.c],[266,106,'#fff'],[330,110,AC.w2],[390,112,AC.c],[64,186,AC.c],[134,190,'#fff'],[204,184,AC.w2],[276,190,AC.a],[346,186,'#fff']].map(([x,y,f])=>`<rect x="${x}" y="${y}" width="46" height="${70-(y%40)}" rx="5" fill="${f}" stroke="${AC.s2}"/><rect x="${x+8}" y="${y+12}" width="30" height="10" rx="2" fill="#fff" stroke="${AC.s2}"/>`).join('')}<rect x="300" y="250" width="140" height="60" rx="8" fill="${AC.k}"/><rect x="312" y="262" width="116" height="36" rx="4" fill="${AC.cr}"/><path d="M320 286h20M346 280h20M372 274h20M398 268h20" stroke="${AC.w2}" stroke-width="6" stroke-linecap="round"/>`,
+ team:()=>`<rect width="480" height="320" fill="${AC.w}"/><circle cx="380" cy="60" r="120" fill="${AC.w2}" opacity=".6"/>${[[170,'#b98563'],[310,'#8d6047']].map(([x,sk])=>`<path d="M${x-80} 320c0-80 36-130 80-130s80 50 80 130z" fill="#fff"/><path d="M${x} 196v124" stroke="${AC.s1}" stroke-width="2"/>${[0,1,2].map(i=>`<circle cx="${x+(i%2?14:-14)}" cy="${220+i*22}" r="4" fill="${AC.s2}"/>`).join('')}<circle cx="${x}" cy="150" r="38" fill="${sk}"/><rect x="${x-36}" y="96" width="72" height="22" rx="6" fill="#fff"/><path d="M${x-40} 100c-10-40 90-40 80 0z" fill="#fff"/>`).join('')}<rect x="30" y="34" width="120" height="8" rx="4" fill="${AC.c}"/><rect x="30" y="50" width="80" height="8" rx="4" fill="${AC.c}" opacity=".5"/>`
+};
+const art=(kind,id,label)=>`<figure class="art" data-slot="${id}"><svg viewBox="0 0 480 320" role="img" aria-label="${esc(label)}" preserveAspectRatio="xMidYMid slice">${ARTS[kind]()}</svg><figcaption>Photo slot: ${id}</figcaption></figure>`;
+
+/* ---------- site pages (Platform hub, modules, company) ---------- */
+const PLATFORM=[
+ ['analytics','Analytics','i-chart','Dashboard, sales report, food cost, variance, P&L and prime cost for any month.'],
+ ['tasks','Tasks','i-check','Prep lists, opening and closing checks, food safety records, cleaning schedule and the staff rota.'],
+ ['ordering','Ordering','i-box','Purchase orders by email or WhatsApp, receiving, credit notes and price alerts.'],
+ ['menu-planning','Menu Planning','i-plate','Recipe costing, sub recipes, yield tests, menu engineering and the Recipe Books.'],
+ ['inventory','Inventory','i-items','Monthly counts, consumption, wastage, complimentary dishes and the order list.'],
+ ['accounting','Accounting','i-yield','P&L by month, labour cost, POS sales import and reports to share, print or download.']
+];
+const slot=(id,txt,ratio='16/10')=>`<figure class="slot" style="aspect-ratio:${ratio}" data-slot="${id}"><span>${txt}</span><small>Media slot: ${id}</small></figure>`;
+const chrome=(u,body)=>`<div class="mock"><div class="chrome"><i></i><i></i><i></i><em>app.hospitalityql.com/${u}</em></div><div class="mbody">${body}</div></div>`;
+const MOCK={
+ analytics:()=>{const fcs=S.mains.map(fc),avg=fcs.reduce((a,b)=>a+b,0)/(fcs.length||1);return chrome('dashboard',`<div class="mk-rail"><i></i></div><div class="mk-tk">${[['Net Sales','12,480'],['Food Cost %',pct(avg)],['Prime Cost %','58.2%']].map(([l,v],i)=>`<div class="tk${i===1&&avg>.3?' over':''}"><small>#0${i+1}</small><b>${l}</b><em>${v}</em></div>`).join('')}</div><div class="bars mk-bars">${fcRows().slice(0,4).map(r=>`<div class="bar"><span>${esc(r.l)}</span><div class="track"><div class="fill${r.over?' over':''}" style="width:${Math.min(100,r.v/fcMax()*100)}%"></div></div><span class="num">${pct(r.v)}</span></div>`).join('')}</div>`)},
+ tasks:()=>chrome('prep',`<p class="mk-h">Prep list · Tuesday</p>${[['Chicken stock','2 trays','Hot line',1],['Garlic toum','1.5 kg','Cold line',1],['Fattoush mix','40 portions','Cold line',0],['Beef jus','3 L','Hot line',0]].map(([a,b,c,d])=>`<div class="mk-row${d?' done':''}"><i>${d?'✓':''}</i><b>${a}</b><span>${b}</span><small>${c}</small></div>`).join('')}<p class="mk-h" style="margin-top:12px">Opening checks</p><div class="mk-chips"><span class="ok">Hand-wash stations</span><span class="ok">Fridge temps logged</span><span>Sanitiser strength</span></div>`),
+ ordering:()=>chrome('purchasing',`<p class="mk-h">Purchase order PO-0012 · Gulf Meats</p><table class="mk-t"><tr><th>Item</th><th>Qty</th><th>Price</th></tr>${S.items.slice(0,4).map(i=>`<tr><td>${esc(i.name)}</td><td>${Math.ceil(5+i.price%7)}</td><td>${q2(i.price)}</td></tr>`).join('')}</table><div class="mk-btns"><span class="b1">Send by WhatsApp</span><span class="b2">Send by email</span></div>`),
+ 'menu-planning':()=>{const m=S.mains.find(x=>x.name==='Beef tenderloin, mash')||S.mains[0];if(!m)return'';const c=dishCost(m),f=c/m.price;return chrome('recipes',`<p class="mk-h">${esc(m.name)}</p><div class="mk-figs"><div><b>${q2(c)}</b><span>Plate cost</span></div><div><b class="${f<=m.target/100?'ok':'no'}">${pct(f)}</b><span>Food cost</span></div><div><b>${q2(c/(m.target/100))}</b><span>Price at ${m.target}%</span></div></div><table class="mk-t"><tr><th>Ingredient</th><th>g</th><th>Cost</th></tr>${m.lines.slice(0,4).map(([r,q])=>`<tr><td>${esc(refName(r))}</td><td>${q}</td><td>${q2(q*refG(r))}</td></tr>`).join('')}</table>`)},
+ inventory:()=>chrome('inventory',`<p class="mk-h">Month-end count · Main kitchen</p><table class="mk-t"><tr><th>Item</th><th>Opening</th><th>Bought</th><th>Counted</th><th>Used</th></tr>${S.items.slice(0,5).map((i,k)=>`<tr><td>${esc(i.name)}</td><td>${4+k}</td><td>${10+k*2}</td><td>${3+k}</td><td><b>${11+k*2}</b></td></tr>`).join('')}</table>`),
+ accounting:()=>chrome('pnl',`<p class="mk-h">P&L · sample month</p><table class="mk-t">${[['Revenue','12,480'],['Food cost','3,620'],['Labour','3,640'],['Prime cost','58.2%'],['Operating expenses','2,950'],['Net profit','2,270']].map(([a,b],i)=>`<tr${i===5?' class="tot"':''}><td>${a}</td><td>${b}</td></tr>`).join('')}</table>`),
+ production:()=>chrome('subs',`<p class="mk-h">Batch plan · 3 × chicken stock</p><table class="mk-t"><tr><th>Item</th><th>Per batch</th><th>Total</th></tr>${[['Chicken bones','4.0 kg','12.0 kg'],['Onion','0.6 kg','1.8 kg'],['Carrot','0.4 kg','1.2 kg'],['Celery','0.3 kg','0.9 kg']].map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table><div class="mk-chips"><span class="ok">Cooled to 5°C in 1 h 40</span><span>Blast chiller record</span></div>`),
+ traceability:()=>chrome('receiving',`<p class="mk-h">Chicken breast · lot trail</p><ol class="mk-tl">${[['Invoice INV-2291','Gulf Meats · 20 kg'],['Received GRN-0031','4°C on arrival · signed'],['Credit note CN-0004','1 kg returned, damaged'],['Cooked 75°C','HACCP record · batch 12'],['Price change','+4.2% vs last invoice']].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>`)
+};
+const PAGE={
+ analytics:{eye:'Platform · Analytics',h:'Know where every month stands, at a glance.',lead:'Net sales, food cost, labour and prime cost on one dashboard, with the reports behind them ready to share with owners and partners.',mock:'analytics',rows:[
+  ['A dashboard built like the pass','Key figures hang like order tickets on a rail: Net Sales, Net Profit, Food Cost %, Labour Cost % and Prime Cost %, each marked green, amber or red against its target and compared with last month.','analytics-dashboard','tablet'],
+  ['Sales report for any month','Top 15 dishes by net sales and by quantity, sales by category and by hour, guests served and average spend, each with its change from the month before.','analytics-sales','tablet'],
+  ['Theoretical against actual','Food cost from your recipes compared with food cost from your stock count, so variance, wastage and complimentary dishes are explained, not guessed.','analytics-variance','pass']]},
+ tasks:{eye:'Platform · Tasks',h:'The day\'s kitchen work, planned and signed off.',lead:'Prep lists, opening and closing checks, food safety records and the staff rota in one place, so every shift knows what to do and the manager can see it was done.',mock:'tasks',rows:[
+  ['Daily prep list','Par, on hand and what to prepare for each station, assigned to a cook and ticked off when done. Copy yesterday\'s list in one tap.','tasks-prep','pass'],
+  ['Food safety records','Chiller, freezer, cooking, cooling and reheating records against your country\'s limits, plus the cleaning schedule, ready to print or fill in on screen.','tasks-food-safety','team'],
+  ['Staff rota','Weekly shifts with the labour cost of each day against its sales, and a vacation tracker for every employee.','tasks-rota','team']]},
+ ordering:{eye:'Platform · Ordering',h:'Order, receive and pay for exactly what arrived.',lead:'Purchase orders go to suppliers by email or WhatsApp. Receiving checks what came in, credit notes take off what went back, and new invoice prices update every recipe.',mock:'ordering',rows:[
+  ['Orders in two taps','Pick the supplier and the items, or fill the order from everything below par. Send it by email or WhatsApp from the purchasing manager\'s details.','ordering-po','scan'],
+  ['Receiving and credit notes','Edit the received quantities, attach the credit note photo, and the value comes off the month\'s purchases and stock by itself.','ordering-receiving','scan'],
+  ['Price alerts','Every invoice price is compared with the last one. Rises above your limit are flagged before they eat into the margin.','ordering-prices','tablet']]},
+ 'menu-planning':{eye:'Platform · Menu Planning',h:'Price every dish for the margin you want.',lead:'Recipes, sub recipes and yield tests give the true cost of every plate, with a suggested selling price for your target food cost and menu engineering to show what to keep, fix or drop.',mock:'menu-planning',rows:[
+  ['Recipe costing to the gram','Yield tests turn trimming loss into the real prepared cost. Sub recipes such as stocks and sauces are costed once and used in any dish.','menu-costing','portioning'],
+  ['Menu engineering','Every dish sorted by popularity and contribution margin, so the menu decisions come from numbers, not habit.','menu-engineering','tablet'],
+  ['Recipe Books included','Professional recipes for your type of restaurant, Lebanese first, with full ingredients, quantities and procedure, open to every subscriber inside the system.','menu-recipe-books','pass']]},
+ inventory:{eye:'Platform · Inventory',h:'A month-end count that explains itself.',lead:'Count the stock once a month. Opening stock, purchases, usage from recipes and what is left on the shelf come together into consumption and an order list.',mock:'inventory',rows:[
+  ['Counts by location','Main kitchen, bar, barista or any location you add. Items you do not count are worked out from sales and recipes.','inventory-count','shelves'],
+  ['Consumption with a date range','How much of each item was used between any two dates, ready to print for the chef or the owner.','inventory-consumption','shelves'],
+  ['Wastage and complimentary','Every thrown-away item and free dish recorded with its reason, so the gap between theoretical and actual food cost has a name.','inventory-waste','portioning']]},
+ accounting:{eye:'Platform · Accounting',h:'A P&L the kitchen and the owner both trust.',lead:'Revenue, food cost, labour and operating expenses for every month of the year, built from the same numbers the kitchen enters every day.',mock:'accounting',rows:[
+  ['P&L by month','Twelve months side by side with food cost, labour, prime cost and net profit, in USD or QAR.','accounting-pnl','tablet'],
+  ['Labour cost from the roster','Monthly pay pro-rated by days worked, plus overtime and bonuses, flows straight into the P&L.','accounting-labour','team'],
+  ['POS sales import','Bring in the day\'s item sales from any POS that exports Excel or CSV. Dish names are matched once and remembered.','accounting-pos','scan']]},
+ production:{eye:'Production',h:'Central kitchen production, scaled from the recipe.',lead:'Batch recipes and prep lists come from the same costed recipes, so production makes what every outlet needs, at a known cost.',mock:'production',rows:[
+  ['Batch recipes','Sub recipes carry their cooked yield, so any number of batches turns into exact ingredient quantities and cost.','production-batch','portioning'],
+  ['Prep lists by station','Par, on hand and what to prepare for each station, so production makes what the service needs and no more.','production-prep','pass'],
+  ['Cooling and blast chilling','Cooling, blast chiller and blast freezer records keep production safe and ready for an inspection.','production-cooling','shelves']]},
+ traceability:{eye:'Traceability',h:'Follow every item from invoice to plate.',lead:'Supplier invoices, received quantities, credit notes, price changes and food safety records stay linked, with a log of every change and who made it.',mock:'traceability',rows:[
+  ['Linked to the invoice','Each purchase keeps its supplier invoice number and date, and each receipt its delivery note.','trace-invoice','scan'],
+  ['Food safety on record','Temperatures, cooking, cooling and corrective actions recorded against your country\'s reference, with certificates kept on file.','trace-haccp','shelves'],
+  ['Every change logged','Prices, quantities and recipes keep a history of what changed, when and by whom.','trace-log','tablet']]}
+};
+function pageHtml(k){
+ const p=PAGE[k];
+ const related=PLATFORM.filter(([kk])=>kk!==k).slice(0,3);
+ return `<section class="band phero"><div class="in pgrid"><div><p class="eyebrow">${p.eye}</p><h1>${p.h}</h1><p class="lead">${p.lead}</p><div class="ctas"><a class="btn light" href="#request-demo">Book a demo</a><a class="btn line" href="#signup">Try the free demo</a></div></div><div>${MOCK[p.mock]()}</div></div></section>`+
+  `<section class="band soft"><div class="in"><div class="three">${p.rows.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('')}</div></div></section>`+p.rows.map(([t,d,s,a],i)=>`<section class="band${i%2?' soft':''}"><div class="in frow${i%2?' rev':''}"><div><p class="eyebrow">${p.eye.split(' · ').pop()}</p><h2>${t}</h2><p>${d}</p></div>${art(a,s,t)}</div></section>`).join('')+
+  `<section class="band"><div class="in"><p class="eyebrow">Works with</p><h2 style="margin-bottom:24px">The rest of the platform</h2><div class="pcards">${related.map(([kk,t,ic,d])=>`<a class="pcard" href="#${kk}">${ico(ic,28)}<b>${t}</b><span>${d}</span></a>`).join('')}</div></div></section>`+ctaBand();
+}
+const ctaBand=()=>`<section class="band cta"><div class="in"><h2>See your own menu costed in the first week.</h2><p>Book a 30-minute walkthrough. Bring one recipe and a supplier invoice, and we will cost it with you live.</p><div class="ctas"><a class="btn light" href="#request-demo">Book a demo</a><a class="btn line" href="#signup">Try the free demo</a></div></div></section>`;
+const SITE={
+ 'customer-stories':()=>`<section class="band phero"><div class="in"><p class="eyebrow">Customer Stories</p><h1>Kitchens running on QL.</h1><p class="lead">Each story follows the same format: the problem, the solution, one documented result and a quote. Real stories are published only with the client's permission.</p></div></section><section class="band"><div class="in"><div class="chips">${['All','Lebanese restaurants','Cafés and bistros','Central kitchens','Hotels'].map((c,i)=>`<span class="${i?'':'on'}">${c}</span>`).join('')}</div><article class="story tpl"><p class="ill">Illustrative template · not a real client</p><div class="story-grid">${art('pass','story-1-photo','Client kitchen photo')}<div><p class="eyebrow">[Restaurant name] · [City] · [Kitchen type]</p><h3>[Headline: the outcome in the client's words]</h3><dl class="pssr"><dt>Problem</dt><dd>[What was going wrong before QL, as the client describes it]</dd><dt>Solution</dt><dd>[Which QL modules they use and how they set them up]</dd><dt>Result</dt><dd>[One result the client documents and approves, with its period]</dd></dl><blockquote>[Quote from the owner or chef, approved by them]<cite>[Name, role]</cite></blockquote></div></div></article><div class="first"><h3>Want your kitchen to be our first story?</h3><p>Start with a walkthrough and a trial workspace.</p><a class="btn" href="#request-demo">Book a demo</a></div></div></section>`,
+ blog:()=>`<section class="band phero"><div class="in"><p class="eyebrow">Blog</p><h1>Notes from the kitchen office.</h1><p class="lead">Costing, menu engineering, food safety and running a kitchen, written by the QL team.</p></div></section><section class="band"><div class="in"><div class="chips">${['All','Costing','Menu engineering','Food safety','Operations'].map((c,i)=>`<span class="${i?'':'on'}">${c}</span>`).join('')}</div><div class="posts">${[1,2,3,4,5,6].map(i=>`<article class="post empty">${slot('blog-'+i,'Article image','16/9')}<p class="eyebrow">Article slot ${i}</p><h3>Article coming soon</h3><p>Title, date, author and summary go here when the article is written.</p></article>`).join('')}</div></div></section>`,
+ about:()=>`<section class="band phero"><div class="in pgrid"><div><p class="eyebrow">Company · About</p><h1>A ready hospitality team between Lebanon and Qatar.</h1><p class="lead">QL Hospitality Group works with Lebanese restaurants first, and with kitchens across the region: opening support, consulting, menu costing, menu engineering, recipes and staffing for every kitchen position. QL Costing is the system we built from the workbooks we use with our own clients.</p><div class="ctas"><a class="btn light" href="#request-demo">Book a demo</a><a class="btn line" href="#contact">Contact us</a></div></div>${art('team','about-team','The QL team in the kitchen')}</div></section>`+
+  `<section class="band"><div class="in"><p class="eyebrow">The team</p><h2 style="margin-bottom:24px">Meet the chefs behind QL.</h2><div class="qlgrid"><div class="qlcard">${slot('about-ali','Photo: Ali (to be supplied)','1/1')}<h3>Ali</h3><p>Position: Chef</p><p>Chef behind QL Hospitality Group, working between Lebanon and Qatar on openings, costing, recipes and kitchen systems.</p></div><div class="qlcard">${slot('about-yasser','Photo: Yasser (to be supplied)','1/1')}<h3>Yasser</h3><p>Position: Partner Chef</p><p>Partner chef at QL Hospitality Group, working with Ali on restaurant openings, consulting and kitchen operations.</p></div></div></div></section>`+
+  `<section class="band soft"><div class="in"><p class="eyebrow">What we do</p><h2 style="margin-bottom:24px">Software is half of it. The other half is the kitchen.</h2><div class="svc">${[['Opening support','From concept to the first service: kitchen flow, equipment, suppliers and systems ready on day one.'],['Consulting','A clear look at purchasing, yields, waste and pricing, with the fixes ranked by what they save.'],['Menu costing and engineering','Every recipe costed to the gram and every dish priced against a real margin.'],['Recipes and staffing','Standard recipes your team can follow, and chefs for every kitchen position.']].map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('')}</div></div></section>`+ctaBand(),
+ contact:()=>`<section class="band phero"><div class="in pgrid"><div><p class="eyebrow">Company · Contact</p><h1>Talk to the QL team.</h1><p class="lead">Questions about QL Costing, a demo, or consulting for your kitchen. We reply within one working day.</p><div class="cinfo"><div><b>Email</b><span>________</span></div><div><b>Phone / WhatsApp</b><span>________</span></div><div><b>Where we work</b><span>Qatar and Lebanon</span></div></div></div><form class="qlcard qlform" id="fContact" novalidate><h3>Send a message</h3><div class="two"><label>Full name<input name="name" required autocomplete="name"></label><label>Restaurant or company<input name="company" required autocomplete="organization"></label></div><label>Email<input name="email" type="email" required autocomplete="email"></label><div class="two"><label>Country<select name="country"><option>Qatar</option><option>Lebanon</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Other</option></select></label><label>Topic<select name="topic"><option>Demo</option><option>Consulting</option><option>Support</option><option>Other</option></select></label></div><label>Phone or WhatsApp <small>optional</small><input name="phone" type="tel" autocomplete="tel"></label><label>Message<textarea name="message" rows="4" required></textarea></label><p class="err" id="cErr" aria-live="polite"></p><button type="submit">Send message</button><p id="cMsg" aria-live="polite"></p></form></div></section>`
+};
+Object.keys(PAGE).forEach(k=>SITE[k]=()=>pageHtml(k));
+function sitePage(k){
+ $('homeMain').hidden=true;const el=$('sitePage');el.hidden=false;el.innerHTML=SITE[k]();el.dataset.page=k;
+ document.querySelectorAll('.links [data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===k||(a.dataset.nav==='platform'&&PAGE[k]&&PLATFORM.some(([x])=>x===k))||(a.dataset.nav==='company'&&(k==='about'||k==='contact'))));
+ const fc=$('fContact');if(fc)fc.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(fc));if(!d.name||!d.company||!okMail(d.email||'')||!d.message){$('cErr').textContent='Please add your name, company, a valid email and a message.';return}$('cErr').textContent='';
+  if(LIVE){try{const body=new URLSearchParams({'form-name':'demo-request',name:d.name,company:d.company,email:d.email,country:d.country,outlets:'',phone:d.phone||'',message:'['+d.topic+'] '+d.message});const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});if(!r.ok)throw 0;$('cMsg').textContent='Thank you. The QL team will reply within one working day.';fc.reset()}catch(er){$('cErr').textContent='Sorry, the message did not go through. Please try again in a minute.'}}
+  else{$('cMsg').textContent='Preview mode: nothing was sent. On hospitalityql.com this message goes straight to the QL team.';fc.reset()}});
+}
+
 /* ---------- marketing content ---------- */
 const figs=a=>a.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
 const MODS=[
@@ -662,7 +739,7 @@ const MODS=[
  ['i-box','Inventory','Stock on hand, par levels, reorder points and receiving against the same items.'],
  ['i-chart','Sales and reports','Sales entry and POS CSV import, revenue, food cost, variance, wastage and comps.']
 ];
-$('mods').innerHTML=MODS.map(([i,t,d,s])=>`<div class="mod">${ico(i,30)}<h3>${t}${s?`<span class="tag">${s}</span>`:''}</h3><p>${d}</p></div>`).join('');
+$('mods').innerHTML=PLATFORM.map(([k,t,i,d])=>`<a class="mod" href="#${k}">${ico(i,30)}<h3>${t}</h3><p>${d}</p></a>`).join('');
 const STEPS=[['Request','Send a short form about your kitchen.'],['Walkthrough','A 30-minute demo with the QL team.'],['Invitation','You get an email link to set up your account.'],['Trial','14 days in a workspace with sample data, or yours.'],['Subscribe','Subscribe monthly or yearly in USD and keep everything you built.']];
 $('steps').innerHTML=STEPS.map(([t,d])=>`<div class="step"><b>${t}</b><p>${d}</p></div>`).join('');
 const flow=on=>STEPS.map(([t,d],i)=>`<li class="${i===on?'on':''}"><i>${i+1}</i><span><b style="font-weight:600">${t}.</b> ${d}</span></li>`).join('');
@@ -678,7 +755,6 @@ $('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p>
 
 
 const SVC=[['Kitchen design and layout','Flow, equipment and stations planned around your menu and volumes, from concept to handover.'],['Menu engineering','Recipes developed, standardised and costed, with prices set against real margins.'],['Pre-opening and operations','Teams, SOPs, suppliers and systems ready before the first service.'],['Cost control reviews','A look at purchasing, yields, waste and pricing, with the fixes ranked by what they save.']];
-$('svc').innerHTML=SVC.map(([t,d])=>`<div><b>${t}</b><p>${d}</p></div>`).join('');
 const TOUR=[
  ['Dashboard','dashboard','Menu at a glance','Food cost against target for every dish, and the ingredients that drive cost across the menu.',()=>`<h3 style="margin-bottom:14px">${esc(headline())}</h3><div class="kpis">${kpiHtml()}</div><div class="bars" id="tB" style="margin-top:18px"></div>`,()=>bars($('tB'),fcRows(),fcMax(),pct)],
  ['Items','items','Every purchase, priced to the gram','Supplier, pack size and price in one list. Yield turns the purchase cost into the prepared cost.',()=>`<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Supplier</th><th class="n">Price (USD)</th><th class="n">Yield</th><th class="n">Prepared / g</th></tr></thead><tbody>${S.items.slice(0,7).map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.sup)}</td><td class="n">${q2(i.price)}</td><td class="n">${Math.round(i.y*100)}%</td><td class="n">${epG(i).toFixed(4)}</td></tr>`).join('')}</tbody></table></div>`],
@@ -713,15 +789,20 @@ function marketing(){
 
 /* ---------- routing ---------- */
 const PAGES=['home','request-demo','signup','login'];
-const SECTIONS=['platform','modules','tour','how','about','consulting','pos','subscribe'];
+const SECTIONS=['platform','modules','tour','how','pos','subscribe'];
 function route(){
  let h=location.hash.slice(1)||'home';
- if(SECTIONS.includes(h)){show('home');requestAnimationFrame(()=>$(h)?.scrollIntoView({behavior:'smooth'}));return}
+ closeNav();
+ if(SITE[h]){show('home');sitePage(h);scrollTo(0,0);return}
+ if(SECTIONS.includes(h)){show('home');homeOn();requestAnimationFrame(()=>$(h)?.scrollIntoView({behavior:'smooth'}));return}
  if(h==='app'||h.startsWith('app-')){show('app');if(window.QLS&&QLS.route(h==='app'?'app-dashboard':h))return;show('home');return}
  if(!PAGES.includes(h))h='home';
- show(h);if(h==='home')marketing();if(h==='request-demo'){$('demoForm').hidden=false;$('demoDone').hidden=true}
+ show(h);if(h==='home'){homeOn();marketing()}if(h==='request-demo'){$('demoForm').hidden=false;$('demoDone').hidden=true}
  scrollTo(0,0);
 }
+function homeOn(){$('homeMain').hidden=false;$('sitePage').hidden=true;$('sitePage').innerHTML='';document.querySelectorAll('.links [data-nav]').forEach(a=>a.classList.remove('on'))}
+function closeNav(){$('siteNav').classList.remove('open');document.querySelectorAll('.ddb,.menu-b').forEach(b=>b.setAttribute('aria-expanded','false'))}
+document.addEventListener('click',e=>{const b=e.target.closest('.ddb');if(b){const o=b.getAttribute('aria-expanded')!=='true';document.querySelectorAll('.ddb').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded',String(o));return}const m=e.target.closest('.menu-b');if(m){const o=!$('siteNav').classList.contains('open');$('siteNav').classList.toggle('open',o);m.setAttribute('aria-expanded',String(o));return}if(!e.target.closest('.dd'))document.querySelectorAll('.ddb').forEach(x=>x.setAttribute('aria-expanded','false'))});
 function show(v){['home','request-demo','signup','login','app'].forEach(x=>$('v-'+x).hidden=x!==v)}
 addEventListener('hashchange',route);
 let tT;function toast(t){const e=$('toast');e.textContent=t;e.hidden=false;clearTimeout(tT);tT=setTimeout(()=>e.hidden=true,2600)}
