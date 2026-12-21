@@ -144,7 +144,7 @@ QL.blankWS = () => ({
  dens: QL.DENSITIES.map(([ing, d]) => ({id: QL.uid(), ing, d, link: '', note: ''})),
  orders: [], grn: [], credits: [],
  equip: [{id: QL.uid(), name: 'Fridge 1', kind: 'chiller'}, {id: QL.uid(), name: 'Freezer 1', kind: 'freezer'}],
- temps: [], checks: {}, haccp: [], prep: {}, log: [], seq: {}
+ temps: [], checks: {}, haccp: [], prep: {}, covers: {}, log: [], seq: {}
 });
 /* demo: one sample dish so a visitor understands the screens (generic sample, not client data) */
 QL.demoWS = () => {

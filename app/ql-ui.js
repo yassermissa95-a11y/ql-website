@@ -97,7 +97,7 @@ scr('dashboard', 'Dashboard', null, () => {
  const mon = d => new Date(d + 'T00:00:00').toLocaleDateString(window.QLI18N && QLI18N.lang() === 'ar' ? 'ar' : 'en-GB', {month: 'long', year: 'numeric'});
  /* a KPI: value, previous, good?, format, change kind */
  const delta = (v, p, kind) => { if (!p && !v) return ''; if (kind === 'pts') { const d = (v - p) * 100; return `${d >= 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)} ${T('pts')}`; } if (!p) return ''; const d = (v - p) / Math.abs(p); return `${d >= 0 ? '▲' : '▼'} ${Math.abs(d * 100).toFixed(0)}%`; };
- const kpi = (label, val, good, dl, hint) => `<div class="qd-k ${good == null ? '' : good ? 'up' : 'down'}"><span class="qd-l"><i class="qd-dot" aria-hidden="true"></i>${T(label)}</span><b class="qd-num">${val}</b><small>${dl ? `<em>${dl}</em> ${T('vs last month')}` : esc(T(hint || ''))}</small></div>`;
+ const kpi = (label, val, good, dl, hint) => `<div class="qd-k ${good == null ? '' : good ? 'up' : 'down'}"><span class="qd-l"><i class="qd-dot" aria-hidden="true"></i>${T(label)}</span><b class="qd-num">${val}</b><small>${dl ? `<em>${dl}</em> ${T('vs previous month')}` : esc(T(hint || ''))}</small></div>`;
  /* speedometer dial: green up to the target, amber to 1.25 x target, red beyond */
  const gauge = (label, v, target, dl, has) => {
   const max = target * 2, pt = f => { const a = Math.PI * (1 - Math.max(0, Math.min(1, f))); return [100 + 78 * Math.cos(a), 96 - 78 * Math.sin(a)]; };
@@ -107,17 +107,17 @@ scr('dashboard', 'Dashboard', null, () => {
  };
  const sales = F.sales, ps = PF.sales, fc = fcp(F), pfc = fcp(PF);
  const tiles = [
-  kpi('Sales', m2(sales) + ' <u>' + C() + '</u>', sales === 0 && ps === 0 ? null : sales >= ps, delta(sales, ps)),
-  gauge('Food cost', fc, tgt, sales ? delta(fc, pfc, 'pts') : '', !!sales)
+  kpi('Net Sales', m2(sales) + ' <u>' + C() + '</u>', sales === 0 && ps === 0 ? null : sales >= ps, delta(sales, ps)),
+  gauge('Food Cost %', fc, tgt, sales ? delta(fc, pfc, 'pts') : '', !!sales)
  ];
  if (pl) {
   const lp = lab(P, k), plp = lab(PP, pk), net = P.net[k], pnet = PP.net[pk];
-  tiles.splice(1, 0, kpi('Net profit', m2(net) + ' <u>' + C() + '</u>', P.rev[k] || net ? net >= 0 : null, delta(net, pnet)));
-  tiles.push(gauge('Labour', lp, 0.3, P.rev[k] ? delta(lp, plp, 'pts') : '', !!P.rev[k]));
+  tiles.splice(1, 0, kpi('Net Profit', m2(net) + ' <u>' + C() + '</u>', P.rev[k] || net ? net >= 0 : null, delta(net, pnet)));
+  tiles.push(gauge('Labour Cost %', lp, 0.3, P.rev[k] ? delta(lp, plp, 'pts') : '', !!P.rev[k]));
  } else {
   const wp = F.wastePct, pwp = PF.wastePct;
-  tiles.splice(1, 0, kpi('Items to order', String(inv.toOrder), inv.toOrder ? false : true, '', 'below par level'));
-  tiles.push(gauge('Wastage', wp, 0.02, sales ? delta(wp, pwp, 'pts') : '', !!sales));
+  tiles.splice(1, 0, kpi('Items Below Par', String(inv.toOrder), inv.toOrder ? false : true, '', 'Order required'));
+  tiles.push(gauge('Wastage %', wp, 0.02, sales ? delta(wp, pwp, 'pts') : '', !!sales));
  }
  /* daily line chart: sales vs food cost */
  const days = E.B.days, ds = Array(days).fill(0), dc = Array(days).fill(0);
@@ -130,29 +130,29 @@ scr('dashboard', 'Dashboard', null, () => {
  const grid = [0, .5, 1].map(f => `<line x1="${px}" x2="${Wd - 10}" y1="${Y(max * f)}" y2="${Y(max * f)}" class="g"/><text x="${px - 6}" y="${Y(max * f) + 4}" text-anchor="end">${max * f >= 1000 ? (max * f / 1000).toFixed(1) + 'k' : Math.round(max * f)}</text>`).join('');
  const ticks = [1, 8, 15, 22, days].map(d => `<text x="${X(d - 1)}" y="${Hd - 2}" text-anchor="middle">${d}</text>`).join('');
  const hasDaily = ds.some(v => v) || dc.some(v => v);
- const line = hasDaily ? `<svg viewBox="0 0 ${Wd} ${Hd}" class="qd-line" role="img" aria-label="${esc(T('Daily sales and food cost'))}">${grid}${ticks}<path d="${area(ds)}" class="a1"/><path d="${path(ds)}" class="l1" pathLength="1"/><path d="${path(dc)}" class="l2" pathLength="1"/></svg>` : `<p class="qd-none">${T('Sales appear here day by day once you add them.')}</p>`;
+ const line = hasDaily ? `<svg viewBox="0 0 ${Wd} ${Hd}" class="qd-line" role="img" aria-label="${esc(T('Daily Net Sales vs Food Cost'))}">${grid}${ticks}<path d="${area(ds)}" class="a1"/><path d="${path(ds)}" class="l1" pathLength="1"/><path d="${path(dc)}" class="l2" pathLength="1"/></svg>` : `<p class="qd-none">${T('No sales recorded for this month.')}</p>`;
  /* donut: where the money goes */
  let parts;
- if (pl) parts = [[T('Food cost'), Math.max(0, P.fcost[k]), 'var(--wine2)'], [T('Labour'), P.labour[k], 'var(--acc)'], [T('Other expenses'), P.opexT[k], 'var(--champ)'], [T('Net profit'), Math.max(0, P.net[k]), 'var(--good)']];
- else parts = [[T('Recipes (theoretical)'), F.theo, 'var(--wine2)'], [T('Wastage'), F.waste, 'var(--bad)'], [T('Complimentary'), F.comps, 'var(--champ)']];
+ if (pl) parts = [[T('Food Cost'), Math.max(0, P.fcost[k]), 'var(--wine2)'], [T('Labour Cost'), P.labour[k], 'var(--acc)'], [T('Operating Expenses'), P.opexT[k], 'var(--champ)'], [T('Net Profit'), Math.max(0, P.net[k]), 'var(--good)']];
+ else parts = [[T('Theoretical Food Cost'), F.theo, 'var(--wine2)'], [T('Wastage'), F.waste, 'var(--bad)'], [T('Complimentary'), F.comps, 'var(--champ)']];
  const tot = parts.reduce((t, p) => t + p[1], 0);
  let acc = 0; const R = 70, Cc = 2 * Math.PI * R;
  const segs = tot ? parts.filter(p => p[1] > 0).map(p => { const len = p[1] / tot * Cc, s = `<circle r="${R}" cx="90" cy="90" fill="none" stroke="${p[2]}" stroke-width="26" stroke-dasharray="${len.toFixed(2)} ${(Cc - len).toFixed(2)}" stroke-dashoffset="${(-acc).toFixed(2)}" transform="rotate(-90 90 90)"/>`; acc += len; return s; }).join('') : '';
- const donut = tot ? `<div class="qd-donut"><svg viewBox="0 0 180 180" role="img" aria-label="${esc(T(pl ? 'Where the money goes' : 'Where food cost goes'))}">${segs}<text x="90" y="86" text-anchor="middle" class="big">${pl ? pc(P.rev[k] ? P.net[k] / P.rev[k] : 0) : m2(tot)}</text><text x="90" y="106" text-anchor="middle">${T(pl ? 'net margin' : C())}</text></svg><ul>${parts.map(p => `<li><i style="background:${p[2]}"></i><span>${esc(p[0])}</span><b>${tot ? Math.round(p[1] / tot * 100) : 0}%</b></li>`).join('')}</ul></div>` : `<p class="qd-none">${T('Fills in once sales, purchases and costs are entered for the month.')}</p>`;
+ const donut = tot ? `<div class="qd-donut"><svg viewBox="0 0 180 180" role="img" aria-label="${esc(T(pl ? 'Cost Breakdown' : 'Food Cost Breakdown'))}">${segs}<text x="90" y="86" text-anchor="middle" class="big">${pl ? pc(P.rev[k] ? P.net[k] / P.rev[k] : 0) : m2(tot)}</text><text x="90" y="106" text-anchor="middle">${T(pl ? 'Net Profit Margin' : C())}</text></svg><ul>${parts.map(p => `<li><i style="background:${p[2]}"></i><span>${esc(p[0])}</span><b>${tot ? Math.round(p[1] / tot * 100) : 0}%</b></li>`).join('')}</ul></div>` : `<p class="qd-none">${T('No cost data recorded for this month.')}</p>`;
  /* red alerts only, 5 at most */
  const al = [];
- E.historyM.filter(h => h.alert === 'RISE').slice(-3).forEach(h => al.push([T('{i} price up {p}', {i: h.it.name, p: pc(h.chg)}), 'history']));
- E.menuEng.rows.filter(r => r.vsT === 'OVER').slice(0, 2).forEach(r => al.push([T('{d} is over its target food cost ({p})', {d: r.m.name, p: pc(r.fcp)}), 'mains']));
- if (inv.toOrder) al.push([T('{n} items are below par level', {n: inv.toOrder}), 'orders']);
- if (Math.abs(F.varP) > W.settings.varLimit && F.sales) al.push([T('Food cost variance is {p} pts', {p: (F.varP * 100).toFixed(1)}), 'variance']);
+ E.historyM.filter(h => h.alert === 'RISE').slice(-3).forEach(h => al.push([T('Price increase: {i} +{p}', {i: h.it.name, p: pc(h.chg)}), 'history']));
+ E.menuEng.rows.filter(r => r.vsT === 'OVER').slice(0, 2).forEach(r => al.push([T('Above target food cost: {d} ({p})', {d: r.m.name, p: pc(r.fcp)}), 'mains']));
+ if (inv.toOrder) al.push([T('Items below par: {n}', {n: inv.toOrder}), 'orders']);
+ if (Math.abs(F.varP) > W.settings.varLimit && F.sales) al.push([T('Food cost variance: {p} pts', {p: (F.varP * 100).toFixed(1)}), 'variance']);
  const outT = W.temps.filter(r => { if (!E.inM(r.date)) return false; const e = W.equip.find(x => x.id === r.unit), q = e && QL.EQUIP_KINDS[e.kind]; return q && num(r.t) != null && (r.t < q.min || r.t > q.max); }).length;
- if (outT) al.push([T('{n} temperature readings out of range', {n: outT}), 'safety']);
- const alerts = al.length ? `<ul class="qd-alerts">${al.slice(0, 5).map(([t, s]) => `<li><i class="qd-dot" aria-hidden="true"></i><a href="#app-${s}">${esc(t)}</a></li>`).join('')}</ul>` : `<p class="qd-ok"><i class="qd-dot" aria-hidden="true"></i>${T('All clear this month.')}</p>`;
- return `<div class="qd-head"><div><h1>${T('Dashboard')}</h1><p>${esc(mon(E.B.from))}</p></div><p class="qd-key"><span class="up"><i class="qd-dot"></i>${T('good')}</span><span class="down"><i class="qd-dot"></i>${T('needs attention')}</span></p></div>` +
+ if (outT) al.push([T('Temperature readings out of range: {n}', {n: outT}), 'safety']);
+ const alerts = al.length ? `<ul class="qd-alerts">${al.slice(0, 5).map(([t, s]) => `<li><i class="qd-dot" aria-hidden="true"></i><a href="#app-${s}">${esc(t)}</a></li>`).join('')}</ul>` : `<p class="qd-ok"><i class="qd-dot" aria-hidden="true"></i>${T('No alerts for this period.')}</p>`;
+ return `<div class="qd-head"><div><h1>${T('Dashboard')}</h1><p>${esc(mon(E.B.from))}</p></div><p class="qd-key"><span class="up"><i class="qd-dot"></i>${T('On target')}</span><span class="mid"><i class="qd-dot"></i>${T('Near limit')}</span><span class="down"><i class="qd-dot"></i>${T('Off target')}</span></p></div>` +
   `<div class="qd-kpis">${tiles.join('')}</div>` +
-  `<div class="qd-charts"><section class="qd-card"><h3>${T('Sales and food cost, day by day')}</h3><p class="qd-leg"><span class="s1">${T('Sales')}</span><span class="s2">${T('Food cost')}</span></p>${line}</section>` +
-  `<section class="qd-card"><h3>${T(pl ? 'Where the money goes' : 'Where food cost goes')}</h3>${donut}</section></div>` +
-  `<section class="qd-card qd-al"><h3>${T('Needs attention')}</h3>${alerts}</section>`;
+  `<div class="qd-charts"><section class="qd-card"><h3>${T('Daily Net Sales vs Food Cost')}</h3><p class="qd-leg"><span class="s1">${T('Net Sales')}</span><span class="s2">${T('Food Cost')}</span></p>${line}</section>` +
+  `<section class="qd-card"><h3>${T(pl ? 'Cost Breakdown' : 'Food Cost Breakdown')}</h3>${donut}</section></div>` +
+  `<section class="qd-card qd-al"><h3>${T('Alerts')}</h3>${alerts}</section>`;
 });
 
 /* HOW TO USE */
@@ -391,8 +391,10 @@ scr('receiving', 'Receiving & credit notes', 'daily', () => {
 scr('sales', 'Daily sales', 'daily', () => {
  const rows = inMonth(W.sales), tot = rows.reduce((t, s) => t + E.saleValue(s), 0);
  return head('Daily sales', 'Type the date, dish and qty sold, or import them from your POS. Feeds CONSUMPTION and the Qty Sold in FOOD COST.', `<span class="qs-chip">${T('Selected month total:')} <b>${m2(tot)} ${C()}</b></span><a class="btn line" href="#app-pos">${T('Import from POS')}</a>`) + lists() +
-  addForm('sale', field('Date', ainp('date', 'date', `value="${defDate()}" required`)) + field('Dish', ainp('dish', 'text', 'list="dlDish" required')) + field('Qty Sold', ainp('qty', 'n', 'required'))) +
-  tbl(['Date', 'Dish', ['Qty Sold', 1], 'Month', [lab('Sales Value (auto)', 1), 1], ''].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), rows.map(s => { const p = 'sales|@' + s.id; return `<tr>${td(fin(p + '|date', s.date, 'd'))}${td(esc(dishName(s.dish)) + (s.src === 'pos' ? ' ' + badge('POS') : ''))}${td(fin(p + '|qty', s.qty, 'n'), 1)}${td(esc(s.date.slice(0, 7)))}${td(m2(E.saleValue(s)), 1)}${td(del(p))}</tr>`; }), {empty: 'No sales in this month yet.'});
+  addForm('sale', field('Date', ainp('date', 'date', `value="${defDate()}" required`)) + field('Time (optional)', ainp('time', 'time')) + field('Dish', ainp('dish', 'text', 'list="dlDish" required')) + field('Qty Sold', ainp('qty', 'n', 'required'))) +
+  tbl(['Date', 'Time', 'Dish', ['Qty Sold', 1], 'Month', [lab('Sales Value (auto)', 1), 1], ''].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), rows.map(s => { const p = 'sales|@' + s.id; return `<tr>${td(fin(p + '|date', s.date, 'd'))}${td(fin(p + '|time', s.time || '', 'tm'))}${td(esc(dishName(s.dish)) + (s.src === 'pos' ? ' ' + badge('POS') : ''))}${td(fin(p + '|qty', s.qty, 'n'), 1)}${td(esc(s.date.slice(0, 7)))}${td(m2(E.saleValue(s)), 1)}${td(del(p))}</tr>`; }), {empty: 'No sales in this month yet.'}) +
+  panel('Guests Served', `<p class="qs-mute">${T('Enter the number of guests served each day (covers). The Sales report uses it for the average spend per guest.')}</p>` + addForm('covers', field('Date', ainp('date', 'date', `value="${defDate()}" required`)) + field('Guests Served', ainp('n', 'n', 'required')), 'Save') +
+   tbl(['Date', ['Guests Served', 1], ''].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), Object.keys(W.covers).filter(d => E.inM(d)).sort().map(d => `<tr>${td(esc(d))}${td(fin('covers|' + d, W.covers[d], 'n'), 1)}${td(can('del') ? `<button class="qs-x" data-del="covers|${d}" aria-label="${esc(T('Delete'))}">×</button>` : '')}</tr>`), {empty: 'No guest counts this month yet.'}));
 });
 
 /* WASTAGE */
@@ -471,7 +473,7 @@ scr('pos', 'POS connection', 'daily', () => {
   const cols = imp.head.map((h, k) => [k, h || T('Column {n}', {n: k + 1})]);
   const sel = (key, label, opt) => field(label, `<select data-posmap="${key}">${opt ? `<option value="-1">${T('(not in file)')}</option>` : ''}${cols.map(([k, h]) => `<option value="${k}"${imp.map[key] === k ? ' selected' : ''}>${esc(h)}</option>`).join('')}</select>`);
   const pv = posPreview();
-  impHtml = panel(T('Import {f}', {f: imp.name}), `<div class="qs-form2">` + sel('date', 'Date column', 1) + sel('item', 'Item / dish column') + sel('qty', 'Qty column') + field('Date if the file has none', `<input type="date" data-ui="posImp.date" value="${esc(imp.date)}">`) + `</div>` +
+  impHtml = panel(T('Import {f}', {f: imp.name}), `<div class="qs-form2">` + sel('date', 'Date column', 1) + sel('item', 'Item / dish column') + sel('qty', 'Qty column') + sel('time', 'Time column', 1) + field('Date if the file has none', `<input type="date" data-ui="posImp.date" value="${esc(imp.date)}">`) + `</div>` +
    (pv.unmatched.length ? `<h4>${T('Match POS names to your dishes (saved for next time)')}</h4>` + tbl(['POS name', 'Dish', ['Qty', 1]].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), pv.unmatched.map(u => `<tr>${td(esc(u.name))}${td(`<select data-posalias="${esc(u.name)}"><option value="">${T('(skip)')}</option>${W.mains.map(m => `<option value="${m.id}">${esc(m.name)}</option>`).join('')}</select>`)}${td(q2(u.qty), 1)}</tr>`)) : '') +
    `<p>${T('{a} rows ready, {b} skipped.', {a: pv.ok.length, b: pv.skip})}</p><div class="qs-actions"><button type="button" data-act="posImport">${T('Import into Daily Sales')}</button><button type="button" class="ghost" data-act="posCancel">${T('Cancel')}</button></div>`);
  }
@@ -489,9 +491,17 @@ function posPreview() {
   let date = m.date >= 0 ? normDate(r[m.date]) : '';
   if (!date) date = imp.date;
   const dish = findDish(name) || (al[name] ? E.mainBy[al[name]] : null);
-  if (dish) ok.push({date, dish: dish.id, qty}); else { un[name] = (un[name] || 0) + qty; }
+  const time = m.time >= 0 ? normTime(r[m.time]) : '';
+  if (dish) ok.push({date, dish: dish.id, qty, time}); else { un[name] = (un[name] || 0) + qty; }
  });
  return {ok, unmatched: Object.entries(un).map(([name, qty]) => ({name, qty})), skip};
+}
+function normTime(v) {
+ if (v == null || v === '') return '';
+ if (typeof v === 'number') { const f = v - Math.floor(v); if (!f && v >= 0 && v < 24) return String(v).padStart(2, '0') + ':00'; const mins = Math.round(f * 1440) % 1440; return String(Math.floor(mins / 60)).padStart(2, '0') + ':' + String(mins % 60).padStart(2, '0'); }
+ const mt = String(v).match(/(\d{1,2}):(\d{2})(?::\d{2})?\s*([ap]m)?/i); if (!mt) return '';
+ let h = +mt[1]; if (mt[3]) { const pm = /p/i.test(mt[3]); if (h === 12) h = pm ? 12 : 0; else if (pm) h += 12; }
+ return h < 24 ? String(h).padStart(2, '0') + ':' + mt[2] : '';
 }
 function normDate(v) {
  if (v == null || v === '') return '';
@@ -620,22 +630,37 @@ scr('charts', 'Charts', 'overview', () => {
 
 /* SALES REPORT */
 scr('salesrep', 'Sales report', 'reports', () => {
- const c = ui.srep = ui.srep && ui.srep.mo === E.mo ? ui.srep : {mo: E.mo, from: E.B.from, to: E.B.to};
- const inR = d => d && d >= c.from && d <= c.to;
- const S = W.sales.filter(x => inR(x.date)), CP = W.comps.filter(x => inR(x.date));
- const by = {}; S.forEach(x => { const o = by[x.dish] = by[x.dish] || {q: 0, v: 0, cq: 0}; o.q += N(x.qty); o.v += E.saleValue(x); }); CP.forEach(x => { const o = by[x.dish] = by[x.dish] || {q: 0, v: 0, cq: 0}; o.cq += N(x.qty); });
- const tot = Object.values(by).reduce((t, o) => t + o.v, 0), totQ = Object.values(by).reduce((t, o) => t + o.q, 0);
- const rows = Object.entries(by).map(([id, o]) => ({id, m: W.mains.find(x => x.id === id), ...o})).filter(r => r.m).sort((a, b) => b.v - a.v);
- const days = {}; S.forEach(x => days[x.date] = (days[x.date] || 0) + E.saleValue(x));
- const dl = Object.keys(days).sort(), dmax = Math.max(0, ...Object.values(days));
- const cats = {}; rows.forEach(r => { const k = r.m.cat || T('Uncategorized'); cats[k] = (cats[k] || 0) + r.v; });
- return head('Sales report', 'What sold, how much it brought in and which days were busiest. Pick a date range inside the month.', printBtn('qsSalesRep')) +
-  `<div class="qs-filters"><label>${T('From:')}<input type="date" data-ui="srep.from" value="${c.from}" min="${E.B.from}" max="${E.B.to}"></label><label>${T('To:')}<input type="date" data-ui="srep.to" value="${c.to}" min="${E.B.from}" max="${E.B.to}"></label></div>` +
-  `<div id="qsSalesRep" class="qs-printable"><h2 class="qs-printonly">${T('Sales report')} · ${esc(c.from)} – ${esc(c.to)} · ${esc(ctx.r.name)}</h2>` +
-  kpis([[m2(tot), lab('Total Sales', 1)], [q2(totQ), 'Dishes sold'], [totQ ? m2(tot / totQ) : '–', lab('Average price per dish', 1)], [dl.length ? m2(tot / dl.length) : '–', lab('Average sales per day', 1)]]) +
-  `<div class="qs-g2">` + panel(lab('Sales by day', 1), bars(dl.map(d => ({l: d.slice(8) + '/' + d.slice(5, 7), v: days[d]})), dmax, m2)) +
-  panel(lab('Sales by menu category', 1), bars(Object.entries(cats).map(([l, v]) => ({l, v})).sort((a, b) => b.v - a.v), Math.max(0, ...Object.values(cats)), m2)) + `</div>` +
-  panel('Sales by dish', tbl(['Dish', 'Menu Category', ['Qty sold', 1], ['Complimentary', 1], [lab('Sales', 1), 1], ['% of sales', 1]].map(x => Array.isArray(x) ? [x[0].includes('(') ? x[0] : T(x[0]), 1] : T(x)), rows.map(r => `<tr>${td(esc(r.m.name))}${td(esc(r.m.cat || ''))}${td(q2(r.q), 1)}${td(q2(r.cq), 1)}${td(m2(r.v), 1)}${td(tot ? pc(r.v / tot) : '–', 1)}</tr>`), {empty: 'No sales in this date range yet. Add them in Daily sales or import them from your POS.'})) + `</div>`;
+ const S = inMonth(W.sales);
+ const by = {}; S.forEach(x => { const o = by[x.dish] = by[x.dish] || {q: 0, v: 0}; o.q += N(x.qty); o.v += E.saleValue(x); });
+ const net = Object.values(by).reduce((t, o) => t + o.v, 0);
+ const rows = Object.entries(by).map(([id, o]) => ({m: W.mains.find(x => x.id === id), ...o})).filter(r => r.m);
+ const guests = Object.keys(W.covers).filter(d => E.inM(d)).reduce((t, d) => t + N(W.covers[d]), 0);
+ const F = E.foodCost, act = F.actual > 0 && F.sales, fcp = act ? F.actPct : F.theoPct;
+ const cat = r => r.m.cat || T('Uncategorized');
+ const cats = {}; rows.forEach(r => { const c = cats[cat(r)] = cats[cat(r)] || {v: 0, q: 0, best: null}; c.v += r.v; c.q += r.q; if (!c.best || r.q > c.best.q) c.best = r; });
+ const catRows = Object.entries(cats).sort((a, b) => b[1].v - a[1].v);
+ const hrs = {}; let timed = 0; S.forEach(x => { const h = /^\d{2}:/.test(x.time || '') ? x.time.slice(0, 2) : null; if (h) { hrs[h] = (hrs[h] || 0) + E.saleValue(x); timed++; } });
+ const hk = Object.keys(hrs).sort();
+ /* previous month, for the arrows */
+ const pmo = QL.addMonths(E.mo, -1), PB = QL.monthBounds(pmo), inP = d => d && d >= PB.from && d <= PB.to, PE = QL.engine(W, {month: pmo}), PF = PE.foodCost;
+ const pby = {}; W.sales.filter(x => inP(x.date)).forEach(x => { const o = pby[x.dish] = pby[x.dish] || {q: 0, v: 0}; o.q += N(x.qty); o.v += PE.saleValue(x); });
+ const pnet = Object.values(pby).reduce((t, o) => t + o.v, 0), pguests = Object.keys(W.covers).filter(inP).reduce((t, d) => t + N(W.covers[d]), 0);
+ const pfcp = PF.actual > 0 && PF.sales ? PF.actPct : PF.theoPct;
+ const pcat = {}; Object.entries(pby).forEach(([id, o]) => { const m = W.mains.find(x => x.id === id); if (m) { const k = m.cat || T('Uncategorized'); pcat[k] = (pcat[k] || 0) + o.v; } });
+ const chg = (v, p, upGood = true, pts) => { if (!p && !v) return '<span class="qs-mute">–</span>'; if (pts) { const d = (v - p) * 100; if (!p) return '<span class="qs-mute">–</span>'; const good = upGood ? d >= 0 : d <= 0; return `<span class="qs-chg ${good ? 'good' : 'bad'}">${d >= 0 ? '▲' : '▼'} ${Math.abs(d).toFixed(1)} ${T('pts')}</span>`; } if (!p) return `<span class="qs-chg good">${T('New')}</span>`; const d = (v - p) / Math.abs(p), good = upGood ? d >= 0 : d <= 0; return `<span class="qs-chg ${good ? 'good' : 'bad'}">${d >= 0 ? '▲' : '▼'} ${Math.abs(d * 100).toFixed(0)}%</span>`; };
+ const kv = (val, c) => `${val}<small class="qs-kchg">${c} ${T('vs previous month')}</small>`;
+ const top = (key, label) => tbl(['#', 'Dish', 'Menu Category', ['Qty Sold', 1], [lab('Net Sales', 1), 1], ['% of Net Sales', 1], ['vs previous month', 1]].map(x => Array.isArray(x) ? [x[0].includes('(') ? x[0] : T(x[0]), 1] : T(x)), rows.slice().sort((a, b) => b[key] - a[key]).slice(0, 15).map((r, i) => `<tr>${td(i + 1)}${td(esc(r.m.name))}${td(esc(cat(r)))}${td(q2(r.q), 1)}${td(m2(r.v), 1)}${td(net ? pc(r.v / net) : '–', 1)}${td(chg(r[key], (pby[r.m.id] || {})[key] || 0), 1)}</tr>`), {empty: 'No sales recorded for this month.'});
+ return head('Sales report', 'Monthly sales performance. Select the month to view.', printBtn('qsSalesRep')) +
+  `<div class="qs-filters"><label>${T('Month')}<input type="month" data-month="1" value="${E.mo}"></label></div>` +
+  `<div id="qsSalesRep" class="qs-printable"><h2 class="qs-printonly">${T('Sales report')} · ${esc(E.mo)} · ${esc(ctx.r.name)}</h2>` +
+  `<h2 class="qs-h2">${T('Key figures for the period')}</h2>` +
+  kpis([[kv(m2(net), chg(net, pnet)), lab('Net Sales', 1)], [kv(guests ? q2(guests) : '–', chg(guests, pguests)), 'Guests Served'], [kv(F.sales ? pc(fcp) : '–', F.sales && PF.sales ? chg(fcp, pfcp, false, 1) : '<span class="qs-mute">–</span>'), act ? 'Food Cost % (actual)' : 'Food Cost % (theoretical)'], [kv(guests ? m2(net / guests) : '–', guests && pguests ? chg(net / guests, pnet / pguests) : '<span class="qs-mute">–</span>'), lab('Average Spend per Guest', 1)]]) +
+  (guests ? '' : `<p class="qs-mute">${T('Guests Served and Average Spend per Guest fill in once daily guest counts are entered in Daily sales.')}</p>`) +
+  `<div class="qs-g2">` + panel('Top 15 Dishes by Net Sales', top('v')) + panel('Top 15 Dishes by Quantity Sold', top('q')) + `</div>` +
+  `<div class="qs-g2">` + panel('Menu Categories by Net Sales', bars(catRows.map(([l, c]) => ({l, v: c.v})), Math.max(0, ...catRows.map(([, c]) => c.v)), m2) +
+   tbl(['Menu Category', [lab('Net Sales', 1), 1], ['% of Net Sales', 1], ['vs previous month', 1]].map(x => Array.isArray(x) ? [x[0].includes('(') ? x[0] : T(x[0]), 1] : T(x)), catRows.map(([l, c]) => `<tr>${td(esc(l))}${td(m2(c.v), 1)}${td(net ? pc(c.v / net) : '–', 1)}${td(chg(c.v, pcat[l] || 0), 1)}</tr>`), {empty: 'No sales recorded for this month.'})) +
+  panel('Best-Selling Item per Category', tbl(['Menu Category', 'Dish', ['Qty Sold', 1], [lab('Net Sales', 1), 1]].map(x => Array.isArray(x) ? [x[0].includes('(') ? x[0] : T(x[0]), 1] : T(x)), catRows.map(([l, c]) => `<tr>${td(esc(l))}${td(esc(c.best.m.name))}${td(q2(c.best.q), 1)}${td(m2(c.best.v), 1)}</tr>`), {empty: 'No sales recorded for this month.'})) + `</div>` +
+  panel(lab('Net Sales by Hour', 1), hk.length ? bars(hk.map(h => ({l: h + ':00', v: hrs[h]})), Math.max(...hk.map(h => hrs[h])), m2) + (timed < S.length ? `<p class="qs-mute">${T('{a} of {b} sales lines have a time.', {a: timed, b: S.length})}</p>` : '') : `<p class="qs-mute">${T('Net Sales by Hour fills in when sales carry a time: type it in Daily sales or map the time column in the POS import.')}</p>`) + `</div>`;
 });
 
 /* CHANGES LOG */
@@ -777,7 +802,8 @@ const ADD = {
  sub: f => { if (W.subs.find(s => s.name.toLowerCase() === f.name.trim().toLowerCase())) return 'There is already a sub recipe with this name.'; const id = uid(); W.subs.push({id, name: f.name.trim(), loc: ui.subLoc || locs()[0] || '', serv: 1, price: '', cooked: '', lines: [], photo: '', steps: ''}); ui.curSub = id; },
  main: f => { if (findDish(f.name)) return 'There is already a dish with this name.'; const id = uid(); W.mains.push({id, name: f.name.trim(), loc: ui.mainLoc || locs()[0] || '', serv: 1, price: '', target: 0.3, cat: '', lines: [], photo: '', steps: ''}); ui.curMain = id; },
  purchase: f => { const it = findItem(f.item); if (!it) return 'Item not found in ITEMS.'; W.purchases.push({id: uid(), date: f.date, inv: f.inv, item: it.id, qty: num(f.qty), price: num(f.price) ?? '', src: 'manual'}); },
- sale: f => { const d = findDish(f.dish); if (!d) return 'Dish not found in Main recipes.'; W.sales.push({id: uid(), date: f.date, dish: d.id, qty: num(f.qty), src: 'manual'}); },
+ sale: f => { const d = findDish(f.dish); if (!d) return 'Dish not found in Main recipes.'; W.sales.push({id: uid(), date: f.date, time: f.time || '', dish: d.id, qty: num(f.qty), src: 'manual'}); },
+ covers: f => { const n = num(f.n); if (n == null || n < 0) return 'Enter the number of guests.'; W.covers[f.date] = n; },
  waste: f => { const r = findRef(f.item); if (!r) return 'Item not found in ITEMS.'; W.waste.push({id: uid(), date: f.date, item: r[0] === 'I' ? r.slice(2) : r, g: num(f.g), type: f.type, reason: f.reason, notes: f.notes}); },
  comp: f => { const d = findDish(f.dish); if (!d) return 'Dish not found in Main recipes.'; W.comps.push({id: uid(), date: f.date, dish: d.id, qty: num(f.qty), reason: f.reason, by: f.by}); },
  staff: f => { W.staff.push({id: uid(), name: f.name.trim(), pos: f.pos, dept: f.dept, salary: num(f.salary) ?? '', ss: num(f.ss) ?? '', allow: num(f.allow) ?? '', start: f.start, end: ''}); },
@@ -796,6 +822,7 @@ function bind() {
   if (el.id === 'qsMonth') { if (el.value) { W.settings.month = el.value; save(); render(); } return; }
   if (el.id === 'qsCur') { W.settings.currency = el.value; save(); render(); return; }
   if (el.dataset.p) { focusSig = nextSig(el); setPath(el); return; }
+  if (el.dataset.month) { if (el.value) { W.settings.month = el.value; save(); render(); } return; }
   if (el.dataset.cuisine) { if (!can('settings') || !QL.CUISINES[el.value]) return; W.settings.cuisine = el.value; save(); if (!ctx.demo) { QL.updateRestaurant(ctx.r.id, r => { r.cuisine = el.value; }); refreshCtx(); } ui.rb = {}; render(); return; }
   if (el.dataset.ui) { setUi(el.dataset.ui, el.type === 'checkbox' ? el.checked : el.value); render(); return; }
   if (el.dataset.list) { W.settings[el.dataset.list] = el.value.split('\n').map(s => s.trim()).filter(Boolean); save(); render(); toast(T('List saved.')); return; }
@@ -827,7 +854,7 @@ function bind() {
   const t = e.target.closest('[data-act],[data-del],[data-delline],[data-opencard],[data-card],[data-poedit],[data-podel],[data-recv],[data-cn],[data-cnfile],[data-ui-set],[data-posunalias],[data-udel],[data-upass],#qsNav a');
   if (!t) return;
   if (t.matches('#qsNav a')) { $('v-app').classList.remove('open'); if (t.dataset.k === 'cards') ui.card = null; return; }
-  if (t.dataset.del) { e.preventDefault(); if (!can('del')) return; if (!confirm(T('Delete this? This cannot be undone.'))) return; if (t.dataset.del.startsWith('credits|')) { const c = W.credits.find(x => x.id === t.dataset.del.split('@')[1]); if (c) W.purchases = W.purchases.filter(p => !(p.src === 'cn' && p.inv === c.no)); } const segs = t.dataset.del.split('|'), id = segs.pop().slice(1), arr = segs.length === 1 ? W[segs[0]] : walk(t.dataset.del, false).o; const list = Array.isArray(arr) ? arr : null; if (list) { const ix = list.findIndex(x => x.id === id); if (ix >= 0) { logChange(screenOfPath(t.dataset.del), list[ix].name || labelOfPath(t.dataset.del), 'deleted', list[ix].name || '', ''); list.splice(ix, 1); } } save(); render(); return; }
+  if (t.dataset.del) { e.preventDefault(); if (!can('del')) return; if (!confirm(T('Delete this? This cannot be undone.'))) return; if (t.dataset.del.startsWith('covers|')) { delete W.covers[t.dataset.del.slice(7)]; save(); render(); return; } if (t.dataset.del.startsWith('credits|')) { const c = W.credits.find(x => x.id === t.dataset.del.split('@')[1]); if (c) W.purchases = W.purchases.filter(p => !(p.src === 'cn' && p.inv === c.no)); } const segs = t.dataset.del.split('|'), id = segs.pop().slice(1), arr = segs.length === 1 ? W[segs[0]] : walk(t.dataset.del, false).o; const list = Array.isArray(arr) ? arr : null; if (list) { const ix = list.findIndex(x => x.id === id); if (ix >= 0) { logChange(screenOfPath(t.dataset.del), list[ix].name || labelOfPath(t.dataset.del), 'deleted', list[ix].name || '', ''); list.splice(ix, 1); } } save(); render(); return; }
   if (t.dataset.delline) { if (!can('del')) return; const [p, ix] = [t.dataset.delline.replace(/\|\d+$/, ''), +t.dataset.delline.split('|').pop()]; const {o} = walk(p + '|lines', false); if (o && o.lines) { logChange(screenOfPath(p), o.name, 'line deleted', E.refName(o.lines[ix].r), ''); o.lines.splice(ix, 1); save(); render(); } return; }
   if (t.dataset.opencard) { ui.card = t.dataset.opencard; ui.cardPort = null; render(); return; }
   if (t.dataset.card) { ui.card = t.dataset.card; ui.cardPort = null; return; }
@@ -901,7 +928,7 @@ const A = {
   window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank', 'noopener');
  },
  prepCopy: () => { const day = ui.prepDay || QL.today(), prev = Object.keys(W.prep).filter(d => d < day && W.prep[d].length).sort().pop(); if (!prev) { toast(T('No earlier prep list to copy.')); return; } W.prep[day] = (W.prep[day] || []).concat(W.prep[prev].map(x => ({...x, id: uid(), onhand: '', done: false}))); save(); render(); },
- posImport: () => { const pv = posPreview(); if (!pv.ok.length) { toast(T('Nothing to import.')); return; } const batch = uid(); pv.ok.forEach(r => W.sales.push({id: uid(), date: r.date, dish: r.dish, qty: r.qty, src: 'pos', batch})); W.settings.posMap = ui.posImp.map; ui.posImp = null; save(); render(); toast(T('{n} sales rows imported.', {n: pv.ok.length})); },
+ posImport: () => { const pv = posPreview(); if (!pv.ok.length) { toast(T('Nothing to import.')); return; } const batch = uid(); pv.ok.forEach(r => W.sales.push({id: uid(), date: r.date, time: r.time || '', dish: r.dish, qty: r.qty, src: 'pos', batch})); W.settings.posMap = ui.posImp.map; ui.posImp = null; save(); render(); toast(T('{n} sales rows imported.', {n: pv.ok.length})); },
  posCancel: () => { ui.posImp = null; render(); },
  activatePreview: () => { QL.updateRestaurant(ctx.r.id, r => { r.status = 'active'; r.activatedAt = Date.now(); r.activatedBy = 'preview'; }); refreshCtx(); cur = 'dashboard'; location.hash = 'app-dashboard'; render(); toast(T('Workspace activated for testing.')); },
  openDemo: () => { QL.setSession({rid: 'demo', uid: 'owner'}); QL.LS.del('qls-ws-demo'); ctx = null; if (location.hash === '#app-dashboard') route('app-dashboard'); else location.hash = 'app-dashboard'; }
@@ -955,7 +982,7 @@ async function posLoad(f) {
  const head = rows[0].map(h => String(h).trim()), low = head.map(h => h.toLowerCase());
  const find = keys => low.findIndex(h => keys.some(k => h.includes(k)));
  const saved = W.settings.posMap || {};
- const map = {date: saved.date != null && saved.date < head.length ? saved.date : find(['date', 'day', 'تاريخ']), item: saved.item != null && saved.item < head.length ? saved.item : Math.max(0, find(['item', 'dish', 'product', 'name', 'menu', 'صنف'])), qty: saved.qty != null && saved.qty < head.length ? saved.qty : Math.max(0, find(['qty', 'quantity', 'count', 'sold', 'كمية']))};
+ const map = {date: saved.date != null && saved.date < head.length ? saved.date : find(['date', 'day', 'تاريخ']), item: saved.item != null && saved.item < head.length ? saved.item : Math.max(0, find(['item', 'dish', 'product', 'name', 'menu', 'صنف'])), qty: saved.qty != null && saved.qty < head.length ? saved.qty : Math.max(0, find(['qty', 'quantity', 'count', 'sold', 'كمية'])), time: saved.time != null && saved.time < head.length ? saved.time : find(['time', 'hour', 'وقت', 'ساعة'])};
  ui.posImp = {name: f.name, head, rows: rows.slice(1), map, date: QL.today()};
  render();
 }
