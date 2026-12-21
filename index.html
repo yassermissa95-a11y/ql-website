@@ -13,7 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect x='1' y='1' width='38' height='38' rx='10' fill='%234d1420'/%3E%3Cpath d='M12.5 20a6.5 6.5 0 1 0 11 4.7l2.6 2.6M19 13.5a6.5 6.5 0 0 1 6.5 6.5' fill='none' stroke='%23e8c69a' stroke-width='2.2' stroke-linecap='round'/%3E%3Cpath d='M28 13v14h4' fill='none' stroke='%23fbf5f2' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app/ql-system.css">
 <link rel="stylesheet" href="app/ql-site.css">
 <style>
@@ -324,6 +324,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 
 <main id="homeMain">
 <section class="band hero" id="platform">
+ <i class="blob" style="width:340px;height:340px;background:#f5a524;top:-80px;right:6%"></i><i class="blob" style="width:300px;height:300px;background:#8f2350;bottom:10%;left:-60px;animation-delay:-5s"></i>
  <div class="in">
   <div class="top">
    <div>
@@ -352,7 +353,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
  </div>
 </section>
 
-<section class="band proof" aria-label="QL in numbers"><div class="in"><div class="proof-row"><div><b>500</b><span>professional recipes in 5 Recipe Books</span></div><div><b>2</b><span>countries: Lebanon and Qatar</span></div><div><b>6</b><span>users per subscription: the owner and 5 team members</span></div><div><b>2</b><span>languages: Arabic and English</span></div></div><p class="proof-note">Product facts. Client results are added only when a client documents and approves them.</p></div></section>
+<section class="band proof" aria-label="QL in numbers"><div class="in"><div class="proof-row"><div><b data-count="500">500</b><span>professional recipes in 5 Recipe Books</span></div><div><b data-count="2">2</b><span>countries: Lebanon and Qatar</span></div><div><b data-count="6">6</b><span>users per subscription: the owner and 5 team members</span></div><div><b data-count="2">2</b><span>languages: Arabic and English</span></div></div><p class="proof-note">Product facts. Client results are added only when a client documents and approves them.</p></div></section>
 <section class="band" id="modules">
  <div class="in">
   <div class="sechead"><div><p class="eyebrow">Platform</p><h2>One platform for the whole kitchen office.</h2></div><p>Built from the costing workbooks QL uses with its own clients. The same formulas, without the broken links, copied tabs and version emails.</p></div>
@@ -379,6 +380,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
  </div>
 </section>
 
+<section class="band" id="tabs" style="background:var(--qcanvas)"><div class="in"><div class="sechead"><div><p class="eyebrow">See it work</p><h2>From the purchase invoice to the P&amp;L, in one flow.</h2></div><p>Pick a module to see the screen your team uses. Every figure is worked out live from a sample kitchen.</p></div><div class="ftabs"><div class="ftab-list" role="tablist" id="ftabList"></div><div class="ftab-view" id="ftabView" role="tabpanel"></div></div></div></section>
 <section class="band" id="tour">
  <div class="in">
   <div class="sechead"><div><p class="eyebrow">Product tour</p><h2>See the screens your team works in.</h2></div><p>Every figure below is worked out live from a sample kitchen, the same way your workspace calculates yours.</p></div>
@@ -721,8 +723,14 @@ const SITE={
  contact:()=>`<section class="band phero"><div class="in pgrid"><div><p class="eyebrow">Company · Contact</p><h1>Talk to the QL team.</h1><p class="lead">Questions about QL Costing, a demo, or consulting for your kitchen. We reply within one working day.</p><div class="cinfo"><div><b>Email</b><span>________</span></div><div><b>Phone / WhatsApp</b><span>________</span></div><div><b>Where we work</b><span>Qatar and Lebanon</span></div></div></div><form class="qlcard qlform" id="fContact" novalidate><h3>Send a message</h3><div class="two"><label>Full name<input name="name" required autocomplete="name"></label><label>Restaurant or company<input name="company" required autocomplete="organization"></label></div><label>Email<input name="email" type="email" required autocomplete="email"></label><div class="two"><label>Country<select name="country"><option>Qatar</option><option>Lebanon</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Other</option></select></label><label>Topic<select name="topic"><option>Demo</option><option>Consulting</option><option>Support</option><option>Other</option></select></label></div><label>Phone or WhatsApp <small>optional</small><input name="phone" type="tel" autocomplete="tel"></label><label>Message<textarea name="message" rows="4" required></textarea></label><p class="err" id="cErr" aria-live="polite"></p><button type="submit">Send message</button><p id="cMsg" aria-live="polite"></p></form></div></section>`
 };
 Object.keys(PAGE).forEach(k=>SITE[k]=()=>pageHtml(k));
+const subnav=k=>PLATFORM.some(([x])=>x===k)?`<nav class="subnav" aria-label="Platform"><div class="in"><a href="#home">Overview</a>${PLATFORM.map(([x,t])=>`<a href="#${x}" class="${x===k?'on':''}">${t}</a>`).join('')}</div></nav>`:'';
+let ftI=0,ftT=null;
+function ftabs(){const L=$('ftabList');if(!L)return;L.innerHTML=PLATFORM.map(([k,t,i,d],n)=>`<button role="tab" aria-selected="${n===ftI}" data-ft="${n}"><b>${t}</b><span>${d}</span><i></i></button>`).join('');const k=PLATFORM[ftI][0];$('ftabView').innerHTML=(MOCK[k]||MOCK.analytics)()+`<p style="margin-top:14px"><a class="btn line" href="#${k}">${PLATFORM[ftI][1]} →</a></p>`;clearTimeout(ftT);if(!calm())ftT=setTimeout(()=>{if(!$('homeMain').hidden&&location.hash.replace('#','')in{home:1,'':1}){ftI=(ftI+1)%PLATFORM.length;ftabs()}},6000)}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-ft]');if(b){ftI=+b.dataset.ft;ftabs()}});
+const calm=()=>!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);let revIO=null;function reveal(root){if(!('IntersectionObserver'in window)||calm())return;revIO=revIO||new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in-view');revIO.unobserve(x.target);const c=x.target.querySelectorAll('[data-count]');c.forEach(countUp)}}),{threshold:.12});root.querySelectorAll('.band:not(.hero):not(.phero), .mod, .pcard, .three > div, .story, .post').forEach(el=>{if(!el.classList.contains('in-view')){el.classList.add('rv');revIO.observe(el)}})}
+function countUp(el){const end=+el.dataset.count,t0=performance.now();const st=t=>{const k=Math.min(1,(t-t0)/1200);el.textContent=Math.round(end*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(st)};requestAnimationFrame(st)}
 function sitePage(k){
- $('homeMain').hidden=true;const el=$('sitePage');el.hidden=false;el.innerHTML=SITE[k]();el.dataset.page=k;
+ $('homeMain').hidden=true;const el=$('sitePage');el.hidden=false;el.innerHTML=subnav(k)+SITE[k]();el.dataset.page=k;reveal(el);
  document.querySelectorAll('.links [data-nav]').forEach(a=>a.classList.toggle('on',a.dataset.nav===k||(a.dataset.nav==='platform'&&PAGE[k]&&PLATFORM.some(([x])=>x===k))||(a.dataset.nav==='company'&&(k==='about'||k==='contact'))));
  const fc=$('fContact');if(fc)fc.addEventListener('submit',async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(fc));if(!d.name||!d.company||!okMail(d.email||'')||!d.message){$('cErr').textContent='Please add your name, company, a valid email and a message.';return}$('cErr').textContent='';
   if(LIVE){try{const body=new URLSearchParams({'form-name':'demo-request',name:d.name,company:d.company,email:d.email,country:d.country,outlets:'',phone:d.phone||'',message:'['+d.topic+'] '+d.message});const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});if(!r.ok)throw 0;$('cMsg').textContent='Thank you. The QL team will reply within one working day.';fc.reset()}catch(er){$('cErr').textContent='Sorry, the message did not go through. Please try again in a minute.'}}
@@ -797,7 +805,7 @@ function route(){
  if(SECTIONS.includes(h)){show('home');homeOn();requestAnimationFrame(()=>$(h)?.scrollIntoView({behavior:'smooth'}));return}
  if(h==='app'||h.startsWith('app-')){show('app');if(window.QLS&&QLS.route(h==='app'?'app-dashboard':h))return;show('home');return}
  if(!PAGES.includes(h))h='home';
- show(h);if(h==='home'){homeOn();marketing()}if(h==='request-demo'){$('demoForm').hidden=false;$('demoDone').hidden=true}
+ show(h);if(h==='home'){homeOn();marketing();ftabs();reveal($('homeMain'))}if(h==='request-demo'){$('demoForm').hidden=false;$('demoDone').hidden=true}
  scrollTo(0,0);
 }
 function homeOn(){$('homeMain').hidden=false;$('sitePage').hidden=true;$('sitePage').innerHTML='';document.querySelectorAll('.links [data-nav]').forEach(a=>a.classList.remove('on'))}
