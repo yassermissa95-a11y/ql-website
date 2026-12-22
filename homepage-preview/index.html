@@ -8,6 +8,7 @@
  sauce.jpg     Urban Gyllström     https://unsplash.com/photos/a-plate-of-food-MaWMfm-HCqQ
  brigade.jpg   Al Elmes            https://unsplash.com/photos/a-group-of-chefs-preparing-food-in-a-kitchen-RMsGLGdzyBw
  busy.jpg      Peter Muniz         https://unsplash.com/photos/a-chef-prepares-food-in-a-busy-kitchen-rtpikxSLbYQ
+ fish.jpg      Michael Wave        https://unsplash.com/photos/person-cutting-raw-fish-meat-5BlIoNsg1zY
  dish.jpg      Andreas Conrad      https://unsplash.com/photos/gourmet-appetizers-arranged-on-a-dark-background-bwubRKnKiTg
  Links marked ../index.html open Ali's QL demo (in the repo they point to ../index.html). -->
 <head>
@@ -17,7 +18,7 @@
 <meta name="claude:search" content="A homepage design preview for QL Hospitality Group, a kitchen costing platform and restaurant consulting team. The page plays like one night of service: a cinematic slideshow of real kitchen photos, an order ticket that prints as you scroll and shows the cost per plate, a moving strip of kitchen photos, and a plate landing on the pass with its cost and profit. Two buttons, Subscribe and Explore our platform, open the working demo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Noto+Naskh+Arabic:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Caveat:wght@600;700&family=Noto+Naskh+Arabic:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--night:#14110e;--coal:#1d1915;--steel:#2b2722;--cream:#f3ece0;--paper:#fbf7ef;--brass:#c79a4b;--glow:#ffb45c;--ink:#1b1712;--soft:#6b6257;--line:rgba(243,236,224,.14)}
 *{box-sizing:border-box;min-width:0}
@@ -250,6 +251,93 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 @keyframes glow{70%{box-shadow:0 0 0 18px rgba(199,154,75,0)}100%{box-shadow:0 0 0 0 rgba(199,154,75,0)}}
 @keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
 @keyframes nudgeR{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
+/* what we do: turns by itself */
+.what{background:var(--cream);color:var(--ink);padding:clamp(90px,11vw,140px) 0}
+.what .chap{color:#9a7432}.what .chap::before{background:#9a7432}
+.what h2{font-size:clamp(34px,4.4vw,60px);max-width:15em;margin-bottom:50px}
+.wgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,70px);align-items:center}
+.wvis{position:relative;aspect-ratio:4/5;border-radius:26px;overflow:hidden;background:#1d1915;box-shadow:0 40px 80px -30px rgba(27,23,18,.45)}
+.wv{position:absolute;inset:0;opacity:0;transition:opacity 1s ease;pointer-events:none}
+.wv.on{opacity:1}
+.wv>img{width:100%;height:100%;object-fit:cover}
+.wv.on>img{animation:kb 7s linear forwards}
+.wv::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,14,0) 45%,rgba(20,17,14,.75))}
+.chip{position:absolute;z-index:2;inset-inline:22px;bottom:22px;background:rgba(251,247,239,.96);color:var(--ink);border-radius:18px;padding:18px 20px;box-shadow:0 20px 40px rgba(0,0,0,.3);transform:translateY(30px);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1) .35s,opacity .6s .35s}
+.wv.on .chip{transform:none;opacity:1}
+.chip .row{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:3px 0}
+.chip .row b{font-family:Fraunces,serif;font-weight:600}
+.chip .big{font-family:Fraunces,serif;font-size:30px;color:#9a7432;line-height:1}
+.ybar{height:12px;border-radius:8px;background:#e6dccb;overflow:hidden;margin:10px 0 6px}
+.ybar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#c79a4b,#9a7432);border-radius:8px}
+.wv.on .ybar i{animation:yld 2.4s cubic-bezier(.5,0,.2,1) .8s forwards}
+@keyframes yld{to{width:45%}}
+.mx{display:grid;grid-template-columns:1fr 1fr;gap:6px;position:relative}
+.mx span{background:#f3ece0;border-radius:10px;padding:12px 10px;font-size:13px;font-weight:700;text-align:center}
+.mx span:nth-child(1){background:#e9dcc0}
+.mx .dot{position:absolute;width:14px;height:14px;border-radius:50%;background:#a8452e;box-shadow:0 0 0 6px rgba(168,69,46,.18);left:22%;top:72%;transition:left 1.4s ease,top 1.4s ease}
+.wv.on .mx .dot{animation:mxd 5s ease-in-out .8s infinite}
+@keyframes mxd{0%,15%{left:22%;top:72%}45%,100%{left:22%;top:22%}}
+.book{position:relative;height:150px;perspective:900px}
+.book .pg{position:absolute;top:0;bottom:0;width:50%;background:#fffdf8;border:1px solid #e6dccb;padding:12px;font-size:12px;line-height:1.6}
+.book .l{left:0;border-radius:10px 0 0 10px}
+.book .r{right:0;border-radius:0 10px 10px 0}
+.book .flip{right:0;transform-origin:left center;border-radius:0 10px 10px 0;background:linear-gradient(90deg,#efe5d3,#fffdf8)}
+.wv.on .book .flip{animation:flip 3.2s ease-in-out .8s infinite}
+@keyframes flip{0%,25%{transform:rotateY(0)}60%,100%{transform:rotateY(-180deg)}}
+.book b{display:block;font-family:Fraunces,serif;font-size:14px;margin-bottom:4px}
+.ck{list-style:none;margin:0;padding:0;font-size:15px}
+.ck li{display:flex;align-items:center;gap:10px;padding:5px 0}
+.ck li::before{content:"";flex:none;width:20px;height:20px;border-radius:50%;border:2px solid #c79a4b;background:#fff}
+.wv.on .ck li::before{animation:tick .4s ease forwards}
+.wv.on .ck li:nth-child(1)::before{animation-delay:.9s}.wv.on .ck li:nth-child(2)::before{animation-delay:1.5s}.wv.on .ck li:nth-child(3)::before{animation-delay:2.1s}.wv.on .ck li:nth-child(4)::before{animation-delay:2.7s}
+@keyframes tick{to{background:#c79a4b radial-gradient(circle,#fff 25%,transparent 28%)}}
+.wtabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:30px}
+.wtabs button{border:1px solid #d9ccb5;background:transparent;color:var(--ink);border-radius:999px;min-height:40px;padding:0 16px;font:600 14px Manrope,'IBM Plex Sans Arabic',sans-serif;cursor:pointer;transition:.3s}
+.wtabs button[aria-selected=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.wtabs button:focus-visible{outline:2px solid #9a7432;outline-offset:2px}
+.wslides{position:relative;min-height:220px}
+.ws{position:absolute;inset:0;opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.ws.on{opacity:1;transform:none;pointer-events:auto}
+.ws h3{font-size:clamp(30px,3.4vw,48px);line-height:1.1}
+.ws p{color:var(--soft);font-size:18px;margin:18px 0 0;max-width:28em}
+.wctl{display:flex;align-items:center;gap:14px;margin-top:26px}
+.wctl button{width:44px;height:44px;border-radius:50%;border:1px solid #d9ccb5;background:none;cursor:pointer;font-size:18px;color:var(--ink)}
+.wctl button:hover{background:var(--ink);color:var(--cream)}
+[dir=rtl] .wctl button{transform:scaleX(-1)}
+.wbar{flex:1;height:2px;background:#e6dccb;max-width:240px}
+.wbar i{display:block;height:100%;width:0;background:#9a7432}
+.wbar i.run{animation:bar 6.5s linear forwards}
+.what.paused .wbar i.run{animation-play-state:paused}
+[dir=rtl] .ws h3{line-height:1.4}
+@media(max-width:860px){.wgrid{grid-template-columns:minmax(0,1fr)}.wvis{aspect-ratio:4/4.4}.wslides{min-height:200px}.what h2{margin-bottom:30px}}
+/* mise en place sheet */
+.hand{font-family:Caveat,'Noto Naskh Arabic',cursive;font-weight:700}
+.mep{position:relative;max-width:900px;margin:0 auto;background:#fffdf8;border-radius:6px;padding:clamp(22px,4vw,44px);box-shadow:0 40px 80px -40px rgba(27,23,18,.5),0 0 0 1px #e6dccb;transform:rotate(-.6deg);background-image:repeating-linear-gradient(transparent 0 55px,#efe5d3 55px 56px)}
+.mep::before{content:"";position:absolute;top:-16px;left:50%;width:140px;height:30px;transform:translateX(-50%);background:#c9bfae;border-radius:8px;box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}
+.mephead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px;border-bottom:2px solid #1b1712;padding-bottom:14px;margin-bottom:6px}
+.mephead b{font-family:Fraunces,serif;font-size:clamp(28px,3.4vw,42px);font-weight:600}
+.mephead span{font-size:14px;color:var(--soft)}
+.mephead em{margin-inline-start:auto;font-style:normal;font-size:26px;color:#9a7432}
+.mrow{display:grid;grid-template-columns:34px minmax(0,13em) minmax(0,1fr) auto;align-items:center;gap:14px;min-height:56px;text-decoration:none;color:var(--ink);position:relative;transition:background .3s}
+.mrow:hover{background:rgba(199,154,75,.08)}
+.box{width:24px;height:24px;border:2px solid #1b1712;border-radius:5px;position:relative}
+.box::after{content:"";position:absolute;left:5px;top:0;width:8px;height:15px;border:solid #a8452e;border-width:0 3.5px 3.5px 0;transform:rotate(45deg) scale(0);transform-origin:center;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
+.task{font-family:Fraunces,serif;font-size:clamp(20px,2.2vw,26px);font-weight:600;position:relative;justify-self:start}
+.task::after{content:"";position:absolute;left:-4px;right:-4px;top:55%;height:3px;background:#a8452e;border-radius:3px;transform:scaleX(0);transform-origin:left;transition:transform .5s ease .15s}
+[dir=rtl] .task::after{transform-origin:right}
+.note{color:var(--soft);font-size:15px}
+.go{font-weight:700;font-size:14px;color:#9a7432;opacity:0;transform:translateX(-6px);transition:.3s}
+.mrow:hover .go,.mrow:focus-visible .go{opacity:1;transform:none}
+.mep.in .mrow .box::after{transform:rotate(45deg) scale(1);transition-delay:calc(var(--d)*450ms + .4s)}
+.mep.in .mrow .task::after{transform:scaleX(1);transition-delay:calc(var(--d)*450ms + .6s)}
+.mepfoot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-top:22px;padding-top:16px;border-top:2px solid #1b1712}
+.mepfoot .hand{font-size:34px;color:#9a7432;opacity:0;transform:rotate(-4deg) scale(.8);transition:.6s cubic-bezier(.3,1.6,.5,1) 3.4s}
+.mep.in .mepfoot .hand{opacity:1;transform:rotate(-4deg)}
+@media(max-width:760px){.mrow{grid-template-columns:30px minmax(0,1fr);row-gap:0;padding:8px 0}.note{grid-column:2;font-size:14px}.go{display:none}.mep{transform:none}}
+/* bolder what-we-do */
+.wtabs button{font-size:15px;min-height:44px;padding:0 18px}
+.ws h3{font-size:clamp(34px,3.8vw,54px)}
+.wv .chip{transform:translateY(30px) rotate(-1.5deg)}.wv.on .chip{transform:rotate(-1.5deg)}
 /* photo deck */
 .calmhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,70px);align-items:center;margin-bottom:60px}
 .calmhead .lead{margin-bottom:0}
@@ -269,7 +357,7 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 .pj:hover .swap img.on{transform:scale(1.05)}
 .close .swap{z-index:0;opacity:.4}
 /* whatsapp */
-.wa{position:fixed;z-index:40;inset-inline-end:20px;bottom:20px;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 12px;border:0;border-radius:999px;background:#1f8f4e;color:#fff;font:700 15px Manrope,'IBM Plex Sans Arabic',sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.35);cursor:default;transform:translateY(120px);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.wa{position:fixed;z-index:40;inset-inline-end:20px;bottom:20px;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 12px;border:0;border-radius:999px;background:#1f8f4e;color:#fff;font:700 15px Manrope,'IBM Plex Sans Arabic',sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.35);cursor:pointer;text-decoration:none;transform:translateY(120px);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
 .wa.show{transform:none}
 .wa svg{width:30px;height:30px}
 .wa::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:ring 2.6s ease-out infinite}
@@ -289,12 +377,11 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 <header id="top"><div class="wrap bar">
   <a class="logo" href="#top"><b>QL</b><span>QL Hospitality Group</span></a>
   <nav aria-label="Main" id="nav">
-    <a href="#order">How it works</a><a href="#open">Opening a restaurant</a><a href="#fix">Fix your margins</a><a href="#chef" id="chef">Talk to a chef</a>
+    <a href="#what" data-t="0">Food cost</a><a href="#what" data-t="1">Yield</a><a href="#what" data-t="2">Menu engineering</a><a href="#what" data-t="3">Recipe books</a><a href="#what" data-t="4">Openings</a>
   </nav>
   <button class="menub" id="menub" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i><i></i></button>
   <button class="lang" id="lang" type="button" lang="ar">عربي</button>
   <a class="sm" href="../index.html#login">Log in</a>
-  <a class="btn fill" href="../index.html#signup">Subscribe</a>
 </div></header>
 
 <main>
@@ -304,7 +391,7 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
   <div class="wrap copy">
     <p class="kick">QL Hospitality Group · for restaurants and central kitchens</p>
     <h1 id="h1">Know your margin <em>before the plate hits the pass.</em></h1>
-    <p class="sub">Recipes, purchases, stock and margins in one system, run the way a brigade runs a kitchen.</p>
+    <p class="sub">Mise en place for your numbers. Every recipe, gram and invoice in its place.</p>
     <div class="cta">
       <a class="btn fill" href="../index.html#signup">Subscribe</a>
       <a class="btn line" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a>
@@ -317,12 +404,29 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
   <div class="cue" aria-hidden="true"></div>
 </section>
 
+<section class="what" id="what" aria-label="What we do">
+  <div class="wrap">
+    <div class="whead rv">
+      <div class="chap">What we do</div>
+      <h2>Know what each plate costs you, <em>and what it earns.</em></h2>
+    </div>
+    <div class="wgrid">
+      <div class="wvis" id="wvis"></div>
+      <div class="wtext">
+        <div class="wtabs" id="wtabs" role="tablist" aria-label="What we do"></div>
+        <div class="wslides" id="wslides"></div>
+        <div class="wctl"><button type="button" id="wprev" aria-label="Previous">←</button><div class="wbar"><i id="wbar"></i></div><button type="button" id="wnext" aria-label="Next">→</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="order" id="order">
   <div class="wrap stick">
     <div class="rv">
       <div class="chap">The order</div>
-      <h2>Every ticket, <em>costed</em> before it's cooked.</h2>
-      <p>The moment an order lands, QL knows what each plate costs you and what it earns.</p>
+      <h2>From order to margin, <em>in real time.</em></h2>
+      <p>Each ticket arrives with its cost and margin already worked out.</p>
     </div>
     <div class="printer" aria-label="Sample order ticket">
       <div class="box"></div><div class="slot"></div>
@@ -374,25 +478,15 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
       </div>
       <div class="deck rv" id="deck" aria-hidden="true"></div>
     </div>
-    <div class="trio rv">
-      <article>
-        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#1b1712" stroke-width="2"><rect x="10" y="8" width="44" height="48" rx="6"/><path d="M18 20h20" stroke="#c79a4b" stroke-width="3" stroke-linecap="round"><animate attributeName="d" values="M18 20h2;M18 20h28;M18 20h2" dur="3.5s" repeatCount="indefinite"/></path><path d="M18 30h28M18 38h22M18 46h14" stroke-linecap="round"/></svg>
-        <h3>Platform</h3><p>Recipes, menus, ordering and stock in one place.</p>
-        <ul><li>Menu planning and recipe books</li><li>Ordering and inventory</li><li>Analytics and P&amp;L</li></ul>
-        <a class="more" href="../index.html#home">Open Platform →</a>
-      </article>
-      <article>
-        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#1b1712" stroke-width="2"><path d="M8 46h48"/><rect x="12" y="26" width="12" height="20" rx="2"/><rect x="26" y="26" width="12" height="20" rx="2"/><rect x="40" y="26" width="12" height="20" rx="2"/><path d="M15 36l3 3 4-6" stroke="#c79a4b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14" stroke-dashoffset="14"><animate attributeName="stroke-dashoffset" values="14;0;0;14" keyTimes="0;.2;.9;1" dur="4s" repeatCount="indefinite"/></path><path d="M29 36l3 3 4-6" stroke="#c79a4b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14" stroke-dashoffset="14"><animate attributeName="stroke-dashoffset" values="14;14;0;0;14" keyTimes="0;.25;.45;.9;1" dur="4s" repeatCount="indefinite"/></path><path d="M43 36l3 3 4-6" stroke="#c79a4b" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="14" stroke-dashoffset="14"><animate attributeName="stroke-dashoffset" values="14;14;0;0;14" keyTimes="0;.5;.7;.9;1" dur="4s" repeatCount="indefinite"/></path></svg>
-        <h3>Production</h3><p>Central kitchen production, scaled from the recipe.</p>
-        <ul><li>Batch recipes</li><li>Prep lists by station</li><li>Cooling records</li></ul>
-        <a class="more" href="../index.html#production">Open Production →</a>
-      </article>
-      <article>
-        <svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#1b1712" stroke-width="2"><circle cx="12" cy="32" r="6"/><circle cx="32" cy="32" r="6"/><circle cx="52" cy="32" r="6"/><path d="M18 32h8M38 32h8" stroke-dasharray="3 3"/><circle r="3" fill="#c79a4b" stroke="none" cy="32"><animate attributeName="cx" values="12;32;52;52" keyTimes="0;.45;.9;1" dur="3.5s" repeatCount="indefinite"/></circle></svg>
-        <h3>Traceability</h3><p>Follow every item from invoice to plate.</p>
-        <ul><li>Linked to the invoice</li><li>Food safety on record</li><li>A log of every change</li></ul>
-        <a class="more" href="../index.html#traceability">Open Traceability →</a>
-      </article>
+    <div class="mep rv" id="mep">
+      <div class="mephead"><b>Mise en place</b><span>QL Hospitality Group · Service 19:00</span><em class="hand">Chef: you</em></div>
+      <a class="mrow" href="#what" data-t="0"><i class="box"></i><span class="task">Food cost</span><span class="note">Every recipe costed to the gram</span><span class="go">Explore →</span></a>
+      <a class="mrow" href="#what" data-t="1"><i class="box"></i><span class="task">Yield tests</span><span class="note">Whole fish in, true fillet cost out</span><span class="go">Explore →</span></a>
+      <a class="mrow" href="#what" data-t="2"><i class="box"></i><span class="task">Menu engineering</span><span class="note">Keep the stars, fix the rest</span><span class="go">Explore →</span></a>
+      <a class="mrow" href="#what" data-t="3"><i class="box"></i><span class="task">Recipe books</span><span class="note">Grams, steps and photos for the brigade</span><span class="go">Explore →</span></a>
+      <a class="mrow" href="../index.html#inventory"><i class="box"></i><span class="task">Inventory</span><span class="note">Counts and stock value, without the clipboard</span><span class="go">Explore →</span></a>
+      <a class="mrow" href="#what" data-t="4"><i class="box"></i><span class="task">Openings</span><span class="note">Menu, costing and suppliers before day one</span><span class="go">Explore →</span></a>
+      <div class="mepfoot"><span class="hand">All set, chef.</span><a class="btn fill" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a></div>
     </div>
   </div>
 </section>
@@ -400,7 +494,7 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 <section class="consult" id="consulting">
   <div class="wrap">
     <div class="pair">
-      <article class="pj rv" id="open"><div class="swap"><img src="photos/brigade.jpg" alt="" loading="lazy" class="on"><img src="photos/present.jpg" alt="" loading="lazy"></div><h3>Opening a restaurant</h3><p>Menu, costing and suppliers set up before your first service.</p><a class="btn fill" href="../index.html#contact">Ask about consulting</a></article>
+      <article class="pj rv" id="open"><div class="swap"><img src="photos/brigade.jpg" alt="" loading="lazy" class="on"><img src="photos/present.jpg" alt="" loading="lazy"></div><h3>Opening a restaurant</h3><p>From concept to first service, with a chef beside you.</p><a class="btn fill" href="../index.html#contact">Ask about consulting</a></article>
       <article class="pj rv" id="fix"><div class="swap"><img src="photos/sauce.jpg" alt="" loading="lazy" class="on"><img src="photos/plating.jpg" alt="" loading="lazy"></div><h3>Fixing a losing restaurant</h3><p>We find where the money leaks and close it, dish by dish.</p><a class="btn fill" href="../index.html#contact">Ask about consulting</a></article>
     </div>
   </div>
@@ -423,17 +517,17 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
   <div class="wrap">
     <div class="cols">
       <div><a class="logo" href="#top"><b>QL</b><span>QL Hospitality Group</span></a><p>Costing and control for restaurants and central kitchens.</p></div>
-      <div><h4>Platform</h4><a href="../index.html#home">Overview</a><a href="../index.html#menu-planning">Menu Planning</a><a href="../index.html#inventory">Inventory</a><a href="../index.html#accounting">Accounting</a></div>
-      <div><h4>Solutions</h4><a href="../index.html#production">Production</a><a href="../index.html#traceability">Traceability</a><a href="#consulting">Consulting</a></div>
-      <div><h4>Resources</h4><a href="../index.html#customer-stories">Customer Stories</a><a href="../index.html#blog">Blog</a><h4 style="margin-top:20px">Company</h4><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div>
-      <div><h4>Account</h4><a href="../index.html#login">Log in</a><a href="../index.html#signup">Subscribe</a><a href="../index.html#app-demo">Explore our platform</a></div>
+      <div><h4>What we do</h4><a href="../index.html#home">Planning overview</a><a href="../index.html#inventory">Inventory</a><a href="#what" data-t="0">Food cost</a><a href="#what" data-t="1">Yield</a></div>
+      <div><h4>Solutions</h4><a href="#what" data-t="2">Menu engineering</a><a href="#what" data-t="3">Recipe books</a><a href="#what" data-t="4">Openings</a></div>
+      <div><h4>Company</h4><a href="../index.html#about">About us</a><a href="../index.html#contact">Contact</a></div>
+      <div><h4>Account</h4><a href="../index.html#login">Log in</a><a href="../index.html#app-demo">Explore our platform</a></div>
     </div>
     <div class="legal"><span>© 2026 QL Hospitality Group. All rights reserved.</span></div>
   </div>
 </footer>
 
-<!-- PLACEHOLDER: replace +974 0000 0000 with the real WhatsApp number and link it (https://wa.me/974XXXXXXXX) before publishing. Not linked on purpose. -->
-<button class="wa" id="wa" type="button" aria-label="WhatsApp +974 0000 0000 (placeholder number)" title="Placeholder number"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 0 0-10.4 18l-1.6 6 6.2-1.6A12 12 0 1 0 16 4z" fill="#fff"/><path d="M12.3 10.2c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.8c.2.3 2.6 4.2 6.5 5.7 3.2 1.3 3.9 1 4.6.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8l-.6-.4-2.6-1.3c-.3-.1-.6-.2-.8.2l-1.2 1.4c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7.4-.7c.1-.3 0-.5 0-.7l-1.5-3.4z" fill="#25D366"/></svg><span>WhatsApp <bdi dir="ltr">+974 0000 0000</bdi></span></button>
+<!-- PLACEHOLDER: link the real WhatsApp number (https://wa.me/974XXXXXXXX) once Yasser confirms it. Not linked on purpose (public repo). -->
+<a class="wa" id="wa" href="#" aria-label="WhatsApp (number coming soon)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 0 0-10.4 18l-1.6 6 6.2-1.6A12 12 0 1 0 16 4z" fill="#fff"/><path d="M12.3 10.2c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.8c.2.3 2.6 4.2 6.5 5.7 3.2 1.3 3.9 1 4.6.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8l-.6-.4-2.6-1.3c-.3-.1-.6-.2-.8.2l-1.2 1.4c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7.4-.7c.1-.3 0-.5 0-.7l-1.5-3.4z" fill="#25D366"/></svg><span>WhatsApp</span></a>
 
 <script>
 {
@@ -461,7 +555,7 @@ split(h);
 
 
 /* language switch: English / Arabic */
-const AR={"Platform": "المنصة", "Overview": "نظرة عامة", "Analytics": "التحليلات", "Tasks": "المهام", "Ordering": "الطلبيات", "Menu Planning": "تخطيط المنيو", "Inventory": "المخزون", "Accounting": "المحاسبة", "Production": "الإنتاج", "Traceability": "التتبّع", "Customer Stories": "قصص العملاء", "Blog": "المدوّنة", "Company": "الشركة", "About": "من نحن", "Contact": "تواصل معنا", "Log in": "تسجيل الدخول", "Subscribe": "اشترك", "Recipes, purchases, stock and margins in one system, run the way a brigade runs a kitchen.": "الوصفات والمشتريات والمخزون والأرباح في نظام واحد، منظّم كما يُدار المطبخ المحترف.", "Explore our platform": "استكشف المنصة", "→": "←", "Service": "الخدمة", "The order": "الطلب", "Every ticket,": "كل طلبية", "costed": "محسوبة الكلفة", "before it's cooked.": "قبل أن تُطبخ.", "The moment an order lands, QL knows what each plate costs you and what it earns.": "لحظة وصول الطلب، يعرف QL كم يكلّفك كل طبق وكم يربحك.", "TABLE 12": "طاولة 12", "2 COVERS · 20:14": "شخصان · 20:14", "2 × Sea bream, beurre blanc": "2 × سمك دنيس، صوص بور بلان", "1 × Lamb rack, jus": "1 × ريش غنم مع الجو", "1 × Tarte tatin": "1 × تارت تاتان", "Cost per plate": "كلفة الطبق", "Food cost": "نسبة الكلفة", "Margin": "هامش الربح", "Ticket margin": "ربح الطلبية", "COSTED": "محسوبة", "Sample ticket": "طلبية للتوضيح", "The kitchen": "المطبخ", "Every station": "كل محطة", "on one system.": "على نظام واحد.", "cost per plate": "كلفة الطبق", "food cost": "نسبة الكلفة", "profit per plate": "ربح الطبق", "margin": "هامش الربح", "QL works this out for every dish on your menu.": "يحسب QL هذا لكل طبق في المنيو.", "Sample figures for a dish sold at $18.50": "أرقام للتوضيح لطبق سعره ‎$18.50", "One supplier price changes once, and every recipe, margin and menu price follows.": "يتغيّر سعر المورّد مرة واحدة، فتتحدّث كل وصفة وكل هامش ربح وكل سعر في المنيو تلقائياً.", "Menu planning and recipe books": "تخطيط المنيو وكتب الوصفات", "Ordering and inventory": "الطلبيات والمخزون", "Analytics and P&L": "التحليلات والأرباح والخسائر", "Open Platform →": "افتح المنصة ←", "Central kitchen production, scaled from the recipe.": "إنتاج المطبخ المركزي، محسوب من الوصفة مباشرة.", "Batch recipes": "وصفات الدفعات", "Prep lists by station": "قوائم التحضير لكل محطة", "Cooling records": "سجلات التبريد", "Open Production →": "افتح الإنتاج ←", "Follow every item from invoice to plate.": "تابع كل مكوّن من الفاتورة حتى الطبق.", "Linked to the invoice": "مرتبط بالفاتورة", "Food safety on record": "سلامة الغذاء موثّقة", "A log of every change": "سجلّ لكل تعديل", "Open Traceability →": "افتح التتبّع ←", "Opening a restaurant": "افتتاح مطعم", "Menu, costing and suppliers set up before your first service.": "المنيو والتكاليف والموردون جاهزون قبل أول خدمة.", "Ask about consulting": "اسأل عن الاستشارات", "Fixing a losing restaurant": "إنقاذ مطعم خاسر", "We find where the money leaks and close it, dish by dish.": "نجد أين يتسرّب المال ونوقفه، طبقاً بعد طبق.", "Ready for": "جاهز", "service?": "للخدمة؟", "Start with the platform, or walk through it first.": "اشترك الآن، أو جرّب المنصة أولاً.", "Solutions": "الحلول", "Consulting": "الاستشارات", "Resources": "المصادر", "Account": "الحساب", "© 2026 QL Hospitality Group. All rights reserved.": "© 2026 QL Hospitality Group. جميع الحقوق محفوظة.", "Photos from Unsplash · Doha, Qatar": "الصور من Unsplash · الدوحة، قطر", "Why QL": "لماذا QL", "Built by chefs.": "صمّمه طهاة،", "Runs your whole kitchen.": "ويدير مطبخك كله.", "Recipes, menus, ordering and stock in one place.": "الوصفات والمنيو والطلبيات والمخزون في مكان واحد.", "Costing and control for restaurants and central kitchens.": "إدارة التكاليف والتحكم للمطاعم والمطابخ المركزية.", "QL Hospitality Group · for restaurants and central kitchens": "QL Hospitality Group · للمطاعم والمطابخ المركزية", "How it works": "كيف يعمل", "Fix your margins": "حسّن أرباحك", "Talk to a chef": "تكلّم مع شيف"};
+const AR={"Inventory": "المخزون", "Company": "الشركة", "About": "من نحن", "Contact": "تواصل معنا", "Log in": "تسجيل الدخول", "Subscribe": "اشترك", "Explore our platform": "استكشف المنصة", "→": "←", "Service": "الخدمة", "The order": "الطلب", "TABLE 12": "طاولة 12", "2 COVERS · 20:14": "شخصان · 20:14", "2 × Sea bream, beurre blanc": "2 × سمك دنيس، صوص بور بلان", "1 × Lamb rack, jus": "1 × ريش غنم مع الجو", "1 × Tarte tatin": "1 × تارت تاتان", "Cost per plate": "كلفة الطبق", "Food cost": "كلفة الطعام", "Margin": "هامش الربح", "Ticket margin": "ربح الطلبية", "COSTED": "محسوبة", "Sample ticket": "طلبية للتوضيح", "The kitchen": "المطبخ", "Every station": "كل محطة", "on one system.": "على نظام واحد.", "cost per plate": "كلفة الطبق", "food cost": "نسبة الكلفة", "profit per plate": "ربح الطبق", "margin": "هامش الربح", "QL works this out for every dish on your menu.": "يحسب QL هذا لكل طبق في المنيو.", "Sample figures for a dish sold at $18.50": "أرقام للتوضيح لطبق سعره ‎$18.50", "One supplier price changes once, and every recipe, margin and menu price follows.": "يتغيّر سعر المورّد مرة واحدة، فتتحدّث كل وصفة وكل هامش ربح وكل سعر في المنيو تلقائياً.", "Ask about consulting": "اسأل عن الاستشارات", "Fixing a losing restaurant": "إنقاذ مطعم خاسر", "We find where the money leaks and close it, dish by dish.": "نجد أين يتسرّب المال ونوقفه، طبقاً بعد طبق.", "Ready for": "جاهز", "service?": "للخدمة؟", "Start with the platform, or walk through it first.": "اشترك الآن، أو جرّب المنصة أولاً.", "Solutions": "الحلول", "Account": "الحساب", "© 2026 QL Hospitality Group. All rights reserved.": "© 2026 QL Hospitality Group. جميع الحقوق محفوظة.", "Photos from Unsplash · Doha, Qatar": "الصور من Unsplash · الدوحة، قطر", "Why QL": "لماذا QL", "Built by chefs.": "صمّمه طهاة،", "Runs your whole kitchen.": "ويدير مطبخك كله.", "Costing and control for restaurants and central kitchens.": "إدارة التكاليف والتحكم للمطاعم والمطابخ المركزية.", "QL Hospitality Group · for restaurants and central kitchens": "QL Hospitality Group · للمطاعم والمطابخ المركزية", "Yield": "المردود", "Menu engineering": "هندسة المنيو", "Recipe books": "كتب الوصفات", "Openings": "الافتتاح", "Mise en place for your numbers. Every recipe, gram and invoice in its place.": "ميز أون بلاس لأرقامك: كل وصفة وكل غرام وكل فاتورة في مكانها.", "What we do": "ماذا نفعل", "Know what each plate costs you,": "اعرف كم يكلّفك كل طبق،", "and what it earns.": "وكم يربحك.", "From order to margin,": "من الطلب إلى الربح،", "in real time.": "لحظة بلحظة.", "Each ticket arrives with its cost and margin already worked out.": "كل طلبية تصل وكلفتها وربحها محسوبان مسبقاً.", "From concept to first service, with a chef beside you.": "من الفكرة حتى أول خدمة، وشيف إلى جانبك.", "Opening a restaurant": "افتتاح مطعم", "Every ticket, costed before it's cooked.": "كل طلبية محسوبة الكلفة قبل أن تُطبخ.", "We cost every recipe to the gram, so you know the price of each plate.": "نحسب كل وصفة بالغرام، فتعرف كلفة كل طبق.", "You pay for the whole fish. We cost the fillet.": "تدفع ثمن السمكة كاملة، ونحن نحسب كلفة الفيليه.", "Yield tests turn what you buy into what you actually serve.": "اختبارات المردود تحوّل ما تشتريه إلى ما تقدّمه فعلاً.", "Your bestseller might be your worst earner.": "الطبق الأكثر مبيعاً قد يكون الأقل ربحاً.", "We rank every dish by sales and profit, then fix the menu.": "نرتّب كل طبق حسب مبيعه وربحه، ثم نعدّل المنيو.", "Same plate, every shift, whoever's on the line.": "الطبق نفسه في كل شفت، مهما كان الطاهي.", "Standard recipes with grams, steps and photos for your whole brigade.": "وصفات موحّدة بالغرامات والخطوات والصور لكل فريق المطبخ.", "Costed before the doors open.": "كل شيء محسوب قبل أن تفتح الأبواب.", "Menu, costing and suppliers ready before your first service.": "المنيو والتكاليف والموردون جاهزون قبل أول خدمة.", "Sea bream, beurre blanc": "سمك دنيس، صوص بور بلان", "Cost": "الكلفة", "Price": "السعر", "Whole fish": "السمكة كاملة", "Fillet": "الفيليه", "Star": "نجم", "Promote": "روّج له", "Fix the price": "عدّل السعر", "Drop": "احذفه", "Portion 180 g": "الحصة 180 غ", "Butter 40 g": "زبدة 40 غ", "Shallot 15 g": "شالوت 15 غ", "Method": "الطريقة", "Step 1 · Score the skin": "الخطوة 1 · شقّ الجلد", "Step 2 · Sear 3 minutes": "الخطوة 2 · تحمير 3 دقائق", "Menu": "المنيو", "Costing": "التكاليف", "Suppliers": "الموردون", "Opening night": "ليلة الافتتاح", "WhatsApp": "واتساب", "Mise en place": "ميز أون بلاس", "QL Hospitality Group · Service 19:00": "QL Hospitality Group · الخدمة 19:00", "Chef: you": "الشيف: أنت", "Yield tests": "اختبارات المردود", "Every recipe costed to the gram": "كل وصفة محسوبة بالغرام", "Whole fish in, true fillet cost out": "تدخل السمكة كاملة، وتخرج كلفة الفيليه الحقيقية", "Keep the stars, fix the rest": "احتفظ بالنجوم، وأصلح الباقي", "Grams, steps and photos for the brigade": "غرامات وخطوات وصور لفريق المطبخ", "Counts and stock value, without the clipboard": "الجرد وقيمة المخزون، بلا أوراق", "Menu, costing and suppliers before day one": "المنيو والتكاليف والموردون قبل اليوم الأول", "Explore →": "استكشف ←", "All set, chef.": "كل شي جاهز يا شيف.", "Planning overview": "نظرة على التخطيط", "About us": "من نحن"};
 const H1={en:'Know your margin <em>before the plate hits the pass.</em>',ar:'اعرف ربح كل طبق <em>قبل أن يخرج من المطبخ.</em>'};
 const TITLE={en:document.title,ar:'QL Hospitality Group'};
 const orig=new Map();
@@ -477,13 +571,11 @@ const setLang=l=>{
 let lang='en';try{lang=localStorage.getItem('ql-lang')||'en'}catch(e){}
 if(location.hash==='#ar')lang='ar';
 $('#lang').addEventListener('click',()=>setLang(document.documentElement.lang==='ar'?'en':'ar'));
-if(lang==='ar')setLang('ar');
 
 /* menu */
 const hdr=$('header'),mb=$('#menub');
 mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
-$('#chef').addEventListener('click',e=>{e.preventDefault();const w=$('#wa');w.classList.add('show');w.classList.remove('ping');void w.offsetWidth;w.classList.add('ping');w.focus()});
 
 /* service clock */
 let mins=19*60+42,sec=0;
@@ -533,9 +625,37 @@ if(!reduce)setInterval(deal,3600);
 document.querySelectorAll('.swap').forEach((sw,j)=>{const im=[...sw.children];let i=0;if(reduce||im.length<2)return;setTimeout(()=>setInterval(()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on')},5200),j*1700)});
 
 
+/* what we do */
+const topics=[
+ {tab:'Food cost',h:"Every ticket, costed before it's cooked.",p:'We cost every recipe to the gram, so you know the price of each plate.',img:'plating',o:'60% 35%',chip:`<div class="row"><span>Sea bream, beurre blanc</span></div><div class="row"><span>Cost</span><b>$4.80</b></div><div class="row"><span>Price</span><b>$18.50</b></div><div class="row"><span>Food cost</span><b class="big">26%</b></div>`},
+ {tab:'Yield',h:'You pay for the whole fish. We cost the fillet.',p:'Yield tests turn what you buy into what you actually serve.',img:'fish',o:'50% 60%',chip:`<div class="row"><span>Whole fish</span><b>1.20 kg</b></div><div class="ybar"><i></i></div><div class="row"><span>Fillet</span><b>0.54 kg</b></div><div class="row"><span>Yield</span><b class="big">45%</b></div>`},
+ {tab:'Menu engineering',h:'Your bestseller might be your worst earner.',p:'We rank every dish by sales and profit, then fix the menu.',img:'dish',o:'50% 50%',chip:`<div class="mx"><span>Star</span><span>Promote</span><span>Fix the price</span><span>Drop</span><i class="dot"></i></div>`},
+ {tab:'Recipe books',h:"Same plate, every shift, whoever's on the line.",p:'Standard recipes with grams, steps and photos for your whole brigade.',img:'tweezers',o:'55% 60%',chip:`<div class="book"><div class="pg l"><b>Sea bream, beurre blanc</b>Portion 180 g<br>Butter 40 g<br>Shallot 15 g</div><div class="pg r"><b>Method</b>Step 1 · Score the skin<br>Step 2 · Sear 3 minutes</div><div class="pg flip"></div></div>`},
+ {tab:'Openings',h:'Costed before the doors open.',p:'Menu, costing and suppliers ready before your first service.',img:'brigade',o:'40% 50%',chip:`<ul class="ck"><li>Menu</li><li>Costing</li><li>Suppliers</li><li>Opening night</li></ul>`}
+];
+$('#wvis').innerHTML=topics.map((t,i)=>`<div class="wv${i?'':' on'}"><img src="photos/${t.img}.jpg" alt="" loading="lazy" style="object-position:${t.o};--o:${t.o}"><div class="chip">${t.chip}</div></div>`).join('');
+$('#wtabs').innerHTML=topics.map((t,i)=>`<button type="button" role="tab" aria-selected="${i?'false':'true'}">${t.tab}</button>`).join('');
+$('#wslides').innerHTML=topics.map((t,i)=>`<div class="ws${i?'':' on'}" role="tabpanel"><h3>${t.h}</h3><p>${t.p}</p></div>`).join('');
+const wv=[...$('#wvis').children],wt=[...$('#wtabs').children],wsl=[...$('#wslides').children],wb=$('#wbar'),what=$('#what');
+let wi=0,wtm,wpause=false,wseen=false;
+const wgo=n=>{wi=(n+topics.length)%topics.length;[wv,wt,wsl].forEach(a=>a.forEach((e,i)=>e.classList.toggle('on',i===wi)));wt.forEach((b,i)=>b.setAttribute('aria-selected',i===wi));wv[wi].querySelectorAll('*').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});wb.classList.remove('run');void wb.offsetWidth;if(!reduce&&wseen)wb.classList.add('run');clearTimeout(wtm);if(!reduce&&wseen&&!wpause)wtm=setTimeout(()=>wgo(wi+1),6500)};
+wt.forEach((b,i)=>b.addEventListener('click',()=>wgo(i)));
+$('#wprev').addEventListener('click',()=>wgo(wi-1));$('#wnext').addEventListener('click',()=>wgo(wi+1));
+what.addEventListener('mouseenter',()=>{wpause=true;what.classList.add('paused');clearTimeout(wtm)});
+what.addEventListener('mouseleave',()=>{wpause=false;what.classList.remove('paused');wgo(wi)});
+let tx=null;$('#wvis').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('#wvis').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)wgo(wi+((d<0)===(document.documentElement.dir!=='rtl')?1:-1));tx=null});
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!wseen){wseen=true;wgo(wi)}}),{threshold:.3}).observe(what);
+document.querySelectorAll('a[data-t]').forEach(a=>a.addEventListener('click',()=>{wseen=true;wgo(+a.dataset.t)}));
+
+/* mise en place sheet */
+document.querySelectorAll('.mrow').forEach((r,i)=>r.style.setProperty('--d',i));
+if(reduce)$('#mep').classList.add('in');
+
 /* reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+if(lang==='ar')setLang('ar');
 }
 </script>
 </body>

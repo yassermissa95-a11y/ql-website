@@ -264,7 +264,7 @@ function cardHtml(d, portions, forFile) {
   (d.c.alg.length ? `<p class="alg"><b>${T('Allergens:')}</b> ${d.c.alg.map(a => T(a)).join(', ')}</p>` : '') +
   `<h3>${T('Ingredients')}</h3><table><tbody>${(d.r.lines || []).map(l => `<tr><td>${esc(E.refName(l.r))}</td><td class="n">${q2(N(l.q) * k)} g</td></tr>`).join('')}</tbody></table>` +
   `<h3>${T('Procedure')}</h3>${steps.length ? `<ol>${steps.map(s => `<li>${esc(s.replace(/^\d+[.)]\s*/, ''))}</li>`).join('')}</ol>` : `<p>${T('No steps yet.')}</p>`}` +
-  (forFile ? `<footer>QL Costing · ${new Date().toLocaleDateString()}</footer>` : '') + `</article>`;
+  (forFile ? `<footer>QL Hospitality Group · ${new Date().toLocaleDateString()}</footer>` : '') + `</article>`;
 }
 scr('cards', 'Recipe cards', 'recipes', () => {
  const all = [...W.mains.map(r => ({p: 'mains|@' + r.id, r, t: 'Main recipe'})), ...W.subs.map(r => ({p: 'subs|@' + r.id, r, t: 'Sub recipe'}))];
