@@ -1,0 +1,12 @@
+:root,#v-home,.qs,.qs.qs{color-scheme:light!important;
+--bg:#fbf7ef!important;--ink:#1b1712!important;--mute:#6b6257!important;
+--wine:#14110e!important;--wine2:#2b2722!important;--deep:#14110e!important;
+--on:#f3ece0!important;--onm:#cfc4b2!important;
+--acc:#9a7432!important;--champ:#c79a4b!important;--act:#14110e!important;
+--panel:#fffdf8!important;--soft:#f3ece0!important;--line:#e6dccb!important;--sel:#efe5d3!important;
+--grad:linear-gradient(135deg,#14110e,#3a342d)!important;
+--qv:#14110e!important;--qv2:#2b2722!important;--qs:#c79a4b!important;--qm:#7a9a5a!important;
+--qink:#1b1712!important;--qbg:#fbf7ef!important;--qcanvas:#f3ece0!important}
+/* QL theme: same cream, brass and dark brown as the homepage */
+body{background:var(--bg)}
+::selection{background:#c79a4b;color:#14110e}

@@ -112,18 +112,18 @@ a.mod:hover{transform:translateY(-3px)}
 .story-grid cite{display:block;font:500 13px/1.4 Manrope,sans-serif;color:var(--mute);margin-top:8px;font-style:normal}
 
 /* ===== Lively layer: bold sans headings, bright canvas, motion, hover, reveal ===== */
-#v-home{--qv:#6b1838;--qv2:#8f2350;--qs:#f5a524;--qm:#19b38a;--qink:#170f1c;--qbg:#ffffff;--qcanvas:#f7f4f8}
+#v-home{--qv:#2b2722;--qv2:#3a342d;--qs:#c79a4b;--qm:#19b38a;--qink:#170f1c;--qbg:#ffffff;--qcanvas:#f7f4f8}
 #v-home h1,#v-home h2,#v-home h3,.auth h1,.auth h2{font-family:Manrope,system-ui,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.08}
 #v-home h1{font-size:clamp(40px,5.6vw,72px)}#v-home h2{font-size:clamp(30px,3.6vw,50px)}
 #v-home .eyebrow{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--qv2)}
 #v-home .eyebrow::before{content:"";width:22px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--qs),var(--qv2))}
 #v-home .btn,#v-home button:not(.ddb):not(.qlang):not(.menu-b){border-radius:999px;font-weight:800;transition:transform .2s,box-shadow .2s,background .2s}
-#v-home .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(107,24,56,.6)}
+#v-home .btn:hover{transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(43,39,34,.6)}
 #v-home .btn:not(.line):not(.light){background:linear-gradient(135deg,var(--qv),var(--qv2));color:#fff}
 .nav{box-shadow:0 1px 0 var(--line)}
 .navcta .btn{padding-inline:20px}
 /* light, colourful hero on the hub and every page */
-.hero,.phero{background:radial-gradient(60% 70% at 88% 10%,rgba(245,165,36,.22),transparent 60%),radial-gradient(50% 60% at 10% 90%,rgba(143,35,80,.16),transparent 60%),var(--qcanvas);color:var(--qink)}
+.hero,.phero{background:radial-gradient(60% 70% at 88% 10%,rgba(245,165,36,.22),transparent 60%),radial-gradient(50% 60% at 10% 90%,rgba(199,154,75,.16),transparent 60%),var(--qcanvas);color:var(--qink)}
 .hero::before,.phero::before{display:none}
 .hero p.lead,.phero .lead{color:#4d4452}
 .hero .facts{border-inline-start-color:rgba(23,15,28,.12)}.hero .facts b{color:var(--qv2);font-family:Manrope,sans-serif;font-weight:800}.hero .facts span{color:#5d5462}
@@ -190,7 +190,7 @@ a.mod:hover{transform:translateY(-3px)}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.shot,.mock,.blob,.mk-btns .b1{animation:none}}
 /* links from each section to its working screen in the demo */
 #v-home a.three-try{display:block;text-decoration:none;color:inherit}
-#v-home a.three-try .try{display:inline-block;margin-top:10px;font-weight:700;color:var(--qv,#6b1838);transition:transform .2s}
+#v-home a.three-try .try{display:inline-block;margin-top:10px;font-weight:700;color:var(--qv,#2b2722);transition:transform .2s}
 #v-home a.three-try:hover .try{transform:translateX(4px)}
 #v-home .btn.sm{min-height:38px;padding:6px 16px;font-size:14px}
 #v-home .mods-cta{text-align:center;margin-top:28px}
