@@ -14,7 +14,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>QL Hospitality homepage preview</title>
-<meta name="claude:search" content="A homepage design preview for QL Costing by QL Hospitality Group, a kitchen costing platform. The page plays like one night of service: a cinematic slideshow of real kitchen photos, an order ticket that prints as you scroll and shows the cost per plate, stations that light up, and a plate landing on the pass. Two buttons, Subscribe and Explore our platform, open the working demo.">
+<meta name="claude:search" content="A homepage design preview for QL Costing by QL Hospitality Group, a kitchen costing platform. The page plays like one night of service: a cinematic slideshow of real kitchen photos, an order ticket that prints as you scroll and shows the cost per plate, a moving strip of kitchen photos, and a plate landing on the pass with its cost and profit. Two buttons, Subscribe and Explore our platform, open the working demo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
@@ -126,24 +126,21 @@ nav>a:hover,.dd>a:hover{opacity:1;color:var(--brass)}
 @media(max-width:860px){.order{height:220vh}.order .stick{grid-template-columns:minmax(0,1fr);align-content:center;gap:18px;padding-top:70px}.order h2{font-size:34px}.order p{font-size:16px;margin-top:10px}.printer{height:min(470px,60svh);width:min(320px,86vw)}.paper{height:380px}.ticket{font-size:12px;padding:18px 18px 24px}}
 
 /* stations: horizontal reel */
-.stations{position:relative;height:340vh;background:var(--coal)}
-.stations .stick{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
-.stations .head{margin-bottom:34px}
+.stations{position:relative;background:var(--coal);padding:clamp(90px,11vw,140px) 0;overflow:hidden}
+.stations .head{margin-bottom:44px}
 .stations h2{font-size:clamp(34px,4.2vw,58px)}
-.track{display:flex;gap:28px;padding-inline:clamp(18px,4vw,44px) 20vw;will-change:transform}
-.st{position:relative;flex:none;width:clamp(260px,30vw,420px);aspect-ratio:3/4;border-radius:22px;overflow:hidden;filter:brightness(.42) saturate(.6);transition:filter .7s ease,transform .7s ease;transform:scale(.94)}
-.st.lit{filter:none;transform:none}
+.track{display:flex;gap:24px;width:max-content;animation:roll 60s linear infinite;will-change:transform}
+.track:hover{animation-play-state:paused}
+@keyframes roll{to{transform:translate3d(-50%,0,0)}}
+.st{position:relative;flex:none;margin:0;width:clamp(240px,26vw,380px);aspect-ratio:3/4;border-radius:22px;overflow:hidden}
+.st:nth-child(even){margin-top:48px}
 .st img{width:100%;height:100%;object-fit:cover}
-.st .lamp{position:absolute;inset:0 0 auto;height:55%;background:radial-gradient(ellipse at 50% 0,rgba(255,180,92,.45),transparent 70%);opacity:0;transition:opacity .7s;mix-blend-mode:screen}
-.st.lit .lamp{opacity:1;animation:flick 3s ease-in-out infinite}
+.st img{animation:breathe 9s ease-in-out infinite alternate}
+.st:nth-child(3n) img{animation-delay:-3s}.st:nth-child(3n+1) img{animation-delay:-6s}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.1)}}
+.st .lamp{position:absolute;inset:0 0 auto;height:55%;background:radial-gradient(ellipse at 50% 0,rgba(255,180,92,.4),transparent 70%);mix-blend-mode:screen;animation:flick 3.4s ease-in-out infinite}
 @keyframes flick{0%,100%{opacity:.85}48%{opacity:1}52%{opacity:.7}}
-.st figcaption{position:absolute;inset:auto 0 0;padding:70px 24px 24px;background:linear-gradient(transparent,rgba(20,17,14,.92))}
-.st h3{font-size:30px}
-.st p{margin:6px 0 0;opacity:.8;font-size:15px}
-.st .n{font-size:13px;font-weight:700;color:var(--brass);display:block;margin-bottom:6px}
-.prog{height:2px;background:var(--line);margin-top:34px;max-width:260px}
-.prog i{display:block;height:100%;width:0;background:var(--brass)}
-@media(max-width:860px){.stations{height:auto;padding:90px 0}.stations .stick{position:static;height:auto}.track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important;padding-inline:18px;scrollbar-width:none}.track::-webkit-scrollbar{display:none}.st{scroll-snap-align:center;width:78vw;filter:none;transform:none}.st .lamp{opacity:1}.prog{display:none}}
+@media(max-width:860px){.st{width:62vw}.st:nth-child(even){margin-top:28px}.track{animation-duration:45s}}
 
 /* service */
 .service{position:relative;height:220vh;background:#0e0c0a}
@@ -152,14 +149,18 @@ nav>a:hover,.dd>a:hover{opacity:1;color:var(--brass)}
 .lampbar{position:absolute;top:0;left:50%;transform:translateX(-50%);width:200px;height:16px;border-radius:0 0 10px 10px;background:#2b2722;box-shadow:0 6px 30px rgba(255,180,92,.5)}
 .plate{position:relative;width:min(400px,46svh,78vw);aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 60px 120px rgba(0,0,0,.7);transform:translateY(-60vh) scale(1.25);opacity:0}
 .plate img{width:100%;height:100%;object-fit:cover;scale:1.6;object-position:55% 60%}
-.call{position:relative;text-align:center}
-.call h2{font-size:clamp(52px,8vw,120px);font-style:italic;color:var(--cream);opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s}
-.call.on h2{opacity:1;transform:none}
-.nums{display:flex;justify-content:center;gap:clamp(26px,6vw,90px);margin-top:18px;opacity:0;transition:opacity .8s .3s;flex-wrap:wrap}
-.call.on .nums{opacity:1}
-.nums div{text-align:center}
-.nums b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:clamp(30px,3.6vw,46px);color:var(--brass);line-height:1}
-.nums span{font-size:13px;opacity:.7}
+.landing{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(20px,5vw,70px);width:100%;max-width:1240px;padding:0 clamp(18px,4vw,44px)}
+.fig{opacity:0;transition:opacity .9s,transform .9s cubic-bezier(.2,.7,.1,1)}
+.fig.l{text-align:end;transform:translateX(-30px)}.fig.r{transform:translateX(30px)}
+.service.done .fig{opacity:1;transform:none}
+.fig b{display:block;font-family:Fraunces,serif;font-weight:400;font-size:clamp(40px,5vw,72px);color:var(--brass);line-height:1}
+.fig span{display:block;font-size:15px;opacity:.75;margin-top:8px}
+.fig small{display:block;font-size:14px;opacity:.55;margin-top:14px}
+.line{text-align:center;max-width:34em;padding:0 20px;opacity:0;transform:translateY(16px);transition:opacity .9s .25s,transform .9s .25s}
+.service.done .line{opacity:1;transform:none}
+.line p{font-family:Fraunces,serif;font-size:clamp(22px,2.4vw,32px);margin:0}
+.line .sample{font-size:12px;opacity:.45;margin-top:10px;font-family:Manrope,sans-serif}
+@media(max-width:760px){.landing{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}.landing .plate{grid-column:1/-1;grid-row:1;justify-self:center}.fig.l,.fig.r{text-align:center;transform:translateY(16px)}}
 .service.done .heat{opacity:1}
 
 /* calm part: platform */
@@ -214,8 +215,8 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
 .hero h1 .w>span{transform:none}.hero .sub,.hero .cta{opacity:1}.rv{opacity:1;transform:none}
-.order,.stations,.service{height:auto}.order .stick,.stations .stick,.service .stick{position:static;height:auto;padding:100px 0}
-.ticket{transform:none}.ticket .stamp{opacity:.9;transform:rotate(-8deg)}.plate{transform:none;opacity:1}.call{position:static;margin-top:30px}.call h2,.nums{opacity:1;transform:none}.st{filter:none;transform:none}.track{overflow-x:auto;transform:none!important}}
+.order,.service{height:auto}.order .stick,.service .stick{position:static;height:auto;padding:100px 0}
+.ticket{transform:none}.ticket .stamp{opacity:.9;transform:rotate(-8deg)}.plate{transform:none;opacity:1}.fig,.line{opacity:1;transform:none}.track{overflow-x:auto;width:auto;padding-inline:18px}}
 </style>
 </head>
 <body>
@@ -245,7 +246,7 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
     </div>
   </div>
   <div class="foot"><div class="wrap">
-    <div class="now"><i></i><span>Service <b id="clock">19:42</b> · <span id="station">The pass</span></span></div>
+    <div class="now"><i></i><span>Service <b id="clock">19:42</b></span></div>
     <div class="reelbar" id="reelbar" role="group" aria-label="Photos"></div>
   </div></div>
   <div class="cue" aria-hidden="true"></div>
@@ -279,28 +280,22 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 </section>
 
 <section class="stations" id="stations">
-  <div class="stick">
-    <div class="wrap head rv">
-      <div class="chap">The stations</div>
-      <h2>Every station <em>lights up</em> on one system.</h2>
-    </div>
-    <div class="track" id="track"></div>
-    <div class="wrap"><div class="prog"><i id="prog"></i></div></div>
+  <div class="wrap head rv">
+    <div class="chap">The kitchen</div>
+    <h2>Every station <em>on one system.</em></h2>
   </div>
+  <div class="track" id="track" aria-hidden="true"></div>
 </section>
 
 <section class="service" id="service">
   <div class="stick">
     <div class="heat"></div><div class="lampbar"></div>
-    <div class="plate" id="plate"><img src="photos/dish.jpg" alt="A finished plate on the pass" loading="lazy"></div>
-    <div class="call" id="call">
-      <h2>Service!</h2>
-      <div class="nums">
-        <div><b data-to="4.80" data-pre="$">$0.00</b><span>cost per plate</span></div>
-        <div><b data-to="26" data-post="%">0%</b><span>food cost</span></div>
-        <div><b data-to="74" data-post="%">0%</b><span>margin</span></div>
-      </div>
+    <div class="landing">
+      <div class="fig l"><b data-to="4.80" data-pre="$">$0.00</b><span>cost per plate</span><small><span data-to="26" data-post="%">0%</span> food cost</small></div>
+      <div class="plate" id="plate"><img src="photos/dish.jpg" alt="A finished plate on the pass" loading="lazy"></div>
+      <div class="fig r"><b data-to="13.70" data-pre="$">$0.00</b><span>profit per plate</span><small><span data-to="74" data-post="%">0%</span> margin</small></div>
     </div>
+    <div class="line"><p>QL works this out for every dish on your menu.</p><div class="sample">Sample figures for a dish sold at $18.50</div></div>
   </div>
 </section>
 
@@ -385,7 +380,7 @@ const shots=[
 $('#film').innerHTML=shots.map((s,i)=>`<div class="frame${i?'':' on'}"><img src="photos/${s.img}.jpg" alt="" class="${s.flip?'flip':''}" style="object-position:${s.o};--o:${s.o}" ${i?'loading="lazy"':'fetchpriority="high"'}></div>`).join('');
 $('#reelbar').innerHTML=shots.map((s,i)=>`<button type="button" aria-label="${s.name}"><span><i></i></span></button>`).join('');
 const fr=[...$('#film').children],rb=[...$('#reelbar').children];let cur=0,ft;
-const show=n=>{cur=(n+shots.length)%shots.length;fr.forEach((f,i)=>f.classList.toggle('on',i===cur));rb.forEach((b,i)=>{b.classList.remove('on');void b.offsetWidth;b.classList.toggle('on',i===cur)});$('#station').textContent=shots[cur].name;clearTimeout(ft);if(!reduce)ft=setTimeout(()=>show(cur+1),6500)};
+const show=n=>{cur=(n+shots.length)%shots.length;fr.forEach((f,i)=>f.classList.toggle('on',i===cur));rb.forEach((b,i)=>{b.classList.remove('on');void b.offsetWidth;b.classList.toggle('on',i===cur)});clearTimeout(ft);if(!reduce)ft=setTimeout(()=>show(cur+1),6500)};
 rb.forEach((b,i)=>b.addEventListener('click',()=>show(i)));show(0);
 
 /* headline word reveal */
@@ -401,46 +396,32 @@ setInterval(()=>{sec++;if(sec>=6){sec=0;mins++;$('#clock').textContent=String(Ma
 const hd=$('header');const onHd=()=>hd.classList.toggle('solid',scrollY>40);
 
 /* stations */
-const st=[
- {img:'tweezers',name:'Garde manger',line:'Every garnish weighed into the recipe.',o:'55% 60%'},
- {img:'sauce',name:'Sauce',line:'Yields and sub recipes, costed to the gram.',o:'30% 45%'},
- {img:'plating',name:'Hot line',line:'Prep lists by station, before service.',o:'60% 35%'},
- {img:'pastry',name:'Pastry',line:'Batch recipes scaled in one click.',o:'50% 55%'},
- {img:'present',name:'The pass',line:'Live margin on every plate that leaves.',o:'62% 30%'}
-];
-$('#track').innerHTML=st.map((s,i)=>`<figure class="st"><img src="photos/${s.img}.jpg" alt="${s.name} station" loading="lazy" style="object-position:${s.o}"><div class="lamp"></div><figcaption><span class="n">Station ${i+1} of ${st.length}</span><h3>${s.name}</h3><p>${s.line}</p></figcaption></figure>`).join('');
-const cards=[...$('#track').children];
+const pics=[['tweezers','55% 60%'],['sauce','30% 45%'],['plating','60% 35%'],['pastry','50% 55%'],['present','62% 30%'],['brigade','40% 50%']];
+const reel=pics.map(([n,o])=>`<figure class="st"><img src="photos/${n}.jpg" alt="" loading="lazy" style="object-position:${o}"><div class="lamp"></div></figure>`).join('');
+$('#track').innerHTML=reel+reel;
 
 /* scroll scenes */
 const prog=el=>{const r=el.getBoundingClientRect();const tot=r.height-innerHeight;return Math.min(1,Math.max(0,-r.top/(tot||1)))};
 const ease=t=>1-Math.pow(1-t,3);
 const order=$('#order'),ticket=$('#ticket'),stamp=$('#stamp');
-const stations=$('#stations'),track=$('#track'),pbar=$('#prog');
-const service=$('#service'),plate=$('#plate'),call=$('#call');
-const wide=()=>innerWidth>860;
+const service=$('#service'),plate=$('#plate');
 let counted=false;
-const count=()=>{counted=true;document.querySelectorAll('.nums b').forEach(b=>{const to=+b.dataset.to,dec=b.dataset.to.includes('.')?2:0,pre=b.dataset.pre||'',post=b.dataset.post||'';let t0=null;const step=t=>{t0??=t;const p=Math.min(1,(t-t0)/1400);b.textContent=pre+(to*ease(p)).toFixed(dec)+post;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})};
+const count=()=>{counted=true;document.querySelectorAll('.landing [data-to]').forEach(b=>{const to=+b.dataset.to,dec=b.dataset.to.includes('.')?2:0,pre=b.dataset.pre||'',post=b.dataset.post||'';let t0=null;const step=t=>{t0??=t;const p=Math.min(1,(t-t0)/1400);b.textContent=pre+(to*ease(p)).toFixed(dec)+post;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})};
 let ticking=false;
 const frame=()=>{ticking=false;onHd();
  if(reduce)return;
  const a=prog(order);const t=Math.min(1,a/.75);
  ticket.style.transform=`translateY(${-100+100*ease(t)}%)`;
  stamp.classList.toggle('on',a>.8);
- if(wide()){
-  const b=prog(stations);const max=track.scrollWidth-innerWidth*.8;
-  track.style.transform=`translate3d(${-max*b}px,0,0)`;pbar.style.width=(b*100)+'%';
-  const mid=innerWidth/2;cards.forEach(c=>{const r=c.getBoundingClientRect();c.classList.toggle('lit',Math.abs(r.left+r.width/2-mid)<r.width*.6)});
- }else track.style.transform='';
  const c=prog(service);const d=Math.min(1,c/.55);
  plate.style.opacity=Math.min(1,d*1.6);
  plate.style.transform=`translateY(${(1-ease(d))*-60}vh) scale(${1.25-.25*ease(d)})`;
- const landed=c>.55;service.classList.toggle('done',landed);call.classList.toggle('on',landed);
+ const landed=c>.55;service.classList.toggle('done',landed);
  if(landed&&!counted)count();
 };
 const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);frame();
-if(reduce){call.classList.add('on');service.classList.add('done');count()}
-if(!wide())cards.forEach(c=>c.classList.add('lit'));
+if(reduce){service.classList.add('done');count()}
 
 /* reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
