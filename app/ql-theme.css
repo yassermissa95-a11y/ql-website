@@ -36,8 +36,6 @@ body{background:var(--bg)}
 
 /* QL shared header */
 .nav .qllogo img{display:block;height:40px;width:auto}
-.nav .qllogo:hover img{animation:qltk .8s cubic-bezier(.3,1.4,.5,1)}
-@keyframes qltk{25%{transform:translateY(-4px) rotate(-2deg)}55%{transform:translateY(1px) rotate(1deg)}100%{transform:none}}
 .nav .links a{text-decoration:none}
 footer.site .qlfoot{grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr))}
 footer.site .qllogo img{height:36px;width:auto;display:block}

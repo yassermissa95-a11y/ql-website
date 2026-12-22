@@ -24,6 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Caveat:wght@600;700&family=Noto+Naskh+Arabic:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('qljs')</script>
 <style>
 :root{color-scheme:light;--night:#14110e;--coal:#1d1915;--steel:#2b2722;--cream:#f3ece0;--paper:#fbf7ef;--brass:#c79a4b;--glow:#ffb45c;--ink:#1b1712;--soft:#6b6257;--line:rgba(243,236,224,.14)}
 *{box-sizing:border-box;min-width:0}
@@ -322,7 +323,6 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 
 /* logo */
 .logo .qlmark{display:block;height:46px;width:auto}
-.logo:hover .qlmark{animation:tk .8s cubic-bezier(.3,1.4,.5,1)}
 @keyframes tk{25%{transform:translateY(-4px) rotate(-2deg)}55%{transform:translateY(1px) rotate(1deg)}80%{transform:translateY(-1px)}100%{transform:none}}
 footer .logo .qlmark{height:40px}
 @media(max-width:540px){.logo .qlmark{height:36px}}
@@ -571,6 +571,7 @@ body.intool header{background:rgba(20,17,14,.9);backdrop-filter:blur(12px);box-s
 .cn{color:#b3a796}
 .cmp tr{--d:0}
 @media(max-width:600px){.cmp{padding:14px 10px}.cmp table{font-size:13px}.cmp thead th{font-size:13px}.cmp th,.cmp td{padding:9px 3px}}
+.qljs header .logo .qlmark{opacity:0}.qljs header .logo .qlmark.ready{opacity:1}
 /* photo deck */
 .calmhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,70px);align-items:center;margin-bottom:60px}
 .calmhead .lead{margin-bottom:0}
@@ -865,6 +866,11 @@ body.intool header{background:rgba(20,17,14,.9);backdrop-filter:blur(12px);box-s
 const $=s=>document.querySelector(s);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+/* header logo: drops once when the page is showing, then stays still */
+const lg=document.querySelector('header .logo .qlmark');
+const playLogo=()=>{const go=()=>{lg.classList.remove('ready');lg.onload=()=>lg.classList.add('ready');lg.src='photos/ql-logo.svg?play='+Date.now();setTimeout(()=>lg.classList.add('ready'),1500)};if(document.visibilityState==='visible')requestAnimationFrame(go);else document.addEventListener('visibilitychange',function f(){if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',f);go()}})};
+playLogo();
+
 /* hero film */
 const shots=[
  {img:'present',name:'The pass',o:'62% 30%'},
@@ -997,13 +1003,14 @@ function gRefresh(){const l=$('#cdl');if(l)l.textContent=tr($('#cdc').classList.
 
 /* article pages: header doors and bundles */
 const PAGES=['food-cost','menu-engineering','new-recipes','food-safety','openings','bundles'];
-let homeY=0,inArt=false;
+let homeY=0,inArt=false,sec0=null;
 const route=()=>{const h=location.hash.slice(1);const t=PAGES.includes(h)?h:null;
  document.body.classList.toggle('intool',!!t);
  document.querySelectorAll('.art').forEach(sec=>{const on=sec.id==='a-'+t;if(on&&sec.hidden){sec.querySelectorAll('.anim').forEach(e=>{e.classList.remove('in');setG(e,true);gio.observe(e)})}sec.hidden=!on});
  document.querySelectorAll('#nav a').forEach(a=>{if(a.getAttribute('href')==='#'+h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  hdr.classList.remove('open');mb.setAttribute('aria-expanded','false');
- if(t){if(!inArt)homeY=scrollY;inArt=true;scrollTo(0,0)}
+ if(t){if(!inArt)homeY=scrollY;inArt=true;scrollTo(0,0);if(!sec0||sec0!==t)playLogo();sec0=t}else sec0=null;
+ if(t){}
  else if(inArt){inArt=false;requestAnimationFrame(()=>{if(!h)scrollTo(0,homeY);else{const el=document.getElementById(h);el?el.scrollIntoView():scrollTo(0,0)}})}
  onScroll()};
 addEventListener('hashchange',route);route();
