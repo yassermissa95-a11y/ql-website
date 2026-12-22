@@ -225,6 +225,19 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 [dir=rtl] .fig b,[dir=rtl] .nums b{font-family:Fraunces,serif}
 [dir=rtl] .line p{font-family:'Noto Naskh Arabic',serif}
 @media(max-width:760px){[dir=rtl] .grade{background:linear-gradient(180deg,rgba(20,17,14,.35),rgba(20,17,14,.92) 60%)}}
+/* closing buttons with motion */
+.alive .btn{position:relative;overflow:hidden;min-height:60px;padding:0 34px;font-size:17px;animation:float 3.6s ease-in-out infinite}
+.alive .btn.line{animation-delay:-1.8s}
+.alive .btn.fill::before{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:shine 3.2s ease-in-out infinite}
+.alive .btn.fill{box-shadow:0 0 0 0 rgba(199,154,75,.55);animation:float 3.6s ease-in-out infinite,glow 2.4s ease-out infinite}
+.alive .btn.line{border-color:var(--brass)}
+.alive .btn .arr{display:inline-block;animation:nudge 1.4s ease-in-out infinite}
+[dir=rtl] .alive .btn .arr{animation-name:nudgeR}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes shine{0%,55%{left:-60%}100%{left:130%}}
+@keyframes glow{70%{box-shadow:0 0 0 18px rgba(199,154,75,0)}100%{box-shadow:0 0 0 0 rgba(199,154,75,0)}}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes nudgeR{0%,100%{transform:translateX(0)}50%{transform:translateX(-6px)}}
 /* photo deck */
 .calmhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,70px);align-items:center;margin-bottom:60px}
 .calmhead .lead{margin-bottom:0}
@@ -387,7 +400,7 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
   <div class="wrap rv">
     <h2>Ready for <em>service?</em></h2>
     <p>Start with the platform, or walk through it first.</p>
-    <div class="cta">
+    <div class="cta alive">
       <a class="btn fill" href="../index.html#signup">Subscribe</a>
       <a class="btn line" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a>
     </div>
