@@ -17,7 +17,7 @@
 <meta name="claude:search" content="A homepage design preview for QL Costing by QL Hospitality Group, a kitchen costing platform. The page plays like one night of service: a cinematic slideshow of real kitchen photos, an order ticket that prints as you scroll and shows the cost per plate, a moving strip of kitchen photos, and a plate landing on the pass with its cost and profit. Two buttons, Subscribe and Explore our platform, open the working demo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Noto+Naskh+Arabic:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--night:#14110e;--coal:#1d1915;--steel:#2b2722;--cream:#f3ece0;--paper:#fbf7ef;--brass:#c79a4b;--glow:#ffb45c;--ink:#1b1712;--soft:#6b6257;--line:rgba(243,236,224,.14)}
 *{box-sizing:border-box;min-width:0}
@@ -55,9 +55,11 @@ nav>a:hover,.dd>a:hover{opacity:1;color:var(--brass)}
 .dd .menu a{display:block;padding:8px 12px;border-radius:8px;text-decoration:none}
 .dd .menu a:hover{background:rgba(199,154,75,.14);color:var(--brass)}
 .bar .sm{text-decoration:none;font-size:15px;opacity:.82}
+.lang{background:none;border:1px solid var(--line);color:var(--cream);border-radius:999px;min-height:40px;padding:0 16px;font:500 15px 'IBM Plex Sans Arabic',Manrope,sans-serif;cursor:pointer;transition:border-color .2s,color .2s}
+.lang:hover{border-color:var(--brass);color:var(--brass)}.lang:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 .bar .btn{min-height:42px;padding:0 20px;font-size:15px}
-@media(max-width:1120px){nav{display:none}.bar .sm{margin-inline-start:auto}.bar .sm+.sm{margin-inline-start:0}}
-@media(max-width:540px){.bar .sm{display:none}.bar .btn{margin-inline-start:auto}.logo small{display:none}}
+@media(max-width:1120px){nav{display:none}.lang{margin-inline-start:auto}}
+@media(max-width:540px){.bar{gap:12px}.bar .sm{display:none}.logo small{display:none}.lang{padding:0 12px}}
 
 /* hero film */
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#000}
@@ -184,8 +186,6 @@ nav>a:hover,.dd>a:hover{opacity:1;color:var(--brass)}
 .consult{background:var(--cream);color:var(--ink);padding:0 0 clamp(90px,11vw,150px)}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
 .pj{position:relative;min-height:440px;border-radius:26px;overflow:hidden;color:var(--cream);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(26px,4vw,42px);isolation:isolate}
-.pj img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.4s ease}
-.pj:hover img{transform:scale(1.06)}
 .pj::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,17,14,.15),rgba(20,17,14,.92) 72%)}
 .pj h3{font-size:clamp(28px,3vw,38px);margin-bottom:10px}
 .pj p{margin:0 0 22px;opacity:.85;max-width:26em}
@@ -194,7 +194,6 @@ nav>a:hover,.dd>a:hover{opacity:1;color:var(--brass)}
 
 /* close */
 .close{position:relative;min-height:90svh;display:grid;place-items:center;text-align:center;overflow:hidden;background:var(--night)}
-.close>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;animation:kb 20s ease-in-out infinite alternate}
 .close::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 20%,rgba(20,17,14,.85) 80%)}
 .close .wrap{position:relative;z-index:1}
 .close h2{font-size:clamp(46px,7vw,104px)}
@@ -210,6 +209,47 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);margin-top:48px;padding-top:22px;font-size:13px;opacity:.65}
 @media(max-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols>div:first-child{grid-column:1/-1}}
 
+/* arabic, right to left */
+.track{direction:ltr}
+[dir=rtl] body{font-family:'IBM Plex Sans Arabic',Manrope,sans-serif}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{font-family:'Noto Naskh Arabic',Fraunces,serif;font-weight:600;letter-spacing:0;line-height:1.35}
+[dir=rtl] em{font-style:normal}
+[dir=rtl] .hero h1{font-size:clamp(40px,5.6vw,80px)}
+[dir=rtl] .hero h1 .w{padding-bottom:.2em}
+[dir=rtl] .grade{background:linear-gradient(270deg,rgba(20,17,14,.92) 0%,rgba(20,17,14,.62) 38%,rgba(20,17,14,.08) 72%),linear-gradient(0deg,rgba(20,17,14,.85),rgba(20,17,14,0) 34%),radial-gradient(ellipse at 20% 0%,rgba(255,180,92,.22),transparent 55%)}
+[dir=rtl] .frame img{scale:-1 1}[dir=rtl] .frame img.flip{scale:1 1}
+[dir=rtl] .leak{inset-inline-end:auto;inset-inline-start:-20vmax}
+[dir=rtl] .btn:hover .arr{transform:translateX(-4px)}
+[dir=rtl] .ticket{font-family:'IBM Plex Sans Arabic',monospace;font-size:14.5px}
+[dir=rtl] .ticket .stamp{right:auto;left:18px;transform:rotate(8deg) scale(2)}[dir=rtl] .ticket .stamp.on{transform:rotate(8deg) scale(1)}
+[dir=rtl] .fig b,[dir=rtl] .nums b{font-family:Fraunces,serif}
+[dir=rtl] .line p{font-family:'Noto Naskh Arabic',serif}
+@media(max-width:760px){[dir=rtl] .grade{background:linear-gradient(180deg,rgba(20,17,14,.35),rgba(20,17,14,.92) 60%)}}
+/* photo deck */
+.calmhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,70px);align-items:center;margin-bottom:60px}
+.calmhead .lead{margin-bottom:0}
+.deck{position:relative;height:clamp(300px,32vw,420px)}
+.deck img{position:absolute;inset:0;margin:auto;width:72%;height:88%;object-fit:cover;border-radius:18px;border:8px solid #fff;box-shadow:0 24px 50px rgba(27,23,18,.25);transition:transform .9s cubic-bezier(.3,.8,.2,1),opacity .6s}
+.deck img[data-p="0"]{z-index:4;transform:rotate(-3deg)}
+.deck img[data-p="1"]{z-index:3;transform:rotate(5deg) translate(18px,6px)}
+.deck img[data-p="2"]{z-index:2;transform:rotate(-9deg) translate(-20px,10px)}
+.deck img[data-p="3"]{z-index:1;transform:rotate(2deg) translate(4px,14px);opacity:.9}
+.deck img.out{transform:translate(120%,-10%) rotate(18deg)!important;z-index:5}
+[dir=rtl] .deck img.out{transform:translate(-120%,-10%) rotate(-18deg)!important}
+@media(max-width:820px){.calmhead{grid-template-columns:minmax(0,1fr)}.deck{height:320px}}
+/* photos that change by themselves */
+.swap{position:absolute;inset:0;z-index:-2;overflow:hidden}
+.swap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity 1.6s ease,transform 7s ease}
+.swap img.on{opacity:1;transform:scale(1)}
+.pj:hover .swap img.on{transform:scale(1.05)}
+.close .swap{z-index:0;opacity:.4}
+/* whatsapp */
+.wa{position:fixed;z-index:40;inset-inline-end:20px;bottom:20px;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 12px;border:0;border-radius:999px;background:#1f8f4e;color:#fff;font:700 15px Manrope,'IBM Plex Sans Arabic',sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.35);cursor:default;transform:translateY(120px);transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.wa.show{transform:none}
+.wa svg{width:30px;height:30px}
+.wa::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(37,211,102,.6);animation:ring 2.6s ease-out infinite}
+@keyframes ring{70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media(max-width:540px){.wa span{display:none}.wa{padding:0 11px}}
 .rv{opacity:0;transform:translateY(30px);transition:opacity 1s ease,transform 1s cubic-bezier(.2,.7,.1,1)}
 .rv.in{opacity:1;transform:none}
 
@@ -228,6 +268,7 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
     <a href="../index.html#production">Production</a><a href="../index.html#traceability">Traceability</a><a href="../index.html#customer-stories">Customer Stories</a><a href="../index.html#blog">Blog</a>
     <div class="dd"><a href="../index.html#about">Company</a><div class="menu"><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div></div>
   </nav>
+  <button class="lang" id="lang" type="button" lang="ar">عربي</button>
   <a class="sm" href="../index.html#login">Log in</a>
   <a class="btn fill" href="../index.html#signup">Subscribe</a>
 </div></header>
@@ -238,7 +279,7 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
   <div class="grade"></div><div class="leak"></div><div class="grain"></div>
   <div class="wrap copy">
     <p class="kick">QL Costing · for restaurants and central kitchens</p>
-    <h1 id="h1">The true cost of every plate, <em>before it leaves the pass.</em></h1>
+    <h1 id="h1">Know your margin <em>before the plate hits the pass.</em></h1>
     <p class="sub">Recipes, purchases, stock and margins in one system, run the way a brigade runs a kitchen.</p>
     <div class="cta">
       <a class="btn fill" href="../index.html#signup">Subscribe</a>
@@ -301,10 +342,13 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 
 <section class="calm" id="platform">
   <div class="wrap">
-    <div class="rv">
-      <div class="chap">The kitchen office</div>
-      <h2>One platform for the whole <em>kitchen office.</em></h2>
-      <p class="lead">One supplier price changes once, and every recipe, margin and menu price follows.</p>
+    <div class="calmhead">
+      <div class="rv">
+        <div class="chap">The kitchen office</div>
+        <h2>One platform for the whole <em>kitchen office.</em></h2>
+        <p class="lead">One supplier price changes once, and every recipe, margin and menu price follows.</p>
+      </div>
+      <div class="deck rv" id="deck" aria-hidden="true"></div>
     </div>
     <div class="trio rv">
       <article>
@@ -332,14 +376,14 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 <section class="consult" id="consulting">
   <div class="wrap">
     <div class="pair">
-      <article class="pj rv"><img src="photos/brigade.jpg" alt="" loading="lazy"><h3>Opening a restaurant</h3><p>Menu, costing and suppliers set up before your first service.</p><a class="btn fill" href="../index.html#contact">Ask about consulting</a></article>
-      <article class="pj rv"><img src="photos/sauce.jpg" alt="" loading="lazy"><h3>Fixing a losing restaurant</h3><p>We find where the money leaks and close it, dish by dish.</p><a class="btn fill" href="../index.html#contact">Ask about consulting</a></article>
+      <article class="pj rv"><div class="swap"><img src="photos/brigade.jpg" alt="" loading="lazy" class="on"><img src="photos/present.jpg" alt="" loading="lazy"></div><h3>Opening a restaurant</h3><p>Menu, costing and suppliers set up before your first service.</p><a class="btn fill" href="../index.html#contact">Ask about consulting</a></article>
+      <article class="pj rv"><div class="swap"><img src="photos/sauce.jpg" alt="" loading="lazy" class="on"><img src="photos/plating.jpg" alt="" loading="lazy"></div><h3>Fixing a losing restaurant</h3><p>We find where the money leaks and close it, dish by dish.</p><a class="btn fill" href="../index.html#contact">Ask about consulting</a></article>
     </div>
   </div>
 </section>
 
 <section class="close">
-  <img src="photos/plating.jpg" alt="" loading="lazy">
+  <div class="swap bg"><img src="photos/plating.jpg" alt="" loading="lazy" class="on"><img src="photos/pastry.jpg" alt="" loading="lazy"><img src="photos/tweezers.jpg" alt="" loading="lazy"></div>
   <div class="wrap rv">
     <h2>Ready for <em>service?</em></h2>
     <p>Start with the platform, or walk through it first.</p>
@@ -360,9 +404,12 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
       <div><h4>Resources</h4><a href="../index.html#customer-stories">Customer Stories</a><a href="../index.html#blog">Blog</a><h4 style="margin-top:20px">Company</h4><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div>
       <div><h4>Account</h4><a href="../index.html#login">Log in</a><a href="../index.html#signup">Subscribe</a><a href="../index.html#app-demo">Explore our platform</a></div>
     </div>
-    <div class="legal"><span>© 2026 QL Hospitality Group. All rights reserved.</span><span>Photos from Unsplash · Doha, Qatar</span></div>
+    <div class="legal"><span>© 2026 QL Hospitality Group. All rights reserved.</span></div>
   </div>
 </footer>
+
+<!-- PLACEHOLDER: replace +974 0000 0000 with the real WhatsApp number and link it (https://wa.me/974XXXXXXXX) before publishing. Not linked on purpose. -->
+<button class="wa" type="button" aria-label="WhatsApp +974 0000 0000 (placeholder number)" title="Placeholder number"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 0 0-10.4 18l-1.6 6 6.2-1.6A12 12 0 1 0 16 4z" fill="#fff"/><path d="M12.3 10.2c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.8c.2.3 2.6 4.2 6.5 5.7 3.2 1.3 3.9 1 4.6.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8l-.6-.4-2.6-1.3c-.3-.1-.6-.2-.8.2l-1.2 1.4c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7.4-.7c.1-.3 0-.5 0-.7l-1.5-3.4z" fill="#25D366"/></svg><span>WhatsApp <bdi dir="ltr">+974 0000 0000</bdi></span></button>
 
 <script>
 {
@@ -388,6 +435,26 @@ const h=$('#h1');let k=0;
 const split=el=>{[...el.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(!t)return;if(/^\s+$/.test(t)){f.append(t);return}const w=document.createElement('span');w.className='w';const s=document.createElement('span');s.textContent=t;s.style.setProperty('--i',k++);w.append(s);f.append(w)});n.replaceWith(f)}else split(n)})};
 split(h);
 
+
+/* language switch: English / Arabic */
+const AR={"by QL Hospitality Group": "من QL Hospitality Group", "Platform": "المنصة", "Overview": "نظرة عامة", "Analytics": "التحليلات", "Tasks": "المهام", "Ordering": "الطلبيات", "Menu Planning": "تخطيط المنيو", "Inventory": "المخزون", "Accounting": "المحاسبة", "Production": "الإنتاج", "Traceability": "التتبّع", "Customer Stories": "قصص العملاء", "Blog": "المدوّنة", "Company": "الشركة", "About": "من نحن", "Contact": "تواصل معنا", "Log in": "تسجيل الدخول", "Subscribe": "اشترك", "QL Costing · for restaurants and central kitchens": "QL Costing · لتكاليف المطاعم والمطابخ المركزية", "Recipes, purchases, stock and margins in one system, run the way a brigade runs a kitchen.": "الوصفات والمشتريات والمخزون والأرباح في نظام واحد، منظّم كما يُدار المطبخ المحترف.", "Explore our platform": "استكشف المنصة", "→": "←", "Service": "الخدمة", "The order": "الطلب", "Every ticket,": "كل طلبية", "costed": "محسوبة الكلفة", "before it's cooked.": "قبل أن تُطبخ.", "The moment an order lands, QL knows what each plate costs you and what it earns.": "لحظة وصول الطلب، يعرف QL كم يكلّفك كل طبق وكم يربحك.", "TABLE 12": "طاولة 12", "2 COVERS · 20:14": "شخصان · 20:14", "2 × Sea bream, beurre blanc": "2 × سمك دنيس، صوص بور بلان", "1 × Lamb rack, jus": "1 × ريش غنم مع الجو", "1 × Tarte tatin": "1 × تارت تاتان", "Cost per plate": "كلفة الطبق", "Food cost": "نسبة الكلفة", "Margin": "هامش الربح", "Ticket margin": "ربح الطلبية", "COSTED": "محسوبة", "Sample ticket": "طلبية للتوضيح", "The kitchen": "المطبخ", "Every station": "كل محطة", "on one system.": "على نظام واحد.", "cost per plate": "كلفة الطبق", "food cost": "نسبة الكلفة", "profit per plate": "ربح الطبق", "margin": "هامش الربح", "QL works this out for every dish on your menu.": "يحسب QL هذا لكل طبق في المنيو.", "Sample figures for a dish sold at $18.50": "أرقام للتوضيح لطبق سعره ‎$18.50", "The kitchen office": "إدارة المطبخ", "One platform for the whole": "منصة واحدة", "kitchen office.": "لإدارة المطبخ بالكامل.", "One supplier price changes once, and every recipe, margin and menu price follows.": "يتغيّر سعر المورّد مرة واحدة، فتتحدّث كل وصفة وكل هامش ربح وكل سعر في المنيو تلقائياً.", "One platform for the whole kitchen office.": "منصة واحدة لإدارة المطبخ بالكامل.", "Menu planning and recipe books": "تخطيط المنيو وكتب الوصفات", "Ordering and inventory": "الطلبيات والمخزون", "Analytics and P&L": "التحليلات والأرباح والخسائر", "Open Platform →": "افتح المنصة ←", "Central kitchen production, scaled from the recipe.": "إنتاج المطبخ المركزي، محسوب من الوصفة مباشرة.", "Batch recipes": "وصفات الدفعات", "Prep lists by station": "قوائم التحضير لكل محطة", "Cooling records": "سجلات التبريد", "Open Production →": "افتح الإنتاج ←", "Follow every item from invoice to plate.": "تابع كل مكوّن من الفاتورة حتى الطبق.", "Linked to the invoice": "مرتبط بالفاتورة", "Food safety on record": "سلامة الغذاء موثّقة", "A log of every change": "سجلّ لكل تعديل", "Open Traceability →": "افتح التتبّع ←", "Opening a restaurant": "افتتاح مطعم", "Menu, costing and suppliers set up before your first service.": "المنيو والتكاليف والموردون جاهزون قبل أول خدمة.", "Ask about consulting": "اسأل عن الاستشارات", "Fixing a losing restaurant": "إنقاذ مطعم خاسر", "We find where the money leaks and close it, dish by dish.": "نجد أين يتسرّب المال ونوقفه، طبقاً بعد طبق.", "Ready for": "جاهز", "service?": "للخدمة؟", "Start with the platform, or walk through it first.": "اشترك الآن، أو جرّب المنصة أولاً.", "The back office for restaurants and central kitchens, built by chefs.": "نظام الإدارة للمطاعم والمطابخ المركزية، صنعه طهاة.", "Solutions": "الحلول", "Consulting": "الاستشارات", "Resources": "المصادر", "Account": "الحساب", "© 2026 QL Hospitality Group. All rights reserved.": "© 2026 QL Hospitality Group. جميع الحقوق محفوظة.", "Photos from Unsplash · Doha, Qatar": "الصور من Unsplash · الدوحة، قطر"};
+const H1={en:'Know your margin <em>before the plate hits the pass.</em>',ar:'اعرف ربح كل طبق <em>قبل أن يخرج من المطبخ.</em>'};
+const TITLE={en:document.title,ar:'QL Costing · الصفحة الرئيسية'};
+const orig=new Map();
+const setLang=l=>{
+ const root=document.documentElement;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
+ const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:n=>n.parentElement.closest('script,style,#h1,#clock,[data-to],.lang')?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+ let n;while(n=w.nextNode()){if(!orig.has(n))orig.set(n,n.textContent);const en=orig.get(n),t=en.trim();n.textContent=(l==='ar'&&AR[t])?en.replace(t,AR[t]):en}
+ h.innerHTML=H1[l];k=0;split(h);
+ const b=$('#lang');b.textContent=l==='ar'?'English':'عربي';b.lang=l==='ar'?'en':'ar';
+ document.title=TITLE[l];
+ try{localStorage.setItem('ql-lang',l)}catch(e){}
+};
+let lang='en';try{lang=localStorage.getItem('ql-lang')||'en'}catch(e){}
+if(location.hash==='#ar')lang='ar';
+$('#lang').addEventListener('click',()=>setLang(document.documentElement.lang==='ar'?'en':'ar'));
+if(lang==='ar')setLang('ar');
+
 /* service clock */
 let mins=19*60+42,sec=0;
 setInterval(()=>{sec++;if(sec>=6){sec=0;mins++;$('#clock').textContent=String(Math.floor(mins/60)%24).padStart(2,'0')+':'+String(mins%60).padStart(2,'0')}},1000);
@@ -408,7 +475,9 @@ const service=$('#service'),plate=$('#plate');
 let counted=false;
 const count=()=>{counted=true;document.querySelectorAll('.landing [data-to]').forEach(b=>{const to=+b.dataset.to,dec=b.dataset.to.includes('.')?2:0,pre=b.dataset.pre||'',post=b.dataset.post||'';let t0=null;const step=t=>{t0??=t;const p=Math.min(1,(t-t0)/1400);b.textContent=pre+(to*ease(p)).toFixed(dec)+post;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})};
 let ticking=false;
-const frame=()=>{ticking=false;onHd();
+const heroCopy=$('.hero .copy'),wa=$('.wa');
+const frame=()=>{ticking=false;onHd();wa.classList.toggle('show',scrollY>innerHeight*.5);
+ if(!reduce&&scrollY<innerHeight){heroCopy.style.transform=`translate3d(0,${scrollY*.25}px,0)`;heroCopy.style.opacity=String(1-scrollY/(innerHeight*.9))}
  if(reduce)return;
  const a=prog(order);const t=Math.min(1,a/.75);
  ticket.style.transform=`translateY(${-100+100*ease(t)}%)`;
@@ -422,6 +491,17 @@ const frame=()=>{ticking=false;onHd();
 const onScroll=()=>{if(!ticking){ticking=true;requestAnimationFrame(frame)}};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);frame();
 if(reduce){service.classList.add('done');count()}
+
+/* photo deck */
+const deckPics=['present','pastry','tweezers','sauce'];
+const deck=$('#deck');deck.innerHTML=deckPics.map((n,i)=>`<img src="photos/${n}.jpg" alt="" loading="lazy" data-p="${i}">`).join('');
+const dk=[...deck.children];
+const deal=()=>{const top=dk.find(e=>e.dataset.p==='0');top.classList.add('out');setTimeout(()=>{dk.forEach(e=>e.dataset.p=(+e.dataset.p+dk.length-1)%dk.length);top.classList.remove('out')},650)};
+if(!reduce)setInterval(deal,3600);
+
+/* photos that change by themselves */
+document.querySelectorAll('.swap').forEach((sw,j)=>{const im=[...sw.children];let i=0;if(reduce||im.length<2)return;setTimeout(()=>setInterval(()=>{im[i].classList.remove('on');i=(i+1)%im.length;im[i].classList.add('on')},5200),j*1700)});
+
 
 /* reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
