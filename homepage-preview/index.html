@@ -338,6 +338,58 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 .wtabs button{font-size:15px;min-height:44px;padding:0 18px}
 .ws h3{font-size:clamp(34px,3.8vw,54px)}
 .wv .chip{transform:translateY(30px) rotate(-1.5deg)}.wv.on .chip{transform:rotate(-1.5deg)}
+/* free tools */
+.tool{min-height:100svh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);background:var(--cream);color:var(--ink)}
+.tool[hidden]{display:none}
+.tvis{position:sticky;top:0;height:100svh;overflow:hidden;color:var(--cream)}
+.tvis img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate}
+.tvis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,14,.2),rgba(20,17,14,.88) 75%)}
+.tcap{position:absolute;z-index:1;inset:auto 0 0;padding:clamp(24px,4vw,52px)}
+.tcap .tag{display:inline-block;background:var(--brass);color:var(--night);font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;transform:rotate(-3deg)}
+.tcap h1{font-size:clamp(44px,5.4vw,84px);margin:14px 0 10px;animation:up 1s cubic-bezier(.2,.7,.1,1) both}
+.tcap p{opacity:.85;font-size:18px;margin:0;max-width:24em}
+.tbody{padding:110px clamp(18px,4vw,56px) 70px;display:flex;flex-direction:column;gap:22px;max-width:720px;width:100%}
+.tback{color:#8a6428;font-weight:700;text-decoration:none;font-size:15px}
+.tcard{background:#fffdf8;border-radius:6px;padding:clamp(20px,3vw,32px);box-shadow:0 30px 60px -30px rgba(27,23,18,.35);border-top:3px dashed #d9ccb5;display:grid;gap:16px;animation:qprint .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes qprint{from{clip-path:inset(0 0 100% 0);transform:translateY(-20px)}to{clip-path:inset(0 0 -40px 0);transform:none}}
+.tcard label{display:grid;gap:7px;font-weight:600;font-size:15px}
+.tcur{display:flex;justify-content:flex-end}.tcur label{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--soft)}
+.in{display:flex;align-items:center;border:1.5px solid #ddd2bf;border-radius:12px;background:#fff;transition:border-color .25s,box-shadow .25s}
+.in:focus-within{border-color:var(--brass);box-shadow:0 0 0 3px rgba(199,154,75,.22)}
+.in input{flex:1;min-width:0;border:0;background:none;padding:12px 14px;font:500 17px Manrope,sans-serif;color:var(--ink);outline:none}
+.in b{padding:0 14px;color:var(--soft);font-size:14px}
+.tool select,.mrow2 input{font:500 16px Manrope,'IBM Plex Sans Arabic',sans-serif;border:1.5px solid #ddd2bf;border-radius:10px;padding:8px 10px;background:#fff;color:var(--ink);min-height:44px}
+.ex{margin:0;font-size:13px;color:var(--soft)}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.rc{background:var(--night);color:var(--cream);border-radius:18px;padding:18px;animation:pop .5s cubic-bezier(.3,1.5,.5,1) both}
+.rc b{display:block;font-family:Fraunces,serif;font-size:clamp(28px,3vw,40px);color:var(--brass);line-height:1.05;font-variant-numeric:tabular-nums}
+.rc span{font-size:13px;opacity:.8}
+.rc.good b{color:#b8d38f}.rc.warn b{color:#f0a36a}
+.rmsg{grid-column:1/-1;font-size:15px;color:var(--soft);margin:0}
+.rmsg.err{color:#a8452e;font-weight:600}
+@keyframes pop{from{transform:scale(.92);opacity:0}to{transform:none;opacity:1}}
+.mhead,.mrow2{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr)) 40px;gap:8px;align-items:center}
+.mhead span{font-size:12px;font-weight:700;color:var(--soft)}
+.mrow2{margin-bottom:8px}.mrow2 input{width:100%;min-width:0}
+.mrow2 .del{width:40px;height:40px;border-radius:50%;border:1px solid #ddd2bf;background:none;cursor:pointer;color:var(--soft);font-size:18px}
+.addrow{justify-self:start;border:1.5px dashed #c79a4b;background:none;color:#8a6428;font-weight:700;border-radius:999px;min-height:44px;padding:0 18px;cursor:pointer}
+.mtable{grid-column:1/-1;display:grid;gap:8px}
+.mline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;background:#fffdf8;border-radius:14px;padding:12px 16px;border:1px solid #e6dccb;animation:pop .5s both}
+.mline b{font-family:Fraunces,serif;font-size:19px}
+.mline .badge{font-weight:700;font-size:13px;padding:5px 12px;border-radius:999px;background:#efe5d3}
+.mline .badge.star{background:#c79a4b;color:#14110e}.mline .badge.horse{background:#e9dcc0}.mline .badge.puzzle{background:#dfe8d0}.mline .badge.dog{background:#f1d6cc}
+.mline small{grid-column:1/-1;color:var(--soft);font-size:14px}
+.method{font-size:13px;color:var(--soft);margin:0}
+.olist{display:grid;gap:6px}
+.og h3{font-size:18px;margin:12px 0 4px;color:#8a6428}
+.oi{display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font-size:16px}
+.oi input{width:22px;height:22px;accent-color:#a8452e}
+.oi input:checked+span{text-decoration:line-through;text-decoration-color:#a8452e;text-decoration-thickness:2px;color:var(--soft)}
+.prog2{grid-column:1/-1;height:10px;border-radius:8px;background:#e6dccb;overflow:hidden}.prog2 i{display:block;height:100%;background:linear-gradient(90deg,#c79a4b,#9a7432);transition:width .5s}
+.tgo{align-self:flex-start}
+body.intool main{display:none}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.tvis{position:relative;height:42svh}.tbody{padding-top:24px}.res{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.mhead{display:none}.mrow2{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) 40px;padding:10px;border:1px solid #e6dccb;border-radius:12px}.mrow2 .dn{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){.tvis img,.tcard,.rc,.mline,.tcap h1{animation:none!important}}
 /* photo deck */
 .calmhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,70px);align-items:center;margin-bottom:60px}
 .calmhead .lead{margin-bottom:0}
@@ -377,7 +429,7 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 <header id="top"><div class="wrap bar">
   <a class="logo" href="#top"><b>QL</b><span>QL Hospitality Group</span></a>
   <nav aria-label="Main" id="nav">
-    <a href="#what" data-t="0">Food cost</a><a href="#what" data-t="1">Yield</a><a href="#what" data-t="2">Menu engineering</a><a href="#what" data-t="3">Recipe books</a><a href="#what" data-t="4">Openings</a>
+    <a href="#cost-a-plate">Cost a plate</a><a href="#yield-test">Test your yield</a><a href="#menu-rating">Rate your menu</a><a href="#opening-plan">Plan an opening</a>
   </nav>
   <button class="menub" id="menub" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i><i></i></button>
   <button class="lang" id="lang" type="button" lang="ar">عربي</button>
@@ -480,12 +532,12 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
     </div>
     <div class="mep rv" id="mep">
       <div class="mephead"><b>Mise en place</b><span>QL Hospitality Group · Service 19:00</span><em class="hand">Chef: you</em></div>
-      <a class="mrow" href="#what" data-t="0"><i class="box"></i><span class="task">Food cost</span><span class="note">Every recipe costed to the gram</span><span class="go">Explore →</span></a>
-      <a class="mrow" href="#what" data-t="1"><i class="box"></i><span class="task">Yield tests</span><span class="note">Whole fish in, true fillet cost out</span><span class="go">Explore →</span></a>
-      <a class="mrow" href="#what" data-t="2"><i class="box"></i><span class="task">Menu engineering</span><span class="note">Keep the stars, fix the rest</span><span class="go">Explore →</span></a>
+      <a class="mrow" href="#cost-a-plate"><i class="box"></i><span class="task">Food cost</span><span class="note">Every recipe costed to the gram</span><span class="go">Explore →</span></a>
+      <a class="mrow" href="#yield-test"><i class="box"></i><span class="task">Yield tests</span><span class="note">Whole fish in, true fillet cost out</span><span class="go">Explore →</span></a>
+      <a class="mrow" href="#menu-rating"><i class="box"></i><span class="task">Menu engineering</span><span class="note">Keep the stars, fix the rest</span><span class="go">Explore →</span></a>
       <a class="mrow" href="#what" data-t="3"><i class="box"></i><span class="task">Recipe books</span><span class="note">Grams, steps and photos for the brigade</span><span class="go">Explore →</span></a>
       <a class="mrow" href="../index.html#inventory"><i class="box"></i><span class="task">Inventory</span><span class="note">Counts and stock value, without the clipboard</span><span class="go">Explore →</span></a>
-      <a class="mrow" href="#what" data-t="4"><i class="box"></i><span class="task">Openings</span><span class="note">Menu, costing and suppliers before day one</span><span class="go">Explore →</span></a>
+      <a class="mrow" href="#opening-plan"><i class="box"></i><span class="task">Openings</span><span class="note">Menu, costing and suppliers before day one</span><span class="go">Explore →</span></a>
       <div class="mepfoot"><span class="hand">All set, chef.</span><a class="btn fill" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a></div>
     </div>
   </div>
@@ -513,12 +565,70 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 </section>
 </main>
 
+<div class="tools" id="tools">
+<section class="tool" id="t-cost-a-plate" hidden>
+  <div class="tvis"><img src="photos/plating.jpg" alt=""><div class="tcap"><span class="tag">Free tool</span><h1>Cost a plate</h1><p>See what one plate costs you and what it earns.</p></div></div>
+  <div class="tbody">
+    <a class="tback" href="#">← Back to home</a>
+    <div class="tcard">
+      <div class="tcur"><label>Currency<select id="cur1" class="cur"><option>QAR</option><option>USD</option><option>EUR</option></select></label></div>
+      <label>Ingredient cost of one plate<span class="in"><input id="c-cost" type="number" inputmode="decimal" min="0" step="0.01" value="18"><b class="cu">QAR</b></span></label>
+      <label>Menu price (before tax)<span class="in"><input id="c-price" type="number" inputmode="decimal" min="0" step="0.01" value="65"><b class="cu">QAR</b></span></label>
+      <label>Your target food cost<span class="in"><input id="c-target" type="number" inputmode="decimal" min="1" max="99" step="0.5" value="30"><b>%</b></span></label>
+      <p class="ex">Example values. Change them to your own.</p>
+    </div>
+    <div class="res" id="r-cost"></div>
+    <a class="btn fill tgo" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a>
+  </div>
+</section>
+<section class="tool" id="t-yield-test" hidden>
+  <div class="tvis"><img src="photos/fish.jpg" alt=""><div class="tcap"><span class="tag">Free tool</span><h1>Test your yield</h1><p>Find the real cost of what you actually serve.</p></div></div>
+  <div class="tbody">
+    <a class="tback" href="#">← Back to home</a>
+    <div class="tcard">
+      <div class="tcur"><label>Currency<select id="cur2" class="cur"><option>QAR</option><option>USD</option><option>EUR</option></select></label></div>
+      <label>Purchase price per kg<span class="in"><input id="y-price" type="number" inputmode="decimal" min="0" step="0.01" value="60"><b class="cu">QAR</b></span></label>
+      <label>Weight as bought<span class="in"><input id="y-gross" type="number" inputmode="decimal" min="0" step="1" value="1200"><b>g</b></span></label>
+      <label>Usable weight after trimming<span class="in"><input id="y-net" type="number" inputmode="decimal" min="0" step="1" value="540"><b>g</b></span></label>
+      <p class="ex">Example values. Change them to your own.</p>
+    </div>
+    <div class="res" id="r-yield"></div>
+    <a class="btn fill tgo" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a>
+  </div>
+</section>
+<section class="tool" id="t-menu-rating" hidden>
+  <div class="tvis"><img src="photos/dish.jpg" alt=""><div class="tcap"><span class="tag">Free tool</span><h1>Rate your menu</h1><p>Find your stars, and the dishes that cost you money.</p></div></div>
+  <div class="tbody">
+    <a class="tback" href="#">← Back to home</a>
+    <div class="tcard">
+      <div class="tcur"><label>Currency<select id="cur3" class="cur"><option>QAR</option><option>USD</option><option>EUR</option></select></label></div>
+      <div class="mhead"><span>Dish</span><span>Sold</span><span>Price</span><span>Cost</span><span></span></div>
+      <div id="mrows"></div>
+      <button type="button" class="addrow" id="addrow">+ Add a dish</button>
+      <p class="ex">Example values. Change them to your own.</p>
+    </div>
+    <div class="res" id="r-menu"></div>
+    <p class="method">Method: menu engineering by Kasavana and Smith. A dish is popular when it sells at least 70% of an equal share; it earns well when its margin is at or above the menu's average margin.</p>
+    <a class="btn fill tgo" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a>
+  </div>
+</section>
+<section class="tool" id="t-opening-plan" hidden>
+  <div class="tvis"><img src="photos/brigade.jpg" alt=""><div class="tcap"><span class="tag">Free tool</span><h1>Plan an opening</h1><p>Everything to tick before the doors open.</p></div></div>
+  <div class="tbody">
+    <a class="tback" href="#">← Back to home</a>
+    <div class="tcard" id="olist"></div>
+    <div class="res" id="r-open"></div>
+    <a class="btn fill tgo" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a>
+  </div>
+</section>
+</div>
+
 <footer>
   <div class="wrap">
     <div class="cols">
       <div><a class="logo" href="#top"><b>QL</b><span>QL Hospitality Group</span></a><p>Costing and control for restaurants and central kitchens.</p></div>
-      <div><h4>What we do</h4><a href="../index.html#home">Planning overview</a><a href="../index.html#inventory">Inventory</a><a href="#what" data-t="0">Food cost</a><a href="#what" data-t="1">Yield</a></div>
-      <div><h4>Solutions</h4><a href="#what" data-t="2">Menu engineering</a><a href="#what" data-t="3">Recipe books</a><a href="#what" data-t="4">Openings</a></div>
+      <div><h4>What we do</h4><a href="../index.html#home">Planning overview</a><a href="../index.html#inventory">Inventory</a><a href="#cost-a-plate">Food cost</a><a href="#yield-test">Yield</a></div>
+      <div><h4>Solutions</h4><a href="#menu-rating">Menu engineering</a><a href="#what" data-t="3">Recipe books</a><a href="#opening-plan">Openings</a></div>
       <div><h4>Company</h4><a href="../index.html#about">About us</a><a href="../index.html#contact">Contact</a></div>
       <div><h4>Account</h4><a href="../index.html#login">Log in</a><a href="../index.html#app-demo">Explore our platform</a></div>
     </div>
@@ -526,7 +636,7 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
   </div>
 </footer>
 
-<!-- PLACEHOLDER: link the real WhatsApp number (https://wa.me/974XXXXXXXX) once Yasser confirms it. Not linked on purpose (public repo). -->
+<!-- PLACEHOLDER: link the real WhatsApp number (https://wa.me/974XXXXXXXX) before publishing. Not linked on purpose (public repo). -->
 <a class="wa" id="wa" href="#" aria-label="WhatsApp (number coming soon)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 0 0-10.4 18l-1.6 6 6.2-1.6A12 12 0 1 0 16 4z" fill="#fff"/><path d="M12.3 10.2c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.8c.2.3 2.6 4.2 6.5 5.7 3.2 1.3 3.9 1 4.6.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8l-.6-.4-2.6-1.3c-.3-.1-.6-.2-.8.2l-1.2 1.4c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7.4-.7c.1-.3 0-.5 0-.7l-1.5-3.4z" fill="#25D366"/></svg><span>WhatsApp</span></a>
 
 <script>
@@ -555,7 +665,7 @@ split(h);
 
 
 /* language switch: English / Arabic */
-const AR={"Inventory": "المخزون", "Company": "الشركة", "About": "من نحن", "Contact": "تواصل معنا", "Log in": "تسجيل الدخول", "Subscribe": "اشترك", "Explore our platform": "استكشف المنصة", "→": "←", "Service": "الخدمة", "The order": "الطلب", "TABLE 12": "طاولة 12", "2 COVERS · 20:14": "شخصان · 20:14", "2 × Sea bream, beurre blanc": "2 × سمك دنيس، صوص بور بلان", "1 × Lamb rack, jus": "1 × ريش غنم مع الجو", "1 × Tarte tatin": "1 × تارت تاتان", "Cost per plate": "كلفة الطبق", "Food cost": "كلفة الطعام", "Margin": "هامش الربح", "Ticket margin": "ربح الطلبية", "COSTED": "محسوبة", "Sample ticket": "طلبية للتوضيح", "The kitchen": "المطبخ", "Every station": "كل محطة", "on one system.": "على نظام واحد.", "cost per plate": "كلفة الطبق", "food cost": "نسبة الكلفة", "profit per plate": "ربح الطبق", "margin": "هامش الربح", "QL works this out for every dish on your menu.": "يحسب QL هذا لكل طبق في المنيو.", "Sample figures for a dish sold at $18.50": "أرقام للتوضيح لطبق سعره ‎$18.50", "One supplier price changes once, and every recipe, margin and menu price follows.": "يتغيّر سعر المورّد مرة واحدة، فتتحدّث كل وصفة وكل هامش ربح وكل سعر في المنيو تلقائياً.", "Ask about consulting": "اسأل عن الاستشارات", "Fixing a losing restaurant": "إنقاذ مطعم خاسر", "We find where the money leaks and close it, dish by dish.": "نجد أين يتسرّب المال ونوقفه، طبقاً بعد طبق.", "Ready for": "جاهز", "service?": "للخدمة؟", "Start with the platform, or walk through it first.": "اشترك الآن، أو جرّب المنصة أولاً.", "Solutions": "الحلول", "Account": "الحساب", "© 2026 QL Hospitality Group. All rights reserved.": "© 2026 QL Hospitality Group. جميع الحقوق محفوظة.", "Photos from Unsplash · Doha, Qatar": "الصور من Unsplash · الدوحة، قطر", "Why QL": "لماذا QL", "Built by chefs.": "صمّمه طهاة،", "Runs your whole kitchen.": "ويدير مطبخك كله.", "Costing and control for restaurants and central kitchens.": "إدارة التكاليف والتحكم للمطاعم والمطابخ المركزية.", "QL Hospitality Group · for restaurants and central kitchens": "QL Hospitality Group · للمطاعم والمطابخ المركزية", "Yield": "المردود", "Menu engineering": "هندسة المنيو", "Recipe books": "كتب الوصفات", "Openings": "الافتتاح", "Mise en place for your numbers. Every recipe, gram and invoice in its place.": "ميز أون بلاس لأرقامك: كل وصفة وكل غرام وكل فاتورة في مكانها.", "What we do": "ماذا نفعل", "Know what each plate costs you,": "اعرف كم يكلّفك كل طبق،", "and what it earns.": "وكم يربحك.", "From order to margin,": "من الطلب إلى الربح،", "in real time.": "لحظة بلحظة.", "Each ticket arrives with its cost and margin already worked out.": "كل طلبية تصل وكلفتها وربحها محسوبان مسبقاً.", "From concept to first service, with a chef beside you.": "من الفكرة حتى أول خدمة، وشيف إلى جانبك.", "Opening a restaurant": "افتتاح مطعم", "Every ticket, costed before it's cooked.": "كل طلبية محسوبة الكلفة قبل أن تُطبخ.", "We cost every recipe to the gram, so you know the price of each plate.": "نحسب كل وصفة بالغرام، فتعرف كلفة كل طبق.", "You pay for the whole fish. We cost the fillet.": "تدفع ثمن السمكة كاملة، ونحن نحسب كلفة الفيليه.", "Yield tests turn what you buy into what you actually serve.": "اختبارات المردود تحوّل ما تشتريه إلى ما تقدّمه فعلاً.", "Your bestseller might be your worst earner.": "الطبق الأكثر مبيعاً قد يكون الأقل ربحاً.", "We rank every dish by sales and profit, then fix the menu.": "نرتّب كل طبق حسب مبيعه وربحه، ثم نعدّل المنيو.", "Same plate, every shift, whoever's on the line.": "الطبق نفسه في كل شفت، مهما كان الطاهي.", "Standard recipes with grams, steps and photos for your whole brigade.": "وصفات موحّدة بالغرامات والخطوات والصور لكل فريق المطبخ.", "Costed before the doors open.": "كل شيء محسوب قبل أن تفتح الأبواب.", "Menu, costing and suppliers ready before your first service.": "المنيو والتكاليف والموردون جاهزون قبل أول خدمة.", "Sea bream, beurre blanc": "سمك دنيس، صوص بور بلان", "Cost": "الكلفة", "Price": "السعر", "Whole fish": "السمكة كاملة", "Fillet": "الفيليه", "Star": "نجم", "Promote": "روّج له", "Fix the price": "عدّل السعر", "Drop": "احذفه", "Portion 180 g": "الحصة 180 غ", "Butter 40 g": "زبدة 40 غ", "Shallot 15 g": "شالوت 15 غ", "Method": "الطريقة", "Step 1 · Score the skin": "الخطوة 1 · شقّ الجلد", "Step 2 · Sear 3 minutes": "الخطوة 2 · تحمير 3 دقائق", "Menu": "المنيو", "Costing": "التكاليف", "Suppliers": "الموردون", "Opening night": "ليلة الافتتاح", "WhatsApp": "واتساب", "Mise en place": "ميز أون بلاس", "QL Hospitality Group · Service 19:00": "QL Hospitality Group · الخدمة 19:00", "Chef: you": "الشيف: أنت", "Yield tests": "اختبارات المردود", "Every recipe costed to the gram": "كل وصفة محسوبة بالغرام", "Whole fish in, true fillet cost out": "تدخل السمكة كاملة، وتخرج كلفة الفيليه الحقيقية", "Keep the stars, fix the rest": "احتفظ بالنجوم، وأصلح الباقي", "Grams, steps and photos for the brigade": "غرامات وخطوات وصور لفريق المطبخ", "Counts and stock value, without the clipboard": "الجرد وقيمة المخزون، بلا أوراق", "Menu, costing and suppliers before day one": "المنيو والتكاليف والموردون قبل اليوم الأول", "Explore →": "استكشف ←", "All set, chef.": "كل شي جاهز يا شيف.", "Planning overview": "نظرة على التخطيط", "About us": "من نحن"};
+const AR={"Inventory": "المخزون", "Company": "الشركة", "About": "من نحن", "Contact": "تواصل معنا", "Log in": "تسجيل الدخول", "Subscribe": "اشترك", "Explore our platform": "استكشف المنصة", "→": "←", "Service": "الخدمة", "The order": "الطلب", "TABLE 12": "طاولة 12", "2 COVERS · 20:14": "شخصان · 20:14", "2 × Sea bream, beurre blanc": "2 × سمك دنيس، صوص بور بلان", "1 × Lamb rack, jus": "1 × ريش غنم مع الجو", "1 × Tarte tatin": "1 × تارت تاتان", "Cost per plate": "كلفة الطبق", "Food cost": "كلفة الطعام", "Margin": "هامش الربح", "Ticket margin": "ربح الطلبية", "COSTED": "محسوبة", "Sample ticket": "طلبية للتوضيح", "The kitchen": "المطبخ", "Every station": "كل محطة", "on one system.": "على نظام واحد.", "cost per plate": "كلفة الطبق", "food cost": "نسبة الكلفة", "profit per plate": "ربح الطبق", "margin": "هامش الربح", "QL works this out for every dish on your menu.": "يحسب QL هذا لكل طبق في المنيو.", "Sample figures for a dish sold at $18.50": "أرقام للتوضيح لطبق سعره ‎$18.50", "One supplier price changes once, and every recipe, margin and menu price follows.": "يتغيّر سعر المورّد مرة واحدة، فتتحدّث كل وصفة وكل هامش ربح وكل سعر في المنيو تلقائياً.", "Ask about consulting": "اسأل عن الاستشارات", "Fixing a losing restaurant": "إنقاذ مطعم خاسر", "We find where the money leaks and close it, dish by dish.": "نجد أين يتسرّب المال ونوقفه، طبقاً بعد طبق.", "Ready for": "جاهز", "service?": "للخدمة؟", "Start with the platform, or walk through it first.": "اشترك الآن، أو جرّب المنصة أولاً.", "Solutions": "الحلول", "Account": "الحساب", "© 2026 QL Hospitality Group. All rights reserved.": "© 2026 QL Hospitality Group. جميع الحقوق محفوظة.", "Photos from Unsplash · Doha, Qatar": "الصور من Unsplash · الدوحة، قطر", "Why QL": "لماذا QL", "Built by chefs.": "صمّمه طهاة،", "Runs your whole kitchen.": "ويدير مطبخك كله.", "Costing and control for restaurants and central kitchens.": "إدارة التكاليف والتحكم للمطاعم والمطابخ المركزية.", "QL Hospitality Group · for restaurants and central kitchens": "QL Hospitality Group · للمطاعم والمطابخ المركزية", "Yield": "المردود", "Menu engineering": "هندسة المنيو", "Recipe books": "كتب الوصفات", "Openings": "الافتتاح", "Mise en place for your numbers. Every recipe, gram and invoice in its place.": "ميز أون بلاس لأرقامك: كل وصفة وكل غرام وكل فاتورة في مكانها.", "What we do": "ماذا نفعل", "Know what each plate costs you,": "اعرف كم يكلّفك كل طبق،", "and what it earns.": "وكم يربحك.", "From order to margin,": "من الطلب إلى الربح،", "in real time.": "لحظة بلحظة.", "Each ticket arrives with its cost and margin already worked out.": "كل طلبية تصل وكلفتها وربحها محسوبان مسبقاً.", "From concept to first service, with a chef beside you.": "من الفكرة حتى أول خدمة، وشيف إلى جانبك.", "Opening a restaurant": "افتتاح مطعم", "Every ticket, costed before it's cooked.": "كل طلبية محسوبة الكلفة قبل أن تُطبخ.", "We cost every recipe to the gram, so you know the price of each plate.": "نحسب كل وصفة بالغرام، فتعرف كلفة كل طبق.", "You pay for the whole fish. We cost the fillet.": "تدفع ثمن السمكة كاملة، ونحن نحسب كلفة الفيليه.", "Yield tests turn what you buy into what you actually serve.": "اختبارات المردود تحوّل ما تشتريه إلى ما تقدّمه فعلاً.", "Your bestseller might be your worst earner.": "الطبق الأكثر مبيعاً قد يكون الأقل ربحاً.", "We rank every dish by sales and profit, then fix the menu.": "نرتّب كل طبق حسب مبيعه وربحه، ثم نعدّل المنيو.", "Same plate, every shift, whoever's on the line.": "الطبق نفسه في كل شفت، مهما كان الطاهي.", "Standard recipes with grams, steps and photos for your whole brigade.": "وصفات موحّدة بالغرامات والخطوات والصور لكل فريق المطبخ.", "Costed before the doors open.": "كل شيء محسوب قبل أن تفتح الأبواب.", "Menu, costing and suppliers ready before your first service.": "المنيو والتكاليف والموردون جاهزون قبل أول خدمة.", "Sea bream, beurre blanc": "سمك دنيس، صوص بور بلان", "Cost": "الكلفة", "Price": "السعر", "Whole fish": "السمكة كاملة", "Fillet": "الفيليه", "Star": "نجم", "Promote": "روّج له", "Fix the price": "عدّل السعر", "Drop": "احذفه", "Portion 180 g": "الحصة 180 غ", "Butter 40 g": "زبدة 40 غ", "Shallot 15 g": "شالوت 15 غ", "Method": "الطريقة", "Step 1 · Score the skin": "الخطوة 1 · شقّ الجلد", "Step 2 · Sear 3 minutes": "الخطوة 2 · تحمير 3 دقائق", "Menu": "المنيو", "Costing": "التكاليف", "Suppliers": "الموردون", "Opening night": "ليلة الافتتاح", "WhatsApp": "واتساب", "Mise en place": "ميز أون بلاس", "QL Hospitality Group · Service 19:00": "QL Hospitality Group · الخدمة 19:00", "Chef: you": "الشيف: أنت", "Yield tests": "اختبارات المردود", "Every recipe costed to the gram": "كل وصفة محسوبة بالغرام", "Whole fish in, true fillet cost out": "تدخل السمكة كاملة، وتخرج كلفة الفيليه الحقيقية", "Keep the stars, fix the rest": "احتفظ بالنجوم، وأصلح الباقي", "Grams, steps and photos for the brigade": "غرامات وخطوات وصور لفريق المطبخ", "Counts and stock value, without the clipboard": "الجرد وقيمة المخزون، بلا أوراق", "Menu, costing and suppliers before day one": "المنيو والتكاليف والموردون قبل اليوم الأول", "Explore →": "استكشف ←", "All set, chef.": "كل شي جاهز يا شيف.", "Planning overview": "نظرة على التخطيط", "About us": "من نحن", "Cost a plate": "احسب كلفة طبق", "Test your yield": "اختبر المردود", "Rate your menu": "قيّم المنيو", "Plan an opening": "خطّط لافتتاح", "Free tool": "أداة مجانية", "See what one plate costs you and what it earns.": "اعرف كم يكلّفك الطبق وكم يربحك.", "← Back to home": "→ العودة للرئيسية", "Currency": "العملة", "Ingredient cost of one plate": "كلفة مكوّنات الطبق الواحد", "Menu price (before tax)": "سعر المنيو (قبل الضريبة)", "Your target food cost": "نسبة الكلفة المستهدفة", "Example values. Change them to your own.": "أرقام للتوضيح، غيّرها بأرقامك.", "Find the real cost of what you actually serve.": "اعرف الكلفة الحقيقية لما تقدّمه فعلاً.", "Purchase price per kg": "سعر الشراء للكيلو", "Weight as bought": "الوزن عند الشراء", "Usable weight after trimming": "الوزن الصافي بعد التنظيف", "Find your stars, and the dishes that cost you money.": "اكتشف أطباقك النجوم، والأطباق التي تخسّرك.", "Dish": "الطبق", "Sold": "المبيع", "+ Add a dish": "+ أضف طبقاً", "Remove": "احذف", "Method: menu engineering by Kasavana and Smith. A dish is popular when it sells at least 70% of an equal share; it earns well when its margin is at or above the menu's average margin.": "الطريقة: هندسة المنيو حسب Kasavana وSmith. الطبق مطلوب إذا باع 70% على الأقل من الحصة المتساوية، ومربح إذا كان هامشه بمستوى متوسط هامش المنيو أو أعلى.", "Everything to tick before the doors open.": "كل ما يجب إنجازه قبل فتح الأبواب.", "Enter a cost of 0 or more and a menu price above 0.": "أدخل كلفة 0 أو أكثر وسعر منيو أكبر من 0.", "price for your target": "السعر حسب نسبتك المستهدفة", "This plate sells for less than it costs.": "هذا الطبق يُباع بأقل من كلفته.", "Enter a price, and weights above 0.": "أدخل السعر، وأوزاناً أكبر من 0.", "Usable weight can't be more than the weight you bought.": "الوزن الصافي لا يمكن أن يكون أكبر من الوزن المشترى.", "yield": "المردود", "real cost per usable kg": "الكلفة الحقيقية للكيلو الصافي", "paid for trim": "دفعته ثمن هدر", "Enter at least 2 dishes with units sold, a price above 0 and a cost.": "أدخل طبقين على الأقل مع المبيع وسعر أكبر من 0 والكلفة.", "Enter how many of each dish you sold.": "أدخل كم بعت من كل طبق.", "Plowhorse": "حصان العمل", "Puzzle": "لغز", "Dog": "ضعيف", "Popular and earns well. Keep it, protect it.": "مطلوب ومربح. حافظ عليه.", "Popular, low margin. Fix the price or the portion.": "مطلوب لكن هامشه ضعيف. عدّل السعر أو الحصة.", "Earns well, sells little. Promote it.": "مربح لكن مبيعه قليل. روّج له.", "Sells little and earns little. Rework or drop it.": "مبيعه وربحه قليلان. أعد صياغته أو احذفه.", "Average margin": "متوسط الهامش", "Popular from": "مطلوب من", "sold": "مبيع", "12 weeks before": "قبل 12 أسبوعاً", "4 weeks before": "قبل 4 أسابيع", "1 week before": "قبل أسبوع", "Day one": "اليوم الأول", "Concept and menu draft": "الفكرة ومسودة المنيو", "Every dish costed": "كل طبق محسوب الكلفة", "Suppliers chosen and priced": "اختيار الموردين وتسعيرهم", "Kitchen layout and equipment": "تصميم المطبخ والمعدات", "Recipe books with plating photos": "كتب الوصفات مع صور التقديم", "Team hired and trained": "توظيف الفريق وتدريبه", "Opening stock ordered": "طلب مخزون الافتتاح", "Tasting and soft opening": "التذوّق والافتتاح التجريبي", "Final menu prices": "أسعار المنيو النهائية", "Prep lists for every station": "قوائم التحضير لكل محطة", "All set. Ready for service.": "كل شي جاهز. جاهز للخدمة.", "of": "من", "done": "منجزة", "Sea bream": "سمك دنيس", "Burger": "برغر", "Risotto": "ريزوتو", "Salad": "سلطة"};
 const H1={en:'Know your margin <em>before the plate hits the pass.</em>',ar:'اعرف ربح كل طبق <em>قبل أن يخرج من المطبخ.</em>'};
 const TITLE={en:document.title,ar:'QL Hospitality Group'};
 const orig=new Map();
@@ -566,6 +676,7 @@ const setLang=l=>{
  h.innerHTML=H1[l];k=0;split(h);
  const b=$('#lang');b.textContent=l==='ar'?'English':'عربي';b.lang=l==='ar'?'en':'ar';
  document.title=TITLE[l];
+ if(typeof drawRows==='function'){readRows();drawRows();drawOpen();calcAll()}
  try{localStorage.setItem('ql-lang',l)}catch(e){}
 };
 let lang='en';try{lang=localStorage.getItem('ql-lang')||'en'}catch(e){}
@@ -652,11 +763,58 @@ document.querySelectorAll('a[data-t]').forEach(a=>a.addEventListener('click',()=
 document.querySelectorAll('.mrow').forEach((r,i)=>r.style.setProperty('--d',i));
 if(reduce)$('#mep').classList.add('in');
 
+/* free tools */
+const TOOLS=['cost-a-plate','yield-test','menu-rating','opening-plan'];
+const tr=t=>document.documentElement.lang==='ar'&&AR[t]?AR[t]:t;
+const num=id=>{const v=$('#'+id).value.trim();return v===''?NaN:Number(v)};
+const f2=n=>n.toLocaleString('en',{minimumFractionDigits:2,maximumFractionDigits:2});
+const f1=n=>n.toLocaleString('en',{minimumFractionDigits:1,maximumFractionDigits:1});
+let CUR='QAR';
+const card=(v,l,c='')=>`<div class="rc ${c}"><b>${v}</b><span>${tr(l)}</span></div>`;
+const msg=(t,err)=>`<p class="rmsg${err?' err':''}">${tr(t)}</p>`;
+const calcCost=()=>{const c=num('c-cost'),p=num('c-price'),t=num('c-target');const out=$('#r-cost');
+ if(!(c>=0)||!(p>0)){out.innerHTML=msg('Enter a cost of 0 or more and a menu price above 0.',1);return}
+ const fc=c/p*100,gp=p-c;let h=card(f1(fc)+'%','food cost',fc<=(t>0?t:30)?'good':'warn')+card(f2(gp)+' '+CUR,'profit per plate',gp>=0?'':'warn');
+ h+=(t>0&&t<100)?card(f2(c/(t/100))+' '+CUR,'price for your target'):card('—','price for your target');
+ if(gp<0)h+=msg('This plate sells for less than it costs.',1);
+ out.innerHTML=h};
+const calcYield=()=>{const pr=num('y-price'),g=num('y-gross'),n=num('y-net');const out=$('#r-yield');
+ if(!(pr>=0)||!(g>0)||!(n>0)){out.innerHTML=msg('Enter a price, and weights above 0.',1);return}
+ if(n>g){out.innerHTML=msg("Usable weight can't be more than the weight you bought.",1);return}
+ const y=n/g*100,real=pr/(n/g),waste=pr*g/1000-pr*n/1000;
+ out.innerHTML=card(f1(y)+'%','yield')+card(f2(real)+' '+CUR,'real cost per usable kg','warn')+card(f2(waste)+' '+CUR,'paid for trim')};
+const dishes=[['Sea bream',120,85,26],['Burger',200,55,22],['Risotto',40,70,18],['Salad',30,40,16]];
+const drawRows=()=>{$('#mrows').innerHTML=dishes.map((d,i)=>`<div class="mrow2" data-i="${i}"><input class="dn" id="md${i}" value="${d[0].replace(/"/g,'&quot;')}" aria-label="${tr('Dish')}"><input id="ms${i}" type="number" inputmode="numeric" min="0" value="${d[1]}" aria-label="${tr('Sold')}"><input id="mp${i}" type="number" inputmode="decimal" min="0" step="0.01" value="${d[2]}" aria-label="${tr('Price')}"><input id="mc${i}" type="number" inputmode="decimal" min="0" step="0.01" value="${d[3]}" aria-label="${tr('Cost')}"><button type="button" class="del" aria-label="${tr('Remove')}">×</button></div>`).join('')};
+const readRows=()=>dishes.forEach((d,i)=>{d[0]=$('#md'+i).value;d[1]=Number($('#ms'+i).value);d[2]=Number($('#mp'+i).value);d[3]=Number($('#mc'+i).value)});
+const CAT={star:['Star','Popular and earns well. Keep it, protect it.'],horse:['Plowhorse','Popular, low margin. Fix the price or the portion.'],puzzle:['Puzzle','Earns well, sells little. Promote it.'],dog:['Dog','Sells little and earns little. Rework or drop it.']};
+const calcMenu=()=>{readRows();const out=$('#r-menu');const ok=dishes.filter(d=>d[0].trim()&&d[1]>=0&&d[2]>0&&d[3]>=0);
+ if(ok.length<2){out.innerHTML=msg('Enter at least 2 dishes with units sold, a price above 0 and a cost.',1);return}
+ const tot=ok.reduce((a,d)=>a+d[1],0);if(!(tot>0)){out.innerHTML=msg('Enter how many of each dish you sold.',1);return}
+ const thr=tot*(1/ok.length)*0.7,avg=ok.reduce((a,d)=>a+(d[2]-d[3])*d[1],0)/tot;
+ out.innerHTML=`<div class="mtable">${ok.map(d=>{const pop=d[1]>=thr,hi=(d[2]-d[3])>=avg;const k=pop?(hi?'star':'horse'):(hi?'puzzle':'dog');const t=document.createElement('b');t.textContent=d[0];return `<div class="mline">${t.outerHTML}<span class="badge ${k}">${tr(CAT[k][0])}</span><small>${tr(CAT[k][1])} · ${tr('margin')} ${f2(d[2]-d[3])} ${CUR}</small></div>`}).join('')}</div>`+msg(tr('Average margin')+': '+f2(avg)+' '+CUR+' · '+tr('Popular from')+' '+Math.ceil(thr)+' '+tr('sold'))};
+const OPEN=[['12 weeks before',['Concept and menu draft','Every dish costed','Suppliers chosen and priced']],['4 weeks before',['Kitchen layout and equipment','Recipe books with plating photos','Team hired and trained']],['1 week before',['Opening stock ordered','Tasting and soft opening','Final menu prices']],['Day one',['Prep lists for every station']]];
+let ticks=[];
+const drawOpen=()=>{let k=0;$('#olist').innerHTML=OPEN.map(([g,items])=>`<div class="og"><h3>${tr(g)}</h3>${items.map(it=>{const i=k++;return `<label class="oi"><input type="checkbox" id="op${i}" ${ticks[i]?'checked':''}><span>${tr(it)}</span></label>`}).join('')}</div>`).join('');calcOpen()};
+const calcOpen=()=>{const all=[...document.querySelectorAll('#olist input')];ticks=all.map(x=>x.checked);const d=ticks.filter(Boolean).length;$('#r-open').innerHTML=`<div class="prog2"><i style="width:${all.length?d/all.length*100:0}%"></i></div>`+msg(d===all.length?'All set. Ready for service.':d+' '+tr('of')+' '+all.length+' '+tr('done'))};
+const calcAll=()=>{document.querySelectorAll('.cu').forEach(e=>e.textContent=CUR);calcCost();calcYield();calcMenu();calcOpen()};
+drawRows();drawOpen();
+document.querySelectorAll('.cur').forEach(sel=>sel.addEventListener('change',()=>{CUR=sel.value;document.querySelectorAll('.cur').forEach(o=>o.value=CUR);calcAll()}));
+['c-cost','c-price','c-target'].forEach(id=>$('#'+id).addEventListener('input',calcCost));
+['y-price','y-gross','y-net'].forEach(id=>$('#'+id).addEventListener('input',calcYield));
+$('#mrows').addEventListener('input',calcMenu);
+$('#mrows').addEventListener('click',e=>{const b=e.target.closest('.del');if(!b)return;readRows();dishes.splice(+b.parentElement.dataset.i,1);drawRows();calcMenu()});
+$('#addrow').addEventListener('click',()=>{readRows();if(dishes.length<10){dishes.push(['',0,0,0]);drawRows();calcMenu();$('#md'+(dishes.length-1)).focus()}});
+$('#olist').addEventListener('change',calcOpen);
+const route=()=>{const h=location.hash.slice(1);const t=TOOLS.includes(h)?h:null;document.body.classList.toggle('intool',!!t);document.querySelectorAll('.tool').forEach(s=>s.hidden=s.id!=='t-'+t);if(t){hdr.classList.remove('open');scrollTo(0,0);calcAll()}};
+addEventListener('hashchange',route);route();
+document.querySelectorAll('.tback').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();location.hash='';scrollTo(0,0)}));
+
 /* reveals */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 if(lang==='ar')setLang('ar');
 }
 </script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
 </body>
 </html>
