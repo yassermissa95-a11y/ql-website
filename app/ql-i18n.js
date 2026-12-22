@@ -1418,7 +1418,7 @@ const AR = {
 "Book a demo": "احجز عرضًا",
 "Solutions": "الحلول",
 "Resources": "الموارد",
-"One platform for the whole kitchen office.": "منصة واحدة لكل أعمال مكتب المطبخ.",
+"Built by chefs. Runs your whole kitchen.": "صمّمه طهاة، ويدير مطبخك كله.",
 "Dashboard, sales and P&L": "لوحة التحكم والمبيعات والأرباح والخسائر",
 "Dashboard, sales and P&amp;L": "لوحة التحكم والمبيعات والأرباح والخسائر",
 "Prep, checks and rota": "التحضير والتشييكات وجدول الموظفين",

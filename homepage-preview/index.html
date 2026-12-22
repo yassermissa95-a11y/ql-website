@@ -13,8 +13,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>QL Hospitality homepage preview</title>
-<meta name="claude:search" content="A homepage design preview for QL Costing by QL Hospitality Group, a kitchen costing platform. The page plays like one night of service: a cinematic slideshow of real kitchen photos, an order ticket that prints as you scroll and shows the cost per plate, a moving strip of kitchen photos, and a plate landing on the pass with its cost and profit. Two buttons, Subscribe and Explore our platform, open the working demo.">
+<title>QL Hospitality Group</title>
+<meta name="claude:search" content="A homepage design preview for QL Hospitality Group, a kitchen costing platform and restaurant consulting team. The page plays like one night of service: a cinematic slideshow of real kitchen photos, an order ticket that prints as you scroll and shows the cost per plate, a moving strip of kitchen photos, and a plate landing on the pass with its cost and profit. Two buttons, Subscribe and Explore our platform, open the working demo.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Manrope:wght@400;500;700&family=JetBrains+Mono:wght@500&family=Noto+Naskh+Arabic:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -58,8 +58,20 @@ nav>a:hover,.dd>a:hover{opacity:1;color:var(--brass)}
 .lang{background:none;border:1px solid var(--line);color:var(--cream);border-radius:999px;min-height:40px;padding:0 16px;font:500 15px 'IBM Plex Sans Arabic',Manrope,sans-serif;cursor:pointer;transition:border-color .2s,color .2s}
 .lang:hover{border-color:var(--brass);color:var(--brass)}.lang:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 .bar .btn{min-height:42px;padding:0 20px;font-size:15px}
-@media(max-width:1120px){nav{display:none}.lang{margin-inline-start:auto}}
-@media(max-width:540px){.bar{gap:12px}.bar .sm{display:none}.logo small{display:none}.lang{padding:0 12px}}
+.logo span{font-size:18px;white-space:nowrap}
+.menub{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:none;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.menub i{display:block;width:16px;height:1.5px;background:var(--cream);transition:transform .3s,opacity .3s}
+header.open .menub i:nth-child(1){transform:translateY(5.5px) rotate(45deg)}header.open .menub i:nth-child(2){opacity:0}header.open .menub i:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.wa.ping{animation:wap .5s ease 3}
+@keyframes wap{50%{transform:scale(1.12)}}
+@media(max-width:1120px){.lang{margin-inline-start:auto}.menub{display:flex}
+nav{position:absolute;top:76px;inset-inline:12px;flex-direction:column;gap:0;padding:10px;background:rgba(20,17,14,.97);border:1px solid var(--line);border-radius:18px;opacity:0;visibility:hidden;transform:translateY(-8px);transition:.3s;margin:0}
+nav>a{padding:14px 12px;border-radius:10px;font-size:17px;opacity:1}
+nav>a:hover{background:rgba(199,154,75,.12)}
+header.open nav{opacity:1;visibility:visible;transform:none}
+header.open{background:rgba(20,17,14,.92);backdrop-filter:blur(12px)}}
+@media(max-width:540px){.bar{gap:10px}.bar .sm{display:none}.bar .btn{display:none}.lang{padding:0 12px}.logo span{font-size:16px}}
+@media(max-width:380px){.logo span{font-size:14px}}
 
 /* hero film */
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;background:#000}
@@ -275,12 +287,11 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 <body>
 
 <header id="top"><div class="wrap bar">
-  <a class="logo" href="#top"><b>QL</b><span>QL Costing<small>by QL Hospitality Group</small></span></a>
-  <nav aria-label="Main">
-    <div class="dd"><a href="../index.html#home">Platform</a><div class="menu"><a href="../index.html#home">Overview</a><a href="../index.html#analytics">Analytics</a><a href="../index.html#tasks">Tasks</a><a href="../index.html#ordering">Ordering</a><a href="../index.html#menu-planning">Menu Planning</a><a href="../index.html#inventory">Inventory</a><a href="../index.html#accounting">Accounting</a></div></div>
-    <a href="../index.html#production">Production</a><a href="../index.html#traceability">Traceability</a><a href="../index.html#customer-stories">Customer Stories</a><a href="../index.html#blog">Blog</a>
-    <div class="dd"><a href="../index.html#about">Company</a><div class="menu"><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div></div>
+  <a class="logo" href="#top"><b>QL</b><span>QL Hospitality Group</span></a>
+  <nav aria-label="Main" id="nav">
+    <a href="#order">How it works</a><a href="#open">Opening a restaurant</a><a href="#fix">Fix your margins</a><a href="#chef" id="chef">Talk to a chef</a>
   </nav>
+  <button class="menub" id="menub" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i><i></i></button>
   <button class="lang" id="lang" type="button" lang="ar">عربي</button>
   <a class="sm" href="../index.html#login">Log in</a>
   <a class="btn fill" href="../index.html#signup">Subscribe</a>
@@ -291,7 +302,7 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
   <div id="film"></div>
   <div class="grade"></div><div class="leak"></div><div class="grain"></div>
   <div class="wrap copy">
-    <p class="kick">QL Costing · for restaurants and central kitchens</p>
+    <p class="kick">QL Hospitality Group · for restaurants and central kitchens</p>
     <h1 id="h1">Know your margin <em>before the plate hits the pass.</em></h1>
     <p class="sub">Recipes, purchases, stock and margins in one system, run the way a brigade runs a kitchen.</p>
     <div class="cta">
@@ -389,8 +400,8 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 <section class="consult" id="consulting">
   <div class="wrap">
     <div class="pair">
-      <article class="pj rv"><div class="swap"><img src="photos/brigade.jpg" alt="" loading="lazy" class="on"><img src="photos/present.jpg" alt="" loading="lazy"></div><h3>Opening a restaurant</h3><p>Menu, costing and suppliers set up before your first service.</p><a class="btn fill" href="../index.html#contact">Ask about consulting</a></article>
-      <article class="pj rv"><div class="swap"><img src="photos/sauce.jpg" alt="" loading="lazy" class="on"><img src="photos/plating.jpg" alt="" loading="lazy"></div><h3>Fixing a losing restaurant</h3><p>We find where the money leaks and close it, dish by dish.</p><a class="btn fill" href="../index.html#contact">Ask about consulting</a></article>
+      <article class="pj rv" id="open"><div class="swap"><img src="photos/brigade.jpg" alt="" loading="lazy" class="on"><img src="photos/present.jpg" alt="" loading="lazy"></div><h3>Opening a restaurant</h3><p>Menu, costing and suppliers set up before your first service.</p><a class="btn fill" href="../index.html#contact">Ask about consulting</a></article>
+      <article class="pj rv" id="fix"><div class="swap"><img src="photos/sauce.jpg" alt="" loading="lazy" class="on"><img src="photos/plating.jpg" alt="" loading="lazy"></div><h3>Fixing a losing restaurant</h3><p>We find where the money leaks and close it, dish by dish.</p><a class="btn fill" href="../index.html#contact">Ask about consulting</a></article>
     </div>
   </div>
 </section>
@@ -411,7 +422,7 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 <footer>
   <div class="wrap">
     <div class="cols">
-      <div><a class="logo" href="#top"><b>QL</b><span>QL Costing<small>by QL Hospitality Group</small></span></a><p>Costing and control for restaurants and central kitchens.</p></div>
+      <div><a class="logo" href="#top"><b>QL</b><span>QL Hospitality Group</span></a><p>Costing and control for restaurants and central kitchens.</p></div>
       <div><h4>Platform</h4><a href="../index.html#home">Overview</a><a href="../index.html#menu-planning">Menu Planning</a><a href="../index.html#inventory">Inventory</a><a href="../index.html#accounting">Accounting</a></div>
       <div><h4>Solutions</h4><a href="../index.html#production">Production</a><a href="../index.html#traceability">Traceability</a><a href="#consulting">Consulting</a></div>
       <div><h4>Resources</h4><a href="../index.html#customer-stories">Customer Stories</a><a href="../index.html#blog">Blog</a><h4 style="margin-top:20px">Company</h4><a href="../index.html#about">About</a><a href="../index.html#contact">Contact</a></div>
@@ -422,7 +433,7 @@ footer{background:#0d0b09;color:rgba(243,236,224,.75);padding:70px 0 30px;font-s
 </footer>
 
 <!-- PLACEHOLDER: replace +974 0000 0000 with the real WhatsApp number and link it (https://wa.me/974XXXXXXXX) before publishing. Not linked on purpose. -->
-<button class="wa" type="button" aria-label="WhatsApp +974 0000 0000 (placeholder number)" title="Placeholder number"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 0 0-10.4 18l-1.6 6 6.2-1.6A12 12 0 1 0 16 4z" fill="#fff"/><path d="M12.3 10.2c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.8c.2.3 2.6 4.2 6.5 5.7 3.2 1.3 3.9 1 4.6.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8l-.6-.4-2.6-1.3c-.3-.1-.6-.2-.8.2l-1.2 1.4c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7.4-.7c.1-.3 0-.5 0-.7l-1.5-3.4z" fill="#25D366"/></svg><span>WhatsApp <bdi dir="ltr">+974 0000 0000</bdi></span></button>
+<button class="wa" id="wa" type="button" aria-label="WhatsApp +974 0000 0000 (placeholder number)" title="Placeholder number"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 0 0-10.4 18l-1.6 6 6.2-1.6A12 12 0 1 0 16 4z" fill="#fff"/><path d="M12.3 10.2c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.8c.2.3 2.6 4.2 6.5 5.7 3.2 1.3 3.9 1 4.6.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8l-.6-.4-2.6-1.3c-.3-.1-.6-.2-.8.2l-1.2 1.4c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7.4-.7c.1-.3 0-.5 0-.7l-1.5-3.4z" fill="#25D366"/></svg><span>WhatsApp <bdi dir="ltr">+974 0000 0000</bdi></span></button>
 
 <script>
 {
@@ -450,9 +461,9 @@ split(h);
 
 
 /* language switch: English / Arabic */
-const AR={"by QL Hospitality Group": "من QL Hospitality Group", "Platform": "المنصة", "Overview": "نظرة عامة", "Analytics": "التحليلات", "Tasks": "المهام", "Ordering": "الطلبيات", "Menu Planning": "تخطيط المنيو", "Inventory": "المخزون", "Accounting": "المحاسبة", "Production": "الإنتاج", "Traceability": "التتبّع", "Customer Stories": "قصص العملاء", "Blog": "المدوّنة", "Company": "الشركة", "About": "من نحن", "Contact": "تواصل معنا", "Log in": "تسجيل الدخول", "Subscribe": "اشترك", "QL Costing · for restaurants and central kitchens": "QL Costing · لتكاليف المطاعم والمطابخ المركزية", "Recipes, purchases, stock and margins in one system, run the way a brigade runs a kitchen.": "الوصفات والمشتريات والمخزون والأرباح في نظام واحد، منظّم كما يُدار المطبخ المحترف.", "Explore our platform": "استكشف المنصة", "→": "←", "Service": "الخدمة", "The order": "الطلب", "Every ticket,": "كل طلبية", "costed": "محسوبة الكلفة", "before it's cooked.": "قبل أن تُطبخ.", "The moment an order lands, QL knows what each plate costs you and what it earns.": "لحظة وصول الطلب، يعرف QL كم يكلّفك كل طبق وكم يربحك.", "TABLE 12": "طاولة 12", "2 COVERS · 20:14": "شخصان · 20:14", "2 × Sea bream, beurre blanc": "2 × سمك دنيس، صوص بور بلان", "1 × Lamb rack, jus": "1 × ريش غنم مع الجو", "1 × Tarte tatin": "1 × تارت تاتان", "Cost per plate": "كلفة الطبق", "Food cost": "نسبة الكلفة", "Margin": "هامش الربح", "Ticket margin": "ربح الطلبية", "COSTED": "محسوبة", "Sample ticket": "طلبية للتوضيح", "The kitchen": "المطبخ", "Every station": "كل محطة", "on one system.": "على نظام واحد.", "cost per plate": "كلفة الطبق", "food cost": "نسبة الكلفة", "profit per plate": "ربح الطبق", "margin": "هامش الربح", "QL works this out for every dish on your menu.": "يحسب QL هذا لكل طبق في المنيو.", "Sample figures for a dish sold at $18.50": "أرقام للتوضيح لطبق سعره ‎$18.50", "One supplier price changes once, and every recipe, margin and menu price follows.": "يتغيّر سعر المورّد مرة واحدة، فتتحدّث كل وصفة وكل هامش ربح وكل سعر في المنيو تلقائياً.", "Menu planning and recipe books": "تخطيط المنيو وكتب الوصفات", "Ordering and inventory": "الطلبيات والمخزون", "Analytics and P&L": "التحليلات والأرباح والخسائر", "Open Platform →": "افتح المنصة ←", "Central kitchen production, scaled from the recipe.": "إنتاج المطبخ المركزي، محسوب من الوصفة مباشرة.", "Batch recipes": "وصفات الدفعات", "Prep lists by station": "قوائم التحضير لكل محطة", "Cooling records": "سجلات التبريد", "Open Production →": "افتح الإنتاج ←", "Follow every item from invoice to plate.": "تابع كل مكوّن من الفاتورة حتى الطبق.", "Linked to the invoice": "مرتبط بالفاتورة", "Food safety on record": "سلامة الغذاء موثّقة", "A log of every change": "سجلّ لكل تعديل", "Open Traceability →": "افتح التتبّع ←", "Opening a restaurant": "افتتاح مطعم", "Menu, costing and suppliers set up before your first service.": "المنيو والتكاليف والموردون جاهزون قبل أول خدمة.", "Ask about consulting": "اسأل عن الاستشارات", "Fixing a losing restaurant": "إنقاذ مطعم خاسر", "We find where the money leaks and close it, dish by dish.": "نجد أين يتسرّب المال ونوقفه، طبقاً بعد طبق.", "Ready for": "جاهز", "service?": "للخدمة؟", "Start with the platform, or walk through it first.": "اشترك الآن، أو جرّب المنصة أولاً.", "Solutions": "الحلول", "Consulting": "الاستشارات", "Resources": "المصادر", "Account": "الحساب", "© 2026 QL Hospitality Group. All rights reserved.": "© 2026 QL Hospitality Group. جميع الحقوق محفوظة.", "Photos from Unsplash · Doha, Qatar": "الصور من Unsplash · الدوحة، قطر", "Why QL": "لماذا QL", "Built by chefs.": "صمّمه طهاة،", "Runs your whole kitchen.": "ويدير مطبخك كله.", "Recipes, menus, ordering and stock in one place.": "الوصفات والمنيو والطلبيات والمخزون في مكان واحد.", "Costing and control for restaurants and central kitchens.": "إدارة التكاليف والتحكم للمطاعم والمطابخ المركزية."};
+const AR={"Platform": "المنصة", "Overview": "نظرة عامة", "Analytics": "التحليلات", "Tasks": "المهام", "Ordering": "الطلبيات", "Menu Planning": "تخطيط المنيو", "Inventory": "المخزون", "Accounting": "المحاسبة", "Production": "الإنتاج", "Traceability": "التتبّع", "Customer Stories": "قصص العملاء", "Blog": "المدوّنة", "Company": "الشركة", "About": "من نحن", "Contact": "تواصل معنا", "Log in": "تسجيل الدخول", "Subscribe": "اشترك", "Recipes, purchases, stock and margins in one system, run the way a brigade runs a kitchen.": "الوصفات والمشتريات والمخزون والأرباح في نظام واحد، منظّم كما يُدار المطبخ المحترف.", "Explore our platform": "استكشف المنصة", "→": "←", "Service": "الخدمة", "The order": "الطلب", "Every ticket,": "كل طلبية", "costed": "محسوبة الكلفة", "before it's cooked.": "قبل أن تُطبخ.", "The moment an order lands, QL knows what each plate costs you and what it earns.": "لحظة وصول الطلب، يعرف QL كم يكلّفك كل طبق وكم يربحك.", "TABLE 12": "طاولة 12", "2 COVERS · 20:14": "شخصان · 20:14", "2 × Sea bream, beurre blanc": "2 × سمك دنيس، صوص بور بلان", "1 × Lamb rack, jus": "1 × ريش غنم مع الجو", "1 × Tarte tatin": "1 × تارت تاتان", "Cost per plate": "كلفة الطبق", "Food cost": "نسبة الكلفة", "Margin": "هامش الربح", "Ticket margin": "ربح الطلبية", "COSTED": "محسوبة", "Sample ticket": "طلبية للتوضيح", "The kitchen": "المطبخ", "Every station": "كل محطة", "on one system.": "على نظام واحد.", "cost per plate": "كلفة الطبق", "food cost": "نسبة الكلفة", "profit per plate": "ربح الطبق", "margin": "هامش الربح", "QL works this out for every dish on your menu.": "يحسب QL هذا لكل طبق في المنيو.", "Sample figures for a dish sold at $18.50": "أرقام للتوضيح لطبق سعره ‎$18.50", "One supplier price changes once, and every recipe, margin and menu price follows.": "يتغيّر سعر المورّد مرة واحدة، فتتحدّث كل وصفة وكل هامش ربح وكل سعر في المنيو تلقائياً.", "Menu planning and recipe books": "تخطيط المنيو وكتب الوصفات", "Ordering and inventory": "الطلبيات والمخزون", "Analytics and P&L": "التحليلات والأرباح والخسائر", "Open Platform →": "افتح المنصة ←", "Central kitchen production, scaled from the recipe.": "إنتاج المطبخ المركزي، محسوب من الوصفة مباشرة.", "Batch recipes": "وصفات الدفعات", "Prep lists by station": "قوائم التحضير لكل محطة", "Cooling records": "سجلات التبريد", "Open Production →": "افتح الإنتاج ←", "Follow every item from invoice to plate.": "تابع كل مكوّن من الفاتورة حتى الطبق.", "Linked to the invoice": "مرتبط بالفاتورة", "Food safety on record": "سلامة الغذاء موثّقة", "A log of every change": "سجلّ لكل تعديل", "Open Traceability →": "افتح التتبّع ←", "Opening a restaurant": "افتتاح مطعم", "Menu, costing and suppliers set up before your first service.": "المنيو والتكاليف والموردون جاهزون قبل أول خدمة.", "Ask about consulting": "اسأل عن الاستشارات", "Fixing a losing restaurant": "إنقاذ مطعم خاسر", "We find where the money leaks and close it, dish by dish.": "نجد أين يتسرّب المال ونوقفه، طبقاً بعد طبق.", "Ready for": "جاهز", "service?": "للخدمة؟", "Start with the platform, or walk through it first.": "اشترك الآن، أو جرّب المنصة أولاً.", "Solutions": "الحلول", "Consulting": "الاستشارات", "Resources": "المصادر", "Account": "الحساب", "© 2026 QL Hospitality Group. All rights reserved.": "© 2026 QL Hospitality Group. جميع الحقوق محفوظة.", "Photos from Unsplash · Doha, Qatar": "الصور من Unsplash · الدوحة، قطر", "Why QL": "لماذا QL", "Built by chefs.": "صمّمه طهاة،", "Runs your whole kitchen.": "ويدير مطبخك كله.", "Recipes, menus, ordering and stock in one place.": "الوصفات والمنيو والطلبيات والمخزون في مكان واحد.", "Costing and control for restaurants and central kitchens.": "إدارة التكاليف والتحكم للمطاعم والمطابخ المركزية.", "QL Hospitality Group · for restaurants and central kitchens": "QL Hospitality Group · للمطاعم والمطابخ المركزية", "How it works": "كيف يعمل", "Fix your margins": "حسّن أرباحك", "Talk to a chef": "تكلّم مع شيف"};
 const H1={en:'Know your margin <em>before the plate hits the pass.</em>',ar:'اعرف ربح كل طبق <em>قبل أن يخرج من المطبخ.</em>'};
-const TITLE={en:document.title,ar:'QL Costing · الصفحة الرئيسية'};
+const TITLE={en:document.title,ar:'QL Hospitality Group'};
 const orig=new Map();
 const setLang=l=>{
  const root=document.documentElement;root.lang=l;root.dir=l==='ar'?'rtl':'ltr';
@@ -467,6 +478,12 @@ let lang='en';try{lang=localStorage.getItem('ql-lang')||'en'}catch(e){}
 if(location.hash==='#ar')lang='ar';
 $('#lang').addEventListener('click',()=>setLang(document.documentElement.lang==='ar'?'en':'ar'));
 if(lang==='ar')setLang('ar');
+
+/* menu */
+const hdr=$('header'),mb=$('#menub');
+mb.addEventListener('click',()=>{const o=hdr.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>{hdr.classList.remove('open');mb.setAttribute('aria-expanded','false')}));
+$('#chef').addEventListener('click',e=>{e.preventDefault();const w=$('#wa');w.classList.add('show');w.classList.remove('ping');void w.offsetWidth;w.classList.add('ping');w.focus()});
 
 /* service clock */
 let mins=19*60+42,sec=0;
