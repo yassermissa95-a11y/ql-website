@@ -4,9 +4,15 @@
 'use strict';
 const AR = {
 /* ---------- website ---------- */
-"QL Hospitality Group": "QL للتكاليف",
+"QL Hospitality Group": "QL Hospitality Group",
 "by QL Hospitality Group": "من مجموعة QL للضيافة",
 "Main": "الرئيسية",
+"Openings": "الافتتاح",
+"New recipes": "وصفات جديدة",
+"About us": "من نحن",
+"Explore our platform": "استكشف المنصة",
+"Planning overview": "نظرة على التخطيط",
+"Costing and control for restaurants and central kitchens.": "إدارة التكاليف والتحكم للمطاعم والمطابخ المركزية.",
 "About Us": "من نحن",
 "Modules": "الأقسام",
 "Recipe Books": "كتب الوصفات",

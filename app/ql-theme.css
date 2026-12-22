@@ -33,3 +33,20 @@ body{background:var(--bg)}
 @keyframes qltick{from{transform:scale(2.2);opacity:0}to{transform:none;opacity:1}}
 @media(max-width:860px){.auth:not([hidden]){grid-template-columns:minmax(0,1fr)!important}.auth .art{min-height:36svh}.auth .form{min-height:auto;padding-bottom:60px}}
 @media(prefers-reduced-motion:reduce){.auth .art::before,.auth .form>div,.auth label.qlf::after{animation:none!important}}
+
+/* QL shared header */
+.nav .qllogo img{display:block;height:40px;width:auto}
+.nav .qllogo:hover img{animation:qltk .8s cubic-bezier(.3,1.4,.5,1)}
+@keyframes qltk{25%{transform:translateY(-4px) rotate(-2deg)}55%{transform:translateY(1px) rotate(1deg)}100%{transform:none}}
+.nav .links a{text-decoration:none}
+footer.site .qlfoot{grid-template-columns:minmax(0,1.4fr) repeat(4,minmax(0,1fr))}
+footer.site .qllogo img{height:36px;width:auto;display:block}
+footer.site .qlfoot p{max-width:24em;margin:14px 0 0}
+@media(max-width:900px){footer.site .qlfoot{grid-template-columns:repeat(2,minmax(0,1fr))}footer.site .qlfoot>div:first-child{grid-column:1/-1}}
+@media(max-width:540px){.nav .qllogo img{height:34px}}
+.qlwa{position:fixed;z-index:60;inset-inline-end:20px;bottom:20px;display:flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 12px;border-radius:999px;background:#1f8f4e;color:#fff;font:700 15px Manrope,'IBM Plex Sans Arabic',sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.3);text-decoration:none}
+.qlwa svg{width:30px;height:30px}
+.qlwa::after{content:"";position:absolute;inset:0;border-radius:inherit;animation:qlring 2.6s ease-out infinite}
+@keyframes qlring{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%,100%{box-shadow:0 0 0 16px rgba(37,211,102,0)}}
+@media(max-width:540px){.qlwa span{display:none}.qlwa{padding:0 11px}}
+@media(prefers-reduced-motion:reduce){.qlwa::after,.nav .qllogo:hover img{animation:none}}
