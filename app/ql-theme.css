@@ -82,3 +82,8 @@ footer.site{background-image:radial-gradient(60% 120% at 50% 120%,rgba(255,180,9
 body.paused .ni .mv,body.paused .ni .st{animation:none!important}
 @media(prefers-reduced-motion:reduce){.ni .mv,.ni .st{animation:none!important}}
 @media(min-width:1121px) and (max-width:1279px){header nav>a,.nav .links>a{display:inline-flex;flex-direction:column;align-items:center;gap:3px;line-height:1.1}header nav>a>.ni,.nav .links>a>.ni{margin:0;width:16px;height:16px}}
+
+/* footer.site icons: same five, quiet cycle while the footer.site is on screen */
+footer.site .ficons a{display:flex;align-items:center}
+footer.site .ficons .ni{width:16px;height:16px;margin-inline-end:9px;opacity:.85}
+footer.site .ficons a:hover .ni{opacity:1}

@@ -6,6 +6,9 @@
  tweezers.jpg  Alfonso Betancourt  https://unsplash.com/photos/chef-carefully-plating-a-gourmet-dish-with-tweezers-q4nWGwVM2Vk
  plating.jpg   redcharlie          https://unsplash.com/photos/man-cooking-t-7KEq9M0b0
  sauce.jpg     Urban Gyllström     https://unsplash.com/photos/a-plate-of-food-MaWMfm-HCqQ
+ saucing.jpg   (Pexels, supplied by Yasser) https://www.pexels.com/photo/4253312/
+ griddle.jpg   (Pexels, supplied by Yasser) https://www.pexels.com/photo/5779820/
+ chefs-pass.jpg (Pexels, supplied by Yasser) https://www.pexels.com/photo/4253300/ (oven panel and dispenser mark softened)
  brigade.jpg   Al Elmes            https://unsplash.com/photos/a-group-of-chefs-preparing-food-in-a-kitchen-RMsGLGdzyBw
  busy.jpg      Peter Muniz         https://unsplash.com/photos/a-chef-prepares-food-in-a-busy-kitchen-rtpikxSLbYQ
  parsley.jpg   (Unsplash)          https://unsplash.com/photos/a-close-up-of-a-bunch-of-green-leaves-uaVi-ieWTk8
@@ -545,9 +548,14 @@ body.intool header{background:rgba(20,17,14,.9);backdrop-filter:blur(12px);box-s
 [dir=rtl] #a-menu-engineering .ashade{background:linear-gradient(270deg,#14110e 44%,rgba(20,17,14,.15) 72%,rgba(20,17,14,.3))}
 #a-new-recipes .ahero{background:radial-gradient(ellipse at 70% 50%,#fffdf8,var(--cream) 60%);color:var(--ink);align-items:center}
 #a-new-recipes .ashade{display:none}
-#a-new-recipes .ahero>img{inset:auto;top:50%;right:5%;left:auto;width:min(44vw,600px);height:auto;aspect-ratio:1;border-radius:50%;transform:translateY(-50%);box-shadow:0 0 0 16px #fffdf8,0 0 0 17px #e6dccb,0 60px 90px -30px rgba(27,23,18,.5);animation:plate 70s linear infinite}
-@keyframes plate{to{transform:translateY(-50%) rotate(360deg)}}
-[dir=rtl] #a-new-recipes .ahero>img{right:auto;left:5%}
+#a-new-recipes .ahero>img{inset:0 0 0 auto;width:46%;height:100%;border-radius:0;box-shadow:none;object-position:78% 60%;transform-origin:70% 85%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%);mask-image:linear-gradient(90deg,transparent,#000 22%);animation:nrIn 1.6s cubic-bezier(.2,.7,.2,1) both,nrPush 26s ease-in-out 1.6s infinite alternate}
+#a-new-recipes .nrsteam{position:absolute;left:85%;bottom:16%;width:120px;height:46%;transform:translateX(-50%);pointer-events:none}
+#a-new-recipes .nrsteam i{position:absolute;bottom:0;left:calc(var(--x)*1%);width:46px;height:120px;border-radius:50%;background:radial-gradient(ellipse at 50% 70%,rgba(255,255,255,.55),transparent 65%);filter:blur(10px);opacity:0;animation:nrSteam 6s ease-in var(--d) infinite}
+@keyframes nrIn{from{clip-path:inset(0 0 0 100%);filter:brightness(1.2)}to{clip-path:inset(0);filter:none}}
+@keyframes nrPush{from{transform:scale(1)}to{transform:scale(1.08)}}
+@keyframes nrSteam{0%{transform:translateY(0) scaleX(.7);opacity:0}25%{opacity:.8}100%{transform:translateY(-170%) scaleX(1.5);opacity:0}}
+
+[dir=rtl] #a-new-recipes .ahero>img{inset:0 auto 0 0;-webkit-mask-image:linear-gradient(270deg,transparent,#000 22%);mask-image:linear-gradient(270deg,transparent,#000 22%)}#a-new-recipes .nrsteam{left:31%}
 #a-new-recipes .acap{padding-bottom:0}#a-new-recipes .acap h1{max-width:7.5em}#a-new-recipes .acap p{max-width:21em}
 #a-new-recipes .tback{color:#8a6428}
 #a-food-safety .ahero{align-items:center;text-align:center}
@@ -570,9 +578,9 @@ body.intool header{background:rgba(20,17,14,.9);backdrop-filter:blur(12px);box-s
 #a-menu-engineering .ashade{background:linear-gradient(180deg,rgba(20,17,14,.4),rgba(20,17,14,.92) 65%)!important}
 #a-menu-engineering .acap{align-self:flex-end;padding-bottom:44px}
 #a-new-recipes .ahero{height:auto;min-height:0;align-items:flex-end;padding-top:calc(100px + 66vw)}
-#a-new-recipes .ahero>img{top:96px;right:17vw;width:66vw;transform:none;animation:plate2 70s linear infinite}
-[dir=rtl] #a-new-recipes .ahero>img{left:17vw}
-@keyframes plate2{to{transform:rotate(360deg)}}
+#a-new-recipes .ahero>img{inset:76px 0 auto 0;width:100%;height:calc(66vw + 10px);-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}#a-new-recipes .nrsteam{display:none}
+[dir=rtl] #a-new-recipes .ahero>img{inset:76px 0 auto 0;-webkit-mask-image:linear-gradient(180deg,#000 75%,transparent);mask-image:linear-gradient(180deg,#000 75%,transparent)}
+
 #a-new-recipes .acap{padding-bottom:44px}}
 .pkfor{margin:0;font-size:14px;color:#4f473d;background:rgba(199,154,75,.12);border-radius:10px;padding:8px 12px}.pkfor b{color:#8a6428;margin-inline-end:4px}
 .pkc.mid .pkfor{background:rgba(199,154,75,.16);color:rgba(243,236,224,.85)}.pkc.mid .pkfor b{color:var(--brass)}
@@ -711,6 +719,11 @@ footer.bghost::before{content:"";position:absolute;left:0;right:0;top:0;height:1
 body.paused .ni .mv,body.paused .ni .st{animation:none!important}
 @media(prefers-reduced-motion:reduce){.ni .mv,.ni .st{animation:none!important}}
 @media(min-width:1121px) and (max-width:1279px){header nav>a,.nav .links>a{display:inline-flex;flex-direction:column;align-items:center;gap:3px;line-height:1.1}header nav>a>.ni,.nav .links>a>.ni{margin:0;width:16px;height:16px}}
+
+/* footer icons: same five, quiet cycle while the footer is on screen */
+footer .ficons a{display:flex;align-items:center}
+footer .ficons .ni{width:16px;height:16px;margin-inline-end:9px;opacity:.85}
+footer .ficons a:hover .ni{opacity:1}
 /* photo deck */
 .calmhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,70px);align-items:center;margin-bottom:60px}
 .calmhead .lead{margin-bottom:0}
@@ -921,7 +934,7 @@ body.paused .ni .mv,body.paused .ni .st{animation:none!important}
 <section class="consult" id="consulting">
   <div class="wrap">
     <div class="pair">
-      <article class="pj rv" id="open"><div class="swap"><img src="photos/brigade.jpg" alt="" loading="lazy" class="on"><img src="photos/present.jpg" alt="" loading="lazy"></div><h3>Opening a restaurant</h3><p>From concept to first service, with a chef beside you.</p><a class="btn fill" href="../index.html#contact">Ask about consulting</a></article>
+      <article class="pj rv" id="open"><div class="swap"><img src="photos/chefs-pass.jpg" alt="" loading="lazy" class="on"><img src="photos/present.jpg" alt="" loading="lazy"></div><h3>Opening a restaurant</h3><p>From concept to first service, with a chef beside you.</p><a class="btn fill" href="../index.html#contact">Ask about consulting</a></article>
       <article class="pj rv" id="fix"><div class="swap"><img src="photos/sauce.jpg" alt="" loading="lazy" class="on"><img src="photos/plating.jpg" alt="" loading="lazy"></div><h3>Fixing a losing restaurant</h3><p>We find where the money leaks and close it, dish by dish.</p><a class="btn fill" href="../index.html#contact">Ask about consulting</a></article>
     </div>
   </div>
@@ -963,7 +976,7 @@ body.paused .ni .mv,body.paused .ni .st{animation:none!important}
   <div class="close aend"><div class="swap bg"><img src="photos/plate1.jpg" alt="" loading="lazy" class="on"><img src="photos/present.jpg" alt="" loading="lazy"><img src="photos/plating.jpg" alt="" loading="lazy"></div><div class="wrap rv"><h2>Ready to <em>try it?</em></h2><p>Walk through the platform, or pick your service.</p><div class="cta alive"><a class="btn fill" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a><a class="btn line" href="#bundles">Subscribe</a></div></div></div>
 </section>
 <section class="art" id="a-new-recipes" hidden>
-  <div class="ahero"><img src="photos/tweezers.jpg" alt="" style="object-position:55% 60%"><div class="ashade"></div>
+  <div class="ahero"><img src="photos/saucing.jpg" alt=""><div class="nrsteam" aria-hidden="true"><i style="--x:10;--d:0s"></i><i style="--x:40;--d:-2s"></i><i style="--x:70;--d:-4s"></i></div><div class="ashade"></div>
     <div class="wrap acap"><a class="tback" href="#">← Back to home</a><br><span class="tag">New recipes</span><h1>Fresh ideas, <em>costed before they're cooked.</em></h1><p>New dishes that keep your menu current, and alternatives when a plate stops selling.</p></div></div>
   <div class="wrap agrid">
     <div class="afigw"><figure class="afig anim"><div class="trio2 big"><img src="photos/parsley.jpg" alt="" loading="lazy"><img src="photos/potatoes.jpg" alt="" loading="lazy"><img src="photos/mash.jpg" alt="" loading="lazy"></div><div class="rcard"><h4>Lamb rump, pommes purée</h4><div class="rl" style="--d:0"><span>Lamb rump</span><em>160 g</em><b>$3.20</b></div><div class="rl" style="--d:1"><span>Potatoes</span><em>150 g</em><b>$0.18</b></div><div class="rl" style="--d:2"><span>Butter</span><em>30 g</em><b>$0.27</b></div><div class="rl" style="--d:3"><span>Parsley</span><em>10 g</em><b>$0.06</b></div><div class="rl" style="--d:4"><span>Lamb jus</span><em>60 ml</em><b>$0.45</b></div><div class="rl tot" style="--d:5"><span>Cost per plate</span><em></em><b>$4.16</b></div><div class="rl" style="--d:6"><span>Menu price</span><em></em><b>$16.00</b></div><div class="rl tot" style="--d:7"><span>Food cost</span><em></em><b>26%</b></div><span class="rstamp">COSTED</span></div><figcaption>Example recipe.</figcaption></figure></div>
@@ -972,7 +985,7 @@ body.paused .ni .mv,body.paused .ni .st{animation:none!important}
   <div class="close aend"><div class="swap bg"><img src="photos/tweezers.jpg" alt="" loading="lazy" class="on"><img src="photos/pastry.jpg" alt="" loading="lazy"><img src="photos/sauce.jpg" alt="" loading="lazy"></div><div class="wrap rv"><h2>Ready to <em>try it?</em></h2><p>Walk through the platform, or pick your service.</p><div class="cta alive"><a class="btn fill" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a><a class="btn line" href="#bundles">Subscribe</a></div></div></div>
 </section>
 <section class="art" id="a-food-safety" hidden>
-  <div class="ahero"><img src="photos/safety.jpg" alt="" style="object-position:50% 35%"><div class="ashade"></div>
+  <div class="ahero"><img src="photos/griddle.jpg" alt="" style="object-position:55% 50%"><div class="ashade"></div>
     <div class="wrap acap"><a class="tback" href="#">← Back to home</a><br><span class="tag">Food safety</span><h1>Records that are right, <em>and always in order.</em></h1><p>HACCP and food safety documents your kitchen needs, so your records are complete and correct.</p></div></div>
   <div class="wrap agrid">
     <div class="afigw"><figure class="afig anim"><div class="ftitle">Today's temperature log</div><div class="sf"><div class="thermo"><i></i></div><div class="log"><div class="lr" style="--d:0"><time>06:00</time><span>Walk-in fridge</span><b data-to="3" data-post=" °C">3 °C</b><i class="okk">✓</i></div><div class="lr" style="--d:1"><time>06:05</time><span>Freezer</span><b data-to="-19" data-post=" °C">−19 °C</b><i class="okk">✓</i></div><div class="lr" style="--d:2"><time>09:30</time><span>Fish delivery</span><b data-to="2" data-post=" °C">2 °C</b><i class="okk">✓</i></div><div class="lr" style="--d:3"><time>12:00</time><span>Hot holding</span><b data-to="68" data-post=" °C">68 °C</b><i class="okk">✓</i></div><p class="sign">Checked by: chef on duty</p></div></div><figcaption>Example log.</figcaption></figure></div>
@@ -988,7 +1001,7 @@ body.paused .ni .mv,body.paused .ni .st{animation:none!important}
     <div class="asecs"><div class="asec rv"><span class="no">01</span><h2>Kitchen and equipment</h2><p>Layout, equipment lists and the information you need before you buy anything.</p></div><div class="asec rv"><span class="no">02</span><h2>Menu, costing and suppliers</h2><p>Every dish costed, and suppliers sourced and coordinated for you.</p></div><div class="asec rv"><span class="no">03</span><h2>Team and training</h2><p>Staffing plans, orientation and training, so the brigade is ready on day one.</p></div><div class="asec rv"><span class="no">04</span><h2>A system that stays</h2><p>Recipes, records, tips and routines set up so the kitchen keeps running the same way.</p></div></div>
   </div>
   <div class="sband"><div class="wrap sbin"><figure class="scene card"><div class="rscn n3" data-scene="busy"><div class="lyw"><img class="ly" src="photos/busy1.jpg" alt="" loading="lazy" style="--i:0;object-position:50% 40%"><img class="ly" src="photos/brigade.jpg" alt="" loading="lazy" style="--i:1;object-position:40% 50%"><img class="ly" src="photos/kitchen.jpg" alt="" loading="lazy" style="--i:2;object-position:50% 35%"></div><div class="fx-steam"><i></i><i></i><i></i></div><div class="fx-heat"></div><div class="vig"></div></div></figure><div class="sbt rv"><h3>Built for <em>the rush.</em></h3><p>Tickets in, plates out, and the kitchen keeps its pace.</p></div></div></div>
-  <div class="close aend"><div class="swap bg"><img src="photos/brigade.jpg" alt="" loading="lazy" class="on"><img src="photos/present.jpg" alt="" loading="lazy"><img src="photos/kitchen.jpg" alt="" loading="lazy"></div><div class="wrap rv"><h2>Ready to <em>try it?</em></h2><p>Walk through the platform, or pick your service.</p><div class="cta alive"><a class="btn fill" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a><a class="btn line" href="#bundles">Subscribe</a></div></div></div>
+  <div class="close aend"><div class="swap bg"><img src="photos/chefs-pass.jpg" alt="" loading="lazy" class="on"><img src="photos/present.jpg" alt="" loading="lazy"><img src="photos/kitchen.jpg" alt="" loading="lazy"></div><div class="wrap rv"><h2>Ready to <em>try it?</em></h2><p>Walk through the platform, or pick your service.</p><div class="cta alive"><a class="btn fill" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a><a class="btn line" href="#bundles">Subscribe</a></div></div></div>
 </section>
 <section class="art bund" id="a-bundles" hidden>
   <div class="ahero short"><img src="photos/present.jpg" alt="" style="object-position:62% 30%"><div class="ashade"></div>
@@ -1003,7 +1016,7 @@ body.paused .ni .mv,body.paused .ni .st{animation:none!important}
   <div class="wrap">
     <div class="cols">
       <div><a class="logo" href="#top" aria-label="QL Hospitality Group"><img class="qlmark" src="photos/ql-logo-still.svg" alt="QL Hospitality Group" width="192" height="46"></a><p>Costing and control for restaurants and central kitchens.</p></div>
-      <div><h4>What we do</h4><a href="#food-cost">Food cost</a><a href="#menu-engineering">Menu engineering</a><a href="#new-recipes">New recipes</a><a href="#food-safety">Food safety</a><a href="#openings">Openings</a></div>
+      <div class="ficons"><h4>What we do</h4><a href="#food-cost"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-i="scale"><path d="M4 6.5h16"/><path d="M12 6.5v2"/><rect x="5" y="8.5" width="14" height="11.5" rx="2.5"/><circle cx="12" cy="14.3" r="3.4"/><path class="mv" d="M12 14.3l1.9-2.4"/></svg>Food cost</a><a href="#menu-engineering"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-i="menu"><path d="M12 6.2C9.8 5 7 4.7 4 5.2v13.6c3-.5 5.8-.2 8 1"/><path d="M6.5 9h3M6.5 12h3M6.5 15h2"/><g class="mv"><path d="M12 6.2c2.2-1.2 5-1.5 8-1v13.6c-3-.5-5.8-.2-8 1z"/><path d="M14.5 9h3M14.5 12h3"/></g></svg>Menu engineering</a><a href="#new-recipes"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-i="pot"><path class="st" d="M9.5 6.5c-.9-1 .9-2 0-3.2M14.5 6.5c-.9-1 .9-2 0-3.2"/><path d="M5 12h14v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M3 13h2M19 13h2"/><g class="mv"><path d="M4.5 10h15"/><path d="M11 8.4h2"/></g></svg>New recipes</a><a href="#food-safety"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-i="thermo"><path d="M10 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z"/><path d="M16.5 6.5H18M16.5 9.5H18M16.5 12.5H18"/><circle cx="12" cy="16.8" r="1.6" fill="#c79a4b" stroke="none"/><path class="mv" d="M12 15.5V8" stroke="#c79a4b"/></svg>Food safety</a><a href="#openings"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-i="key"><g class="mv"><circle cx="7" cy="12" r="3.4"/><circle cx="7" cy="12" r=".9"/><path d="M10.4 12H20.5"/><path d="M18 12v3M15.3 12v2.2"/></g></svg>Openings</a></div>
       <div><h4>Solutions</h4><a href="../index.html#home">Planning overview</a><a href="../index.html#inventory">Inventory</a></div>
       <div><h4>Company</h4><a href="../index.html#about">About us</a><a href="../index.html#contact">Contact</a></div>
       <div><h4>Account</h4><a href="../index.html#login">Log in</a><a href="../index.html#app-demo">Explore our platform</a></div>
@@ -1175,6 +1188,8 @@ document.querySelectorAll('.ahero[data-video]').forEach(h=>{if(reduce)return;con
 document.querySelectorAll('.rscn[data-video]').forEach(sc=>{const src=sc.dataset.video;if(!src||reduce)return;const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.poster=sc.querySelector('.ly').getAttribute('src');v.src=src;v.className='vclip';v.style.objectPosition=sc.querySelector('.ly').style.objectPosition;sc.querySelector('.lyw').after(v);new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!window.qlPaused)(v.play()||{catch(){}}).catch(()=>{});else v.pause()}),{threshold:.2}).observe(sc)});
 /* header icons: one quiet move at a time, passing along the bar */
 (()=>{const ic=[...document.querySelectorAll('header .ni,.nav .ni')];if(!ic.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let k=0;setInterval(()=>{if(window.qlPaused||document.hidden)return;const el=ic[k%ic.length];k++;el.classList.remove('go');void el.getBoundingClientRect();el.classList.add('go');setTimeout(()=>el.classList.remove('go'),1500)},2600)})();
+/* footer icons cycle only while the footer is visible */
+(()=>{const ic=[...document.querySelectorAll('footer .ficons .ni')];if(!ic.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let on=false,k=0;new IntersectionObserver(es=>es.forEach(e=>on=e.isIntersecting)).observe(ic[0].closest('footer'));setInterval(()=>{if(!on||window.qlPaused||document.hidden)return;const el=ic[k%ic.length];k++;el.classList.remove('go');void el.getBoundingClientRect();el.classList.add('go');setTimeout(()=>el.classList.remove('go'),1500)},2200)})();
 /* article pages: header doors and bundles */
 const PAGES=['food-cost','menu-engineering','new-recipes','food-safety','openings','bundles'];
 let homeY=0,inArt=false,sec0=null;
