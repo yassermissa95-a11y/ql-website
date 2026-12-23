@@ -1025,7 +1025,6 @@ footer .ficons a:hover .ni{opacity:1}
   </div>
 </footer>
 
-<button class="mo" id="mo" type="button" aria-pressed="false" aria-label="Pause motion" title="Pause motion"><i></i><i></i></button>
 <!-- WHATSAPP: placeholder until the site is published. -->
 <a class="wa" id="wa" href="#" aria-label="WhatsApp (number coming soon)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4a12 12 0 0 0-10.4 18l-1.6 6 6.2-1.6A12 12 0 1 0 16 4z" fill="#fff"/><path d="M12.3 10.2c-.3-.6-.6-.6-.9-.6h-.8c-.3 0-.7.1-1 .5-.4.4-1.3 1.3-1.3 3.1s1.4 3.6 1.5 3.8c.2.3 2.6 4.2 6.5 5.7 3.2 1.3 3.9 1 4.6.9.7-.1 2.3-.9 2.6-1.8.3-.9.3-1.7.2-1.8l-.6-.4-2.6-1.3c-.3-.1-.6-.2-.8.2l-1.2 1.4c-.2.3-.4.3-.8.1-.4-.2-1.6-.6-3-1.9-1.1-1-1.9-2.2-2.1-2.6-.2-.4 0-.6.2-.8l.6-.7.4-.7c.1-.3 0-.5 0-.7l-1.5-3.4z" fill="#25D366"/></svg><span>WhatsApp</span></a>
 
@@ -1177,7 +1176,7 @@ function drift(){if(reduce||window.qlPaused)return;const PAR=[['.st img',.06],['
 /* one button pauses all motion */
 const mo=$('#mo');
 function moLabel(){const mo=document.getElementById('mo');if(!mo)return;const l=tr(window.qlPaused?'Play motion':'Pause motion');mo.setAttribute('aria-label',l);mo.title=l;mo.setAttribute('aria-pressed',String(!!window.qlPaused))}
-mo.addEventListener('click',()=>{window.qlPaused=!window.qlPaused;document.querySelectorAll('.vclip,.vclip-h').forEach(v=>window.qlPaused?v.pause():(v.play()||{catch(){}}).catch(()=>{}));document.body.classList.toggle('paused',window.qlPaused);moLabel();SC.forEach(x=>{sio.unobserve(x);sio.observe(x)})});
+mo&&mo.addEventListener('click',()=>{window.qlPaused=!window.qlPaused;document.querySelectorAll('.vclip,.vclip-h').forEach(v=>window.qlPaused?v.pause():(v.play()||{catch(){}}).catch(()=>{}));document.body.classList.toggle('paused',window.qlPaused);moLabel();SC.forEach(x=>{sio.unobserve(x);sio.observe(x)})});
 /* moving backgrounds on every section (paused when off screen) */
 const lum=c=>{const m=c.match(/\d+(\.\d+)?/g);if(!m||(m[3]!==undefined&&+m[3]===0))return null;return(.2126*m[0]+.7152*m[1]+.0722*m[2])/255};
 const bgHosts=[...document.querySelectorAll('main>section:not(.hero):not(.close),.art .agrid,.art .sband,.art .pk,.art .pknote,footer')];
