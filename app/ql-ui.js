@@ -264,7 +264,7 @@ function cardHtml(d, portions, forFile) {
   (d.c.alg.length ? `<p class="alg"><b>${T('Allergens:')}</b> ${d.c.alg.map(a => T(a)).join(', ')}</p>` : '') +
   `<h3>${T('Ingredients')}</h3><table><tbody>${(d.r.lines || []).map(l => `<tr><td>${esc(E.refName(l.r))}</td><td class="n">${q2(N(l.q) * k)} g</td></tr>`).join('')}</tbody></table>` +
   `<h3>${T('Procedure')}</h3>${steps.length ? `<ol>${steps.map(s => `<li>${esc(s.replace(/^\d+[.)]\s*/, ''))}</li>`).join('')}</ol>` : `<p>${T('No steps yet.')}</p>`}` +
-  (forFile ? `<footer>QL Costing · ${new Date().toLocaleDateString()}</footer>` : '') + `</article>`;
+  (forFile ? `<footer>QL Hospitality Group · ${new Date().toLocaleDateString()}</footer>` : '') + `</article>`;
 }
 scr('cards', 'Recipe cards', 'recipes', () => {
  const all = [...W.mains.map(r => ({p: 'mains|@' + r.id, r, t: 'Main recipe'})), ...W.subs.map(r => ({p: 'subs|@' + r.id, r, t: 'Sub recipe'}))];
@@ -1046,7 +1046,7 @@ function navHtml() {
 function shell() {
  const r = ctx.r, root = $('v-app');
  root.className = 'qs';
- root.innerHTML = `<div class="qs-shell"><aside class="qs-side" id="qsSide"><a class="logo" href="#home"><svg width="34" height="34"><use href="#mark"/></svg><span>QL Costing<small>${T('System')}</small></span></a><nav id="qsNav" aria-label="${esc(T('System menu'))}"></nav></aside>` +
+ root.innerHTML = `<div class="qs-shell"><aside class="qs-side" id="qsSide"><a class="logo" href="#home"><svg width="34" height="34"><use href="#mark"/></svg><span>QL Hospitality Group<small>${T('System')}</small></span></a><nav id="qsNav" aria-label="${esc(T('System menu'))}"></nav></aside>` +
   `<div class="qs-main"><header class="qs-top"><button type="button" class="ghost qs-menu" data-act="menu" aria-label="${esc(T('Open menu'))}">☰</button><div class="qs-brand"><b id="qsRName"></b><small id="qsOName"></small></div>` +
   `<div class="qs-ctl"><label class="qs-month"><span>${T('Month')}</span><input type="month" id="qsMonth"></label><label class="qs-cur"><span>${T('Currency')}</span><select id="qsCur"><option>USD</option><option>QAR</option></select></label><button type="button" class="ghost qs-lang" data-act="lang" id="qsLang"></button><span class="qs-who" id="qsWho"></span><button type="button" class="ghost" data-act="logout">${T('Log out')}</button></div></header>` +
   `<div class="qs-banner" id="qsBanner" hidden></div><main id="qsView" class="qs-view"></main></div></div>`;
@@ -1357,7 +1357,7 @@ async function posLoad(f) {
 }
 function cardDoc(d) {
  const port = ui.cardPort || d.serv;
- return `<!DOCTYPE html><html lang="${window.QLI18N ? QLI18N.lang() : 'en'}" dir="${window.QLI18N && QLI18N.lang() === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.r.name)}</title><style>body{font:16px/1.55 system-ui,sans-serif;color:#1b1416;max-width:760px;margin:24px auto;padding:0 18px}header{display:flex;gap:18px;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #4d1420;padding-bottom:14px}header img{width:220px;max-width:40%;border-radius:12px;object-fit:cover}small{color:#6b5f63;text-transform:uppercase;letter-spacing:.06em}h2{font-family:Georgia,serif;font-weight:400;font-size:32px;margin:4px 0}h3{color:#4d1420;margin:22px 0 8px}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #e8dfe0;padding:6px 4px}.n{text-align:end;white-space:nowrap}.alg{background:#fff1f0;padding:8px 12px;border-radius:8px}ol li{margin:6px 0}footer{margin-top:28px;color:#6b5f63;font-size:13px}</style></head><body>${cardHtml(d, port, true)}</body></html>`;
+ return `<!DOCTYPE html><html lang="${window.QLI18N ? QLI18N.lang() : 'en'}" dir="${window.QLI18N && QLI18N.lang() === 'ar' ? 'rtl' : 'ltr'}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(d.r.name)}</title><style>body{font:16px/1.55 system-ui,sans-serif;color:#1d1915;max-width:760px;margin:24px auto;padding:0 18px}header{display:flex;gap:18px;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #14110e;padding-bottom:14px}header img{width:220px;max-width:40%;border-radius:12px;object-fit:cover}small{color:#6b6257;text-transform:uppercase;letter-spacing:.06em}h2{font-family:Georgia,serif;font-weight:400;font-size:32px;margin:4px 0}h3{color:#14110e;margin:22px 0 8px}table{width:100%;border-collapse:collapse}td{border-bottom:1px solid #e6dccb;padding:6px 4px}.n{text-align:end;white-space:nowrap}.alg{background:#fff1f0;padding:8px 12px;border-radius:8px}ol li{margin:6px 0}footer{margin-top:28px;color:#6b6257;font-size:13px}</style></head><body>${cardHtml(d, port, true)}</body></html>`;
 }
 function repFile() {
  const root = $('qsReport'), title = (root && root.querySelector('h1') ? root.querySelector('h1').textContent : T(S[cur].title)) + ' · ' + E.mo + ' · ' + ctx.r.name;

@@ -1,0 +1,8 @@
+document.addEventListener('input',function(e){var l=e.target.closest&&e.target.closest('.auth label');if(l)l.classList.toggle('qlf',!!e.target.value)});
+(function qlLogoDrop(){var lg=document.querySelector('.nav .qllogo img');if(!lg)return;var base=lg.getAttribute('src').split('?')[0];lg.style.opacity='0';function show(){lg.style.opacity='1'}function go(){lg.onload=show;lg.src=base+'?play='+Date.now();setTimeout(show,1500)}if(document.visibilityState==='visible')requestAnimationFrame(go);else document.addEventListener('visibilitychange',function f(){if(document.visibilityState==='visible'){document.removeEventListener('visibilitychange',f);go()}})})();
+
+/* header icons: one quiet move at a time, passing along the bar */
+(()=>{const ic=[...document.querySelectorAll('header .ni,.nav .ni')];if(!ic.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let k=0;setInterval(()=>{if(window.qlPaused||document.hidden)return;const el=ic[k%ic.length];k++;el.classList.remove('go');void el.getBoundingClientRect();el.classList.add('go');setTimeout(()=>el.classList.remove('go'),1500)},2600)})();
+
+/* footer icons cycle only while the footer is visible */
+(()=>{const ic=[...document.querySelectorAll('footer .ficons .ni')];if(!ic.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let on=false,k=0;new IntersectionObserver(es=>es.forEach(e=>on=e.isIntersecting)).observe(ic[0].closest('footer'));setInterval(()=>{if(!on||window.qlPaused||document.hidden)return;const el=ic[k%ic.length];k++;el.classList.remove('go');void el.getBoundingClientRect();el.classList.add('go');setTimeout(()=>el.classList.remove('go'),1500)},2200)})();
