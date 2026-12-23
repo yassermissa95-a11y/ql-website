@@ -803,6 +803,8 @@ const PAGES=['home','request-demo','signup','login'];
 const SECTIONS=['platform','modules','tour','how','pos','subscribe'];
 function route(){
  let h=location.hash.slice(1)||'home';
+ /* the homepage is the page in home/; every link back to #home, or no hash at all, opens it */
+ if(!window.QL_KEEP_OLD_HOME&&(h==='home'||(!PAGES.includes(h)&&!SITE[h]&&!SECTIONS.includes(h)&&!h.startsWith('app')))){location.replace('home/'+(document.documentElement.lang==='ar'?'#ar':''));return}
  closeNav();
  if(SITE[h]){show('home');sitePage(h);scrollTo(0,0);return}
  if(SECTIONS.includes(h)){show('home');homeOn();requestAnimationFrame(()=>$(h)?.scrollIntoView({behavior:'smooth'}));return}
