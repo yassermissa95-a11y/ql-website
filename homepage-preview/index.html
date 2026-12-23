@@ -710,7 +710,7 @@ footer.bghost::before{content:"";position:absolute;left:0;right:0;top:0;height:1
 @keyframes niKey{0%,100%{transform:scaleY(1)}45%{transform:scaleY(-1)}60%{transform:scaleY(-1)}}
 body.paused .ni .mv,body.paused .ni .st{animation:none!important}
 @media(prefers-reduced-motion:reduce){.ni .mv,.ni .st{animation:none!important}}
-@media(min-width:1121px) and (max-width:1279px){header nav .ni,.nav .links .ni{display:none}}
+@media(min-width:1121px) and (max-width:1279px){header nav>a,.nav .links>a{display:inline-flex;flex-direction:column;align-items:center;gap:3px;line-height:1.1}header nav>a>.ni,.nav .links>a>.ni{margin:0;width:16px;height:16px}}
 /* photo deck */
 .calmhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,70px);align-items:center;margin-bottom:60px}
 .calmhead .lead{margin-bottom:0}
