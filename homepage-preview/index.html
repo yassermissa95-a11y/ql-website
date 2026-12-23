@@ -32,7 +32,6 @@
   oyster.mp4    (Pexels clip supplied by Yasser, 3780140; muted, crossfaded loop)
   dining-room.mp4 (Pexels clip supplied by Yasser, 13476220; cropped to the right so no window lettering shows; muted, crossfaded loop)
   pasta-toss.mp4 (Pexels clip supplied by Yasser, 18105251; muted, 8.5 s crossfaded loop)
- dish.jpg      Andreas Conrad      https://unsplash.com/photos/gourmet-appetizers-arranged-on-a-dark-background-bwubRKnKiTg
  Links marked ../index.html open Ali's QL demo (in the repo they point to ../index.html). -->
 <head>
 <meta charset="utf-8">
@@ -536,7 +535,7 @@ body.intool header{background:rgba(20,17,14,.9);backdrop-filter:blur(12px);box-s
 
 /* each article opens its own way */
 #a-menu-engineering .ahero{background:var(--night)}
-#a-menu-engineering .ahero>img{left:auto;right:0;width:56%}
+#a-menu-engineering .ahero>img,#a-menu-engineering .ahero>.ahv{left:auto;right:0;width:56%;object-position:62% 60%}
 #a-menu-engineering .ashade{background:linear-gradient(90deg,#14110e 44%,rgba(20,17,14,.15) 72%,rgba(20,17,14,.3))}
 #a-menu-engineering .ahero::after{content:"";position:absolute;inset-block:0;right:0;width:56%;background:linear-gradient(rgba(243,236,224,.4),rgba(243,236,224,.4)) center/1px 0 no-repeat,linear-gradient(rgba(243,236,224,.4),rgba(243,236,224,.4)) center/0 1px no-repeat;animation:cross 1.6s cubic-bezier(.6,0,.2,1) .4s forwards;pointer-events:none}
 @keyframes cross{to{background-size:1px 100%,100% 1px}}
@@ -687,6 +686,31 @@ footer.bghost .bgfx .b5{left:12%}footer.bghost .bgfx .b6{left:46%;animation-dela
 @keyframes fsteam{0%{transform:translateY(0) scaleX(.8);opacity:0}25%{opacity:1}100%{transform:translateY(-70%) scaleX(1.4);opacity:0}}
 footer.bghost::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#c79a4b,#ffd59a,#c79a4b,transparent);background-size:200% 100%;animation:fline 9s ease-in-out infinite alternate;opacity:.8}
 @keyframes fline{from{background-position:0 0}to{background-position:100% 0}}
+
+/* header icons */
+.ni{width:17px;height:17px;flex:none;vertical-align:-3px;margin-inline-end:7px;overflow:visible}
+.ni .mv{stroke:#c79a4b;transform-box:view-box}
+.ni[data-i=scale] .mv{transform-origin:12px 14.3px}
+.ni[data-i=menu] .mv{transform-origin:12px 12px}
+.ni[data-i=pot] .mv{transform-origin:5px 10px}
+.ni[data-i=pot] .st{opacity:.35}
+.ni[data-i=thermo] .mv{transform-origin:12px 15.5px}
+.ni[data-i=key] .mv{transform-origin:12px 12px}
+.ni.go[data-i=scale] .mv,a:hover>.ni[data-i=scale] .mv,a:focus-visible>.ni[data-i=scale] .mv{animation:niScale 1.4s ease-in-out}
+.ni.go[data-i=menu] .mv,a:hover>.ni[data-i=menu] .mv,a:focus-visible>.ni[data-i=menu] .mv{animation:niMenu 1.4s ease-in-out}
+.ni.go[data-i=pot] .mv,a:hover>.ni[data-i=pot] .mv,a:focus-visible>.ni[data-i=pot] .mv{animation:niLid 1.4s ease-in-out}
+.ni.go[data-i=pot] .st,a:hover>.ni[data-i=pot] .st,a:focus-visible>.ni[data-i=pot] .st{animation:niSteam 1.4s ease-in-out}
+.ni.go[data-i=thermo] .mv,a:hover>.ni[data-i=thermo] .mv,a:focus-visible>.ni[data-i=thermo] .mv{animation:niTemp 1.4s ease-in-out}
+.ni.go[data-i=key] .mv,a:hover>.ni[data-i=key] .mv,a:focus-visible>.ni[data-i=key] .mv{animation:niKey 1.4s ease-in-out}
+@keyframes niScale{0%{transform:rotate(0)}30%{transform:rotate(-95deg)}55%{transform:rotate(-55deg)}75%{transform:rotate(-70deg)}100%{transform:rotate(0)}}
+@keyframes niMenu{0%,100%{transform:scaleX(1)}40%,60%{transform:scaleX(.12)}}
+@keyframes niLid{0%,100%{transform:none}35%{transform:translateY(-2.2px) rotate(-8deg)}55%{transform:translateY(-1px) rotate(-3deg)}}
+@keyframes niSteam{0%,100%{opacity:.35;transform:none}45%{opacity:1;transform:translateY(-1.2px)}}
+@keyframes niTemp{0%,100%{transform:scaleY(1)}45%{transform:scaleY(.35)}70%{transform:scaleY(.55)}}
+@keyframes niKey{0%,100%{transform:scaleY(1)}45%{transform:scaleY(-1)}60%{transform:scaleY(-1)}}
+body.paused .ni .mv,body.paused .ni .st{animation:none!important}
+@media(prefers-reduced-motion:reduce){.ni .mv,.ni .st{animation:none!important}}
+@media(min-width:1121px) and (max-width:1279px){header nav .ni,.nav .links .ni{display:none}}
 /* photo deck */
 .calmhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,70px);align-items:center;margin-bottom:60px}
 .calmhead .lead{margin-bottom:0}
@@ -727,7 +751,7 @@ footer.bghost::before{content:"";position:absolute;left:0;right:0;top:0;height:1
 <header id="top"><div class="wrap bar">
   <a class="logo" href="#top" aria-label="QL Hospitality Group"><img class="qlmark" src="photos/ql-logo.svg" alt="QL Hospitality Group" width="192" height="46"></a>
   <nav aria-label="Main" id="nav">
-    <a href="#food-cost">Food cost</a><a href="#menu-engineering">Menu engineering</a><a href="#new-recipes">New recipes</a><a href="#food-safety">Food safety</a><a href="#openings">Openings</a>
+    <a href="#food-cost"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-i="scale"><path d="M4 6.5h16"/><path d="M12 6.5v2"/><rect x="5" y="8.5" width="14" height="11.5" rx="2.5"/><circle cx="12" cy="14.3" r="3.4"/><path class="mv" d="M12 14.3l1.9-2.4"/></svg>Food cost</a><a href="#menu-engineering"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-i="menu"><path d="M12 6.2C9.8 5 7 4.7 4 5.2v13.6c3-.5 5.8-.2 8 1"/><path d="M6.5 9h3M6.5 12h3M6.5 15h2"/><g class="mv"><path d="M12 6.2c2.2-1.2 5-1.5 8-1v13.6c-3-.5-5.8-.2-8 1z"/><path d="M14.5 9h3M14.5 12h3"/></g></svg>Menu engineering</a><a href="#new-recipes"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-i="pot"><path class="st" d="M9.5 6.5c-.9-1 .9-2 0-3.2M14.5 6.5c-.9-1 .9-2 0-3.2"/><path d="M5 12h14v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M3 13h2M19 13h2"/><g class="mv"><path d="M4.5 10h15"/><path d="M11 8.4h2"/></g></svg>New recipes</a><a href="#food-safety"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-i="thermo"><path d="M10 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z"/><path d="M16.5 6.5H18M16.5 9.5H18M16.5 12.5H18"/><circle cx="12" cy="16.8" r="1.6" fill="#c79a4b" stroke="none"/><path class="mv" d="M12 15.5V8" stroke="#c79a4b"/></svg>Food safety</a><a href="#openings"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-i="key"><g class="mv"><circle cx="7" cy="12" r="3.4"/><circle cx="7" cy="12" r=".9"/><path d="M10.4 12H20.5"/><path d="M18 12v3M15.3 12v2.2"/></g></svg>Openings</a>
   </nav>
   <button class="menub" id="menub" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><i></i><i></i><i></i></button>
   <button class="lang" id="lang" type="button" lang="ar">عربي</button>
@@ -929,14 +953,14 @@ footer.bghost::before{content:"";position:absolute;left:0;right:0;top:0;height:1
   <div class="close aend"><div class="swap bg"><img src="photos/fish.jpg" alt="" loading="lazy" class="on"><img src="photos/sauce.jpg" alt="" loading="lazy"><img src="photos/plating.jpg" alt="" loading="lazy"></div><div class="wrap rv"><h2>Ready to <em>try it?</em></h2><p>Walk through the platform, or pick your service.</p><div class="cta alive"><a class="btn fill" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a><a class="btn line" href="#bundles">Subscribe</a></div></div></div>
 </section>
 <section class="art" id="a-menu-engineering" hidden>
-  <div class="ahero"><img src="photos/dish.jpg" alt="" style="object-position:50% 50%"><div class="ashade"></div>
+  <div class="ahero" data-video="photos/oyster-wide.mp4"><img src="photos/oyster-wide.jpg" alt="" style="object-position:62% 60%"><div class="ashade"></div>
     <div class="wrap acap"><a class="tback" href="#">← Back to home</a><br><span class="tag">Menu engineering</span><h1>Your bestseller might be <em>your worst earner.</em></h1><p>Menu engineering reads every dish two ways: how much it sells, and how much it earns.</p></div></div>
   <div class="wrap agrid">
     <div class="afigw"><figure class="afig anim"><div class="ftitle">Your menu, in four groups</div><div class="mxw" dir="ltr"><span class="ax y">Profit</span><div class="mx2"><div class="q"><b>Puzzle</b><small>Earns, sells little</small></div><div class="q star"><b>Star</b><small>Earns and sells</small></div><div class="q"><b>Dog</b><small>Sells little, earns little</small></div><div class="q"><b>Plowhorse</b><small>Sells, earns little</small></div><i class="dot" style="--x:76%;--y:30%;--d:0"><span>Sea bream</span></i><i class="dot" style="--x:80%;--y:74%;--d:1"><span>Burger</span></i><i class="dot" style="--x:24%;--y:34%;--d:2"><span>Risotto</span></i><i class="dot" style="--x:26%;--y:78%;--d:3"><span>Salad</span></i></div><span class="ax x">Popularity</span></div><figcaption>Example dishes.</figcaption></figure></div>
     <div class="asecs"><div class="asec rv"><span class="no">01</span><h2>What it is</h2><p>A proven method that sorts your dishes by popularity and profit, so menu decisions rest on numbers, not gut feeling.</p></div><div class="asec rv"><span class="no">02</span><h2>Four groups</h2><p>Stars sell and earn. Plowhorses sell but earn little. Puzzles earn but rarely sell. Dogs do neither.</p></div><div class="asec rv"><span class="no">03</span><h2>How we classify</h2><p>We take your sales and recipe costs, place every dish in its group, and show what to keep, reprice, promote or rework.</p></div></div>
   </div>
   <div class="sband"><div class="wrap sbin"><figure class="scene card"><div class="rscn n2" data-scene="pl"><div class="lyw"><img class="ly" src="photos/pl1.jpg" alt="" loading="lazy" style="--i:0;object-position:55% 60%"><img class="ly" src="photos/pl2.jpg" alt="" loading="lazy" style="--i:1;object-position:50% 55%"></div><div class="fx-sweep"></div><div class="vig"></div></div></figure><div class="sbt rv"><h3>Your P&amp;L, <em>read line by line.</em></h3><p>Sales, costs and margins on one page, with a chef beside you.</p></div></div></div>
-  <div class="close aend"><div class="swap bg"><img src="photos/dish.jpg" alt="" loading="lazy" class="on"><img src="photos/present.jpg" alt="" loading="lazy"><img src="photos/plating.jpg" alt="" loading="lazy"></div><div class="wrap rv"><h2>Ready to <em>try it?</em></h2><p>Walk through the platform, or pick your service.</p><div class="cta alive"><a class="btn fill" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a><a class="btn line" href="#bundles">Subscribe</a></div></div></div>
+  <div class="close aend"><div class="swap bg"><img src="photos/plate1.jpg" alt="" loading="lazy" class="on"><img src="photos/present.jpg" alt="" loading="lazy"><img src="photos/plating.jpg" alt="" loading="lazy"></div><div class="wrap rv"><h2>Ready to <em>try it?</em></h2><p>Walk through the platform, or pick your service.</p><div class="cta alive"><a class="btn fill" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a><a class="btn line" href="#bundles">Subscribe</a></div></div></div>
 </section>
 <section class="art" id="a-new-recipes" hidden>
   <div class="ahero"><img src="photos/tweezers.jpg" alt="" style="object-position:55% 60%"><div class="ashade"></div>
@@ -1149,6 +1173,8 @@ const LIGHT=/\b(what|calm|consult|agrid|pk|pknote)\b/;bgHosts.forEach(h=>{const 
 /* real clips: a scene with data-video plays a muted looping clip over its photos */
 document.querySelectorAll('.ahero[data-video]').forEach(h=>{if(reduce)return;const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.poster=h.querySelector('img').getAttribute('src');v.className='ahv vclip-h';h.querySelector('img').after(v);new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!window.qlPaused){if(!v.src)v.src=h.dataset.video;(v.play()||{catch(){}}).catch(()=>{})}else v.pause()}),{threshold:.1}).observe(h)});
 document.querySelectorAll('.rscn[data-video]').forEach(sc=>{const src=sc.dataset.video;if(!src||reduce)return;const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.poster=sc.querySelector('.ly').getAttribute('src');v.src=src;v.className='vclip';v.style.objectPosition=sc.querySelector('.ly').style.objectPosition;sc.querySelector('.lyw').after(v);new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!window.qlPaused)(v.play()||{catch(){}}).catch(()=>{});else v.pause()}),{threshold:.2}).observe(sc)});
+/* header icons: one quiet move at a time, passing along the bar */
+(()=>{const ic=[...document.querySelectorAll('header .ni,.nav .ni')];if(!ic.length||matchMedia('(prefers-reduced-motion: reduce)').matches)return;let k=0;setInterval(()=>{if(window.qlPaused||document.hidden)return;const el=ic[k%ic.length];k++;el.classList.remove('go');void el.getBoundingClientRect();el.classList.add('go');setTimeout(()=>el.classList.remove('go'),1500)},2600)})();
 /* article pages: header doors and bundles */
 const PAGES=['food-cost','menu-engineering','new-recipes','food-safety','openings','bundles'];
 let homeY=0,inArt=false,sec0=null;

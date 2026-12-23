@@ -57,3 +57,28 @@ body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none
 footer.site{background-image:radial-gradient(60% 120% at 50% 120%,rgba(255,180,92,.14),transparent 70%);background-repeat:no-repeat;background-size:220% 100%;animation:qlfoot 24s ease-in-out infinite alternate}
 @keyframes qlfoot{from{background-position:0% 0}to{background-position:100% 0}}
 @media(prefers-reduced-motion:reduce){body::before,.nav,footer.site{animation:none}}
+
+/* header icons */
+.ni{width:17px;height:17px;flex:none;vertical-align:-3px;margin-inline-end:7px;overflow:visible}
+.ni .mv{stroke:#c79a4b;transform-box:view-box}
+.ni[data-i=scale] .mv{transform-origin:12px 14.3px}
+.ni[data-i=menu] .mv{transform-origin:12px 12px}
+.ni[data-i=pot] .mv{transform-origin:5px 10px}
+.ni[data-i=pot] .st{opacity:.35}
+.ni[data-i=thermo] .mv{transform-origin:12px 15.5px}
+.ni[data-i=key] .mv{transform-origin:12px 12px}
+.ni.go[data-i=scale] .mv,a:hover>.ni[data-i=scale] .mv,a:focus-visible>.ni[data-i=scale] .mv{animation:niScale 1.4s ease-in-out}
+.ni.go[data-i=menu] .mv,a:hover>.ni[data-i=menu] .mv,a:focus-visible>.ni[data-i=menu] .mv{animation:niMenu 1.4s ease-in-out}
+.ni.go[data-i=pot] .mv,a:hover>.ni[data-i=pot] .mv,a:focus-visible>.ni[data-i=pot] .mv{animation:niLid 1.4s ease-in-out}
+.ni.go[data-i=pot] .st,a:hover>.ni[data-i=pot] .st,a:focus-visible>.ni[data-i=pot] .st{animation:niSteam 1.4s ease-in-out}
+.ni.go[data-i=thermo] .mv,a:hover>.ni[data-i=thermo] .mv,a:focus-visible>.ni[data-i=thermo] .mv{animation:niTemp 1.4s ease-in-out}
+.ni.go[data-i=key] .mv,a:hover>.ni[data-i=key] .mv,a:focus-visible>.ni[data-i=key] .mv{animation:niKey 1.4s ease-in-out}
+@keyframes niScale{0%{transform:rotate(0)}30%{transform:rotate(-95deg)}55%{transform:rotate(-55deg)}75%{transform:rotate(-70deg)}100%{transform:rotate(0)}}
+@keyframes niMenu{0%,100%{transform:scaleX(1)}40%,60%{transform:scaleX(.12)}}
+@keyframes niLid{0%,100%{transform:none}35%{transform:translateY(-2.2px) rotate(-8deg)}55%{transform:translateY(-1px) rotate(-3deg)}}
+@keyframes niSteam{0%,100%{opacity:.35;transform:none}45%{opacity:1;transform:translateY(-1.2px)}}
+@keyframes niTemp{0%,100%{transform:scaleY(1)}45%{transform:scaleY(.35)}70%{transform:scaleY(.55)}}
+@keyframes niKey{0%,100%{transform:scaleY(1)}45%{transform:scaleY(-1)}60%{transform:scaleY(-1)}}
+body.paused .ni .mv,body.paused .ni .st{animation:none!important}
+@media(prefers-reduced-motion:reduce){.ni .mv,.ni .st{animation:none!important}}
+@media(min-width:1121px) and (max-width:1279px){header nav .ni,.nav .links .ni{display:none}}
