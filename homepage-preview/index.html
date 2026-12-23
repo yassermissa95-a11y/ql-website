@@ -30,6 +30,7 @@
   plate1.jpg    (Unsplash)          https://unsplash.com/photos/filled-round-white-plate-on-black-surface-aWWl29-VX7Y
   flambe.mp4    (Pexels clip supplied by Yasser, 4003980; muted)
   oyster.mp4    (Pexels clip supplied by Yasser, 3780140; muted, crossfaded loop)
+  dining-room.mp4 (Pexels clip supplied by Yasser, 13476220; cropped to the right so no window lettering shows; muted, crossfaded loop)
   pasta-toss.mp4 (Pexels clip supplied by Yasser, 18105251; muted, 8.5 s crossfaded loop)
  dish.jpg      Andreas Conrad      https://unsplash.com/photos/gourmet-appetizers-arranged-on-a-dark-background-bwubRKnKiTg
  Links marked ../index.html open Ali's QL demo (in the repo they point to ../index.html). -->
@@ -423,6 +424,7 @@ nav a[aria-current]{color:var(--brass);opacity:1}
 body.intool main{display:none}
 body.intool header{background:rgba(20,17,14,.9);backdrop-filter:blur(12px);box-shadow:0 1px 0 var(--line)}
 .ahero{position:relative;height:88svh;min-height:560px;overflow:hidden;color:var(--cream);display:flex;align-items:flex-end;background:#000}
+.ahero>.ahv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%;filter:saturate(.9) contrast(1.03)}
 .ahero.short{height:66svh;min-height:480px}
 .ahero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 20s ease-in-out infinite alternate}
 .ashade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,17,14,.55),rgba(20,17,14,.1) 30%,rgba(20,17,14,.92))}
@@ -955,7 +957,7 @@ footer.bghost::before{content:"";position:absolute;left:0;right:0;top:0;height:1
   <div class="close aend"><div class="swap bg"><img src="photos/kitchen.jpg" alt="" loading="lazy" class="on"><img src="photos/safety.jpg" alt="" loading="lazy"><img src="photos/brigade.jpg" alt="" loading="lazy"></div><div class="wrap rv"><h2>Ready to <em>try it?</em></h2><p>Walk through the platform, or pick your service.</p><div class="cta alive"><a class="btn fill" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a><a class="btn line" href="#bundles">Subscribe</a></div></div></div>
 </section>
 <section class="art" id="a-openings" hidden>
-  <div class="ahero"><img src="photos/brigade.jpg" alt="" style="object-position:40% 50%"><div class="ashade"></div>
+  <div class="ahero" data-video="photos/dining-room.mp4"><img src="photos/dining-room.jpg" alt="" style="object-position:50% 55%"><div class="ashade"></div>
     <div class="wrap acap"><a class="tback" href="#">← Back to home</a><br><span class="tag">Openings</span><h1>From an empty room <em>to first service.</em></h1><p>We open your place from scratch, and stay beside you at every step.</p></div></div>
   <div class="wrap agrid">
     <div class="afigw"><figure class="afig anim"><div class="ftitle">The road to opening night</div><div class="tl"><i class="fill"></i><div class="ti" style="--d:0"><b>12 weeks before</b><span>Concept, layout and equipment</span></div><div class="ti" style="--d:1"><b>8 weeks before</b><span>Menu costed, suppliers chosen</span></div><div class="ti" style="--d:2"><b>4 weeks before</b><span>Team hired and trained</span></div><div class="ti" style="--d:3"><b>Day one</b><span>First service</span></div></div><figcaption>Example timeline.</figcaption></figure></div>
@@ -1138,13 +1140,14 @@ function drift(){if(reduce||window.qlPaused)return;const PAR=[['.st img',.06],['
 /* one button pauses all motion */
 const mo=$('#mo');
 function moLabel(){const mo=document.getElementById('mo');if(!mo)return;const l=tr(window.qlPaused?'Play motion':'Pause motion');mo.setAttribute('aria-label',l);mo.title=l;mo.setAttribute('aria-pressed',String(!!window.qlPaused))}
-mo.addEventListener('click',()=>{window.qlPaused=!window.qlPaused;document.querySelectorAll('.vclip').forEach(v=>window.qlPaused?v.pause():(v.play()||{catch(){}}).catch(()=>{}));document.body.classList.toggle('paused',window.qlPaused);moLabel();SC.forEach(x=>{sio.unobserve(x);sio.observe(x)})});
+mo.addEventListener('click',()=>{window.qlPaused=!window.qlPaused;document.querySelectorAll('.vclip,.vclip-h').forEach(v=>window.qlPaused?v.pause():(v.play()||{catch(){}}).catch(()=>{}));document.body.classList.toggle('paused',window.qlPaused);moLabel();SC.forEach(x=>{sio.unobserve(x);sio.observe(x)})});
 /* moving backgrounds on every section (paused when off screen) */
 const lum=c=>{const m=c.match(/\d+(\.\d+)?/g);if(!m||(m[3]!==undefined&&+m[3]===0))return null;return(.2126*m[0]+.7152*m[1]+.0722*m[2])/255};
 const bgHosts=[...document.querySelectorAll('main>section:not(.hero):not(.close),.art .agrid,.art .sband,.art .pk,.art .pknote,footer')];
 const bgio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'80px'});
 const LIGHT=/\b(what|calm|consult|agrid|pk|pknote)\b/;bgHosts.forEach(h=>{const l=LIGHT.test(h.className)?1:0;const fx=document.createElement('div');fx.className='bgfx '+(l>.5?'lt':'dk');fx.setAttribute('aria-hidden','true');fx.innerHTML='<i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i>'+(h.tagName==='FOOTER'?'<i class="b5"></i><i class="b6"></i><i class="b7"></i>':'');h.classList.add('bghost');h.prepend(fx);bgio.observe(fx)});
 /* real clips: a scene with data-video plays a muted looping clip over its photos */
+document.querySelectorAll('.ahero[data-video]').forEach(h=>{if(reduce)return;const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.poster=h.querySelector('img').getAttribute('src');v.className='ahv vclip-h';h.querySelector('img').after(v);new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!window.qlPaused){if(!v.src)v.src=h.dataset.video;(v.play()||{catch(){}}).catch(()=>{})}else v.pause()}),{threshold:.1}).observe(h)});
 document.querySelectorAll('.rscn[data-video]').forEach(sc=>{const src=sc.dataset.video;if(!src||reduce)return;const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.poster=sc.querySelector('.ly').getAttribute('src');v.src=src;v.className='vclip';v.style.objectPosition=sc.querySelector('.ly').style.objectPosition;sc.querySelector('.lyw').after(v);new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!window.qlPaused)(v.play()||{catch(){}}).catch(()=>{});else v.pause()}),{threshold:.2}).observe(sc)});
 /* article pages: header doors and bundles */
 const PAGES=['food-cost','menu-engineering','new-recipes','food-safety','openings','bundles'];
