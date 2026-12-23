@@ -171,7 +171,6 @@ header.open{background:rgba(20,17,14,.92);backdrop-filter:blur(12px)}}
 .stations .head{margin-bottom:44px}
 .stations h2{font-size:clamp(34px,4.2vw,58px)}
 .track{display:flex;gap:24px;width:max-content;animation:roll 60s linear infinite;will-change:transform}
-.track:hover{animation-play-state:paused}
 @keyframes roll{to{transform:translate3d(-50%,0,0)}}
 .st{position:relative;flex:none;margin:0;width:clamp(240px,26vw,380px);aspect-ratio:3/4;border-radius:22px;overflow:hidden}
 .st:nth-child(even){margin-top:48px}
@@ -1146,8 +1145,6 @@ let wi=0,wtm,wpause=false,wseen=false;
 const wgo=n=>{wi=(n+topics.length)%topics.length;[wv,wt,wsl].forEach(a=>a.forEach((e,i)=>e.classList.toggle('on',i===wi)));wt.forEach((b,i)=>b.setAttribute('aria-selected',i===wi));wv[wi].querySelectorAll('*').forEach(e=>{e.style.animation='none';void e.offsetWidth;e.style.animation=''});wb.classList.remove('run');void wb.offsetWidth;if(!reduce&&wseen)wb.classList.add('run');clearTimeout(wtm);if(!reduce&&wseen&&!wpause)wtm=setTimeout(()=>wgo(window.qlPaused?wi:wi+1),6500)};
 wt.forEach((b,i)=>b.addEventListener('click',()=>wgo(i)));
 $('#wprev').addEventListener('click',()=>wgo(wi-1));$('#wnext').addEventListener('click',()=>wgo(wi+1));
-what.addEventListener('mouseenter',()=>{wpause=true;what.classList.add('paused');clearTimeout(wtm)});
-what.addEventListener('mouseleave',()=>{wpause=false;what.classList.remove('paused');wgo(wi)});
 let tx=null;$('#wvis').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 $('#wvis').addEventListener('touchend',e=>{if(tx===null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>40)wgo(wi+((d<0)===(document.documentElement.dir!=='rtl')?1:-1));tx=null});
 new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!wseen){wseen=true;wgo(wi)}}),{threshold:.3}).observe(what);
