@@ -319,137 +319,13 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
  </div>
 </header>
 
-<main id="homeMain">
-<section class="band hero" id="platform">
- <i class="blob" style="width:340px;height:340px;background:#c79a4b;top:-80px;right:6%"></i><i class="blob" style="width:300px;height:300px;background:#3a342d;bottom:10%;left:-60px;animation-delay:-5s"></i>
- <div class="in">
-  <div class="top">
-   <div>
-    <h1>The true cost of every plate, before it leaves the pass.</h1>
-    <p class="lead">Our platform is the back office for restaurants and central kitchens. Ingredients, yield tests, sub recipes and dishes live in one place, so one supplier price change updates every recipe, margin and menu price at once.</p>
-    <div class="ctas"><a class="btn light" href="#app-demo">Try the free demo</a><a class="btn line" href="#request-demo">Book a demo</a></div>
-   </div>
-   <div class="facts">
-    <div><b>One price</b><span>changed once, flows into every recipe that uses it</span></div>
-    <div><b>Live margins</b><span>food cost % and suggested price on every dish</span></div>
-    <div><b>Priced in USD</b><span>for kitchens in Qatar, Lebanon and the region</span></div>
-   </div>
-  </div>
-  <div class="shot" aria-label="Preview of our platform dashboard">
-   <div class="chrome"><i></i><i></i><i></i><em>app.hospitalityql.com/dashboard</em></div>
-   <div class="body">
-    <aside><p class="on">Dashboard</p><p>Items</p><p>Yield tests</p><p>Sub recipes</p><p>Main recipes</p><p>Suppliers</p><p>Billing</p></aside>
-    <div class="main">
-     <p style="font-size:13px;color:var(--mute)">Sample kitchen · December</p>
-     <h3 id="heroTitle" style="margin:4px 0 16px"></h3>
-     <div class="kpis" id="heroKpis"></div>
-     <div class="bars" id="heroBars" style="margin-top:20px"></div>
-    </div>
-   </div>
-  </div>
- </div>
-</section>
-
-<section class="band proof" aria-label="QL in numbers"><div class="in"><div class="proof-row"><div><b data-count="500">500</b><span>professional recipes in 5 Recipe Books</span></div><div><b data-count="2">2</b><span>countries: Lebanon and Qatar</span></div><div><b data-count="6">6</b><span>users per subscription: the owner and 5 team members</span></div><div><b data-count="2">2</b><span>languages: Arabic and English</span></div></div><p class="proof-note">Product facts. Client results are added only when a client documents and approves them.</p></div></section>
-<section class="band" id="modules">
- <div class="in">
-  <div class="sechead"><div><p class="eyebrow">Platform</p><h2>Built by chefs. Runs your whole kitchen.</h2></div><p>Built from the costing workbooks QL uses with its own clients. The same formulas, without the broken links, copied tabs and version emails.</p></div>
-  <div class="mods" id="mods"></div>
-  <p class="mods-cta"><a class="btn" href="#app-demo-overview">Open the platform overview in the demo →</a></p>
- </div>
-</section>
-
-<section class="band" style="background:var(--soft)">
- <div class="in split">
-  <div>
-   <p class="eyebrow">Recipe costing</p>
-   <h2>Know your margin on every dish, not just the menu average.</h2>
-   <ul>
-    <li><svg width="22" height="22"><use href="#i-check"/></svg><div><b>Prepared cost, not purchase cost</b><span>Yield tests turn trimming and peeling losses into the real cost per gram.</span></div></li>
-    <li><svg width="22" height="22"><use href="#i-check"/></svg><div><b>Sub recipes inside dishes</b><span>Stocks, sauces and bases are costed once and used like any ingredient.</span></div></li>
-    <li><svg width="22" height="22"><use href="#i-check"/></svg><div><b>A suggested price for your target</b><span>Set 28% food cost and see the selling price that gets you there.</span></div></li>
-   </ul>
-  </div>
-  <div class="card" aria-label="Example recipe card">
-   <div class="rc-head"><small>Main recipe · sample</small><h3 id="rcName"></h3></div>
-   <div class="rc-fig" id="rcFig"></div>
-   <div class="scroll"><table id="rcT"></table></div>
-  </div>
- </div>
-</section>
-
-<section class="band" id="tabs" style="background:var(--qcanvas)"><div class="in"><div class="sechead"><div><p class="eyebrow">See it work</p><h2>From the purchase invoice to the P&amp;L, in one flow.</h2></div><p>Pick a module to see the screen your team uses. Every figure is worked out live from a sample kitchen.</p></div><div class="ftabs"><div class="ftab-list" role="tablist" id="ftabList"></div><div class="ftab-view" id="ftabView" role="tabpanel"></div></div></div></section>
-<section class="band" id="tour">
- <div class="in">
-  <div class="sechead"><div><p class="eyebrow">Product tour</p><h2>See the screens your team works in.</h2></div><p>Every figure below is worked out live from a sample kitchen, the same way your workspace calculates yours.</p></div>
-  <div class="tabs" role="tablist" aria-label="Product screens" id="tourTabs"></div>
-  <div class="tourwin">
-   <div class="chrome"><i></i><i></i><i></i><em id="tourUrl">app.hospitalityql.com</em></div>
-   <div class="tourbody" id="tourBody" role="tabpanel"></div>
-  </div>
- </div>
-</section>
-
-<section class="band wine" id="how">
- <div class="in">
-  <div class="sechead"><div><p class="eyebrow">How it works</p><h2>From first call to a costed menu.</h2></div><p>Every client starts with a walkthrough from our team, then a trial workspace with sample data, or their own items loaded from Excel.</p></div>
-  <div class="steps" id="steps"></div>
- </div>
-</section>
-
-<section class="band" id="pos"><div class="in">
-<div class="sechead"><div><p class="eyebrow">POS connection</p><h2>Connect your POS. Sales do the maths.</h2></div><p>Connect the POS you already use — for example Omega or Foodics — by API where available, or by easy Excel/CSV import. Sales and revenue flow in, ingredients are deducted from recipes, and variance, wastage, comps and losses are calculated automatically.</p></div>
-<div class="qlgrid">
-<div class="qlcard"><h3>Omega</h3><p>Priority connection for Lebanon. API/export setup with QL.</p><button type="button" onclick="alert('POS connection is set up with QL after subscription.')">Connect Omega</button></div>
-<div class="qlcard"><h3>Foodics &amp; others</h3><p>API where available, otherwise daily sales import.</p><button type="button" onclick="alert('POS connection is set up with QL after subscription.')">Connect POS</button></div>
-<div class="qlcard"><h3>Excel / CSV import</h3><p>Upload a sales sheet and map each POS item to a recipe once.</p><label>Sales file<input type="file" accept=".csv,.xlsx,.xls"></label></div>
-</div></div></section>
-
-<section class="band" id="subscribe" style="background:var(--soft)"><div class="in">
-<div class="sechead"><div><p class="eyebrow">Subscribe</p><h2>$49/month or $490/year.</h2></div><p>Try the free demo first. If you like it, subscribe and your own workspace starts empty, ready for you to fill with your items and recipes.</p></div>
-<div class="qlgrid">
-<form class="qlcard qlform" id="fSubscribe">
-<h3>Your details</h3>
-<label>Your name<input name="name" required autocomplete="name"></label>
-<label>Business / restaurant name<input name="business" required autocomplete="organization"></label>
-<label>Phone<input name="phone" required type="tel" autocomplete="tel"></label>
-<label>Email<input name="email" required type="email" autocomplete="email"></label>
-<label>Subscription<select name="period"><option>Monthly subscription — $49/month</option><option>Yearly subscription — $490/year</option></select></label>
-<label>Payment method<select name="payment"><option>Bank transfer</option><option>Wish Money</option></select></label>
-<button type="submit">Send subscription request</button>
-<p id="subMsg" aria-live="polite"></p>
-</form>
-<div class="qlcard"><h3>Payment process</h3>
-<p>1. Send the form. 2. Pay by bank transfer or Wish Money. 3. Send us the payment confirmation. 4. We activate your subscription.</p>
-<div class="blank"><b>Wish Money</b><br>Phone number to transfer to: ____</div>
-<div class="blank"><b>Bank transfer</b><br>Bank name: ____<br>Account name: ____<br>Account number / IBAN: ____<br>Card / transfer details: ____</div>
-<p>Subscription price: <b>$49 / month</b> · <b>$490 / year</b></p>
-</div>
-<div class="qlcard"><h3>Free demo trial</h3><p>The demo is <b>a sample restaurant with sample data</b>, so you can try every section hands-on: Analytics, Tasks, Ordering, Menu Planning, Inventory, Accounting, Production and Traceability. Your real customer workspace is separate and starts <b>empty</b> — you add your own items, prices and recipes yourself.</p><div class="bigbtns"><a class="btn" href="#app-demo">Try free demo</a><a class="btn line" href="#contact">Ask about consulting</a></div></div>
-</div></div></section>
-
-<section class="band">
- <div class="in" style="max-width:900px">
-  <p class="eyebrow">Questions</p><h2 style="margin-bottom:32px">Before you book a demo</h2>
-  <div class="faq" id="faq"></div>
- </div>
-</section>
-
-<section class="band cta">
- <div class="in">
-  <h2>See your own menu costed in the first week.</h2>
-  <p>Book a 30-minute walkthrough. Bring one recipe and a supplier invoice, and we will cost it with you live.</p>
-  <div class="ctas"><a class="btn light" href="#request-demo">Request a demo</a><a class="btn line" href="#login">Log in</a></div>
- </div>
-</section>
-
-</main>
+<main id="homeMain" hidden></main>
 <div id="sitePage" hidden></div>
 <footer class="site">
  <div class="in qlfoot">
   <div><a class="logo qllogo" href="homepage-preview/index.html" aria-label="QL Hospitality Group"><img src="homepage-preview/photos/ql-logo-light.svg" alt="QL Hospitality Group" width="150" height="36"></a><p>Costing and control for restaurants and central kitchens.</p></div>
   <div class="ficons"><h4>What we do</h4><a href="homepage-preview/index.html#food-cost"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-i="scale"><path d="M4 6.5h16"/><path d="M12 6.5v2"/><rect x="5" y="8.5" width="14" height="11.5" rx="2.5"/><circle cx="12" cy="14.3" r="3.4"/><path class="mv" d="M12 14.3l1.9-2.4"/></svg>Food cost</a><a href="homepage-preview/index.html#menu-engineering"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-i="menu"><path d="M12 6.2C9.8 5 7 4.7 4 5.2v13.6c3-.5 5.8-.2 8 1"/><path d="M6.5 9h3M6.5 12h3M6.5 15h2"/><g class="mv"><path d="M12 6.2c2.2-1.2 5-1.5 8-1v13.6c-3-.5-5.8-.2-8 1z"/><path d="M14.5 9h3M14.5 12h3"/></g></svg>Menu engineering</a><a href="homepage-preview/index.html#new-recipes"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-i="pot"><path class="st" d="M9.5 6.5c-.9-1 .9-2 0-3.2M14.5 6.5c-.9-1 .9-2 0-3.2"/><path d="M5 12h14v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z"/><path d="M3 13h2M19 13h2"/><g class="mv"><path d="M4.5 10h15"/><path d="M11 8.4h2"/></g></svg>New recipes</a><a href="homepage-preview/index.html#food-safety"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-i="thermo"><path d="M10 4.5a2 2 0 0 1 4 0v9.3a4 4 0 1 1-4 0z"/><path d="M16.5 6.5H18M16.5 9.5H18M16.5 12.5H18"/><circle cx="12" cy="16.8" r="1.6" fill="#c79a4b" stroke="none"/><path class="mv" d="M12 15.5V8" stroke="#c79a4b"/></svg>Food safety</a><a href="homepage-preview/index.html#openings"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" data-i="key"><g class="mv"><circle cx="7" cy="12" r="3.4"/><circle cx="7" cy="12" r=".9"/><path d="M10.4 12H20.5"/><path d="M18 12v3M15.3 12v2.2"/></g></svg>Openings</a></div>
-  <div><h4>Solutions</h4><a href="#home">Planning overview</a><a href="#inventory">Inventory</a></div>
+  <div><h4>Solutions</h4><a href="homepage-preview/index.html">Planning overview</a><a href="#inventory">Inventory</a></div>
   <div><h4>Company</h4><a href="#about">About us</a><a href="#contact">Contact</a></div>
   <div><h4>Account</h4><a href="#login">Log in</a><a href="#app-demo">Explore our platform</a></div>
  </div>
@@ -461,12 +337,12 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 <!-- ============ REQUEST DEMO ============ -->
 <div id="v-request-demo" class="auth" hidden>
  <div class="art">
-  <a class="logo" href="#home"><svg width="36" height="36"><use href="#mark"/></svg><span>QL Hospitality Group</span></a>
+  <a class="logo" href="homepage-preview/index.html"><svg width="36" height="36"><use href="#mark"/></svg><span>QL Hospitality Group</span></a>
   <div style="position:relative;z-index:1"><h2>A walkthrough with the people who built it.</h2><p>Tell us about your kitchen. We reply within one working day with a time for the demo and your invitation to a trial workspace.</p></div>
   <ol id="flowA"></ol>
  </div>
  <div class="form"><div>
-  <div class="backrow"><a class="back" href="#home">← Back to the site</a><button type="button" class="ghost qlang" data-qlang>عربي</button></div>
+  <div class="backrow"><a class="back" href="homepage-preview/index.html">← Back to the site</a><button type="button" class="ghost qlang" data-qlang>عربي</button></div>
   <div id="demoForm">
    <h1>Request a demo</h1>
    <p class="sub">Thirty minutes, on a call or at your kitchen.</p>
@@ -491,7 +367,7 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
     <div class="mh"><span>From: QL Hospitality Group &lt;hello@hospitalityql.com&gt;</span><span id="mailTo"></span><span>Subject: Your QL Hospitality Group workspace is ready</span></div>
     <div class="mb"><p id="mailHi"></p><p>Thank you for your interest in QL Hospitality Group. Your trial workspace is ready, with sample data you can explore or clear.</p><p><a class="btn" href="#signup" id="mailBtn">Create your account</a></p><p style="font-size:13px;color:var(--mute)">This link expires in 7 days. Questions? Reply to this email.</p></div>
    </div></div>
-   <p><a class="btn line" href="#home" style="color:var(--ink)">Back to the site</a></p>
+   <p><a class="btn line" href="homepage-preview/index.html" style="color:var(--ink)">Back to the site</a></p>
   </div>
  </div></div>
 </div>
@@ -499,12 +375,12 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 <!-- ============ SIGN UP ============ -->
 <div id="v-signup" class="auth" hidden>
  <div class="art">
-  <a class="logo" href="#home"><svg width="36" height="36"><use href="#mark"/></svg><span>QL Hospitality Group</span></a>
+  <a class="logo" href="homepage-preview/index.html"><svg width="36" height="36"><use href="#mark"/></svg><span>QL Hospitality Group</span></a>
   <div style="position:relative;z-index:1"><h2>Your kitchen, costed to the gram.</h2><p>Free demo trial. The demo shows one sample dish only. Your own customer workspace starts empty, ready for your items and recipes.</p><p><b>Subscription: $49/month or $490/year</b> after the free demo.</p></div>
   <ol id="flowB"></ol>
  </div>
  <div class="form"><div>
-  <div class="backrow"><a class="back" href="#home">← Back to the site</a><button type="button" class="ghost qlang" data-qlang>عربي</button></div>
+  <div class="backrow"><a class="back" href="homepage-preview/index.html">← Back to the site</a><button type="button" class="ghost qlang" data-qlang>عربي</button></div>
   <h1>Create your account</h1>
   <p class="sub">Start your free demo, then subscribe for <b>$49/month</b> or <b>$490/year</b> in USD.</p>
   <form id="fUp" novalidate>
@@ -525,12 +401,12 @@ footer.site .base{margin-top:36px;padding-top:20px;border-top:1px solid var(--li
 <!-- ============ LOG IN ============ -->
 <div id="v-login" class="auth" hidden>
  <div class="art">
-  <a class="logo" href="#home"><svg width="36" height="36"><use href="#mark"/></svg><span>QL Hospitality Group</span></a>
+  <a class="logo" href="homepage-preview/index.html"><svg width="36" height="36"><use href="#mark"/></svg><span>QL Hospitality Group</span></a>
   <div style="position:relative;z-index:1"><h2>Welcome back to the pass.</h2><p>Your recipes, prices and margins are where you left them.</p></div>
   <span></span>
  </div>
  <div class="form"><div>
-  <div class="backrow"><a class="back" href="#home">← Back to the site</a><button type="button" class="ghost qlang" data-qlang>عربي</button></div>
+  <div class="backrow"><a class="back" href="homepage-preview/index.html">← Back to the site</a><button type="button" class="ghost qlang" data-qlang>عربي</button></div>
   <h1>Log in</h1>
   <p class="sub">To your QL Hospitality Group workspace.</p>
   <form id="fIn" novalidate>
@@ -725,7 +601,7 @@ const SITE={
  contact:()=>`<section class="band phero"><div class="in pgrid"><div><p class="eyebrow">Company · Contact</p><h1>Talk to the QL team.</h1><p class="lead">Questions about our platform, a demo, or consulting for your kitchen. We reply within one working day.</p><div class="cinfo"><div><b>Email</b><span>________</span></div><div><b>Phone / WhatsApp</b><span>________</span></div><div><b>Where we work</b><span>Qatar and Lebanon</span></div></div></div><form class="qlcard qlform" id="fContact" novalidate><h3>Send a message</h3><div class="two"><label>Full name<input name="name" required autocomplete="name"></label><label>Restaurant or company<input name="company" required autocomplete="organization"></label></div><label>Email<input name="email" type="email" required autocomplete="email"></label><div class="two"><label>Country<select name="country"><option>Qatar</option><option>Lebanon</option><option>United Arab Emirates</option><option>Saudi Arabia</option><option>Other</option></select></label><label>Topic<select name="topic"><option>Demo</option><option>Consulting</option><option>Support</option><option>Other</option></select></label></div><label>Phone or WhatsApp <small>optional</small><input name="phone" type="tel" autocomplete="tel"></label><label>Message<textarea name="message" rows="4" required></textarea></label><p class="err" id="cErr" aria-live="polite"></p><button type="submit">Send message</button><p id="cMsg" aria-live="polite"></p></form></div></section>`
 };
 Object.keys(PAGE).forEach(k=>SITE[k]=()=>pageHtml(k));
-const subnav=k=>'';const _subnavAli=k=>PLATFORM.some(([x])=>x===k)?`<nav class="subnav" aria-label="Platform"><div class="in"><a href="#home">Overview</a>${PLATFORM.map(([x,t])=>`<a href="#${x}" class="${x===k?'on':''}">${t}</a>`).join('')}</div></nav>`:'';
+const subnav=k=>'';const _subnavAli=k=>PLATFORM.some(([x])=>x===k)?`<nav class="subnav" aria-label="Platform"><div class="in"><a href="homepage-preview/index.html">Overview</a>${PLATFORM.map(([x,t])=>`<a href="#${x}" class="${x===k?'on':''}">${t}</a>`).join('')}</div></nav>`:'';
 let ftI=0,ftT=null;
 function ftabs(){const L=$('ftabList');if(!L)return;L.innerHTML=PLATFORM.map(([k,t,i,d],n)=>`<button role="tab" aria-selected="${n===ftI}" data-ft="${n}"><b>${t}</b><span>${d}</span><i></i></button>`).join('');const k=PLATFORM[ftI][0];$('ftabView').innerHTML=(MOCK[k]||MOCK.analytics)()+`<p style="margin-top:14px"><a class="btn line" href="#${k}">${PLATFORM[ftI][1]} →</a></p>`;clearTimeout(ftT);if(!calm())ftT=setTimeout(()=>{if(!$('homeMain').hidden&&location.hash.replace('#','')in{home:1,'':1}){ftI=(ftI+1)%PLATFORM.length;ftabs()}},6000)}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-ft]');if(b){ftI=+b.dataset.ft;ftabs()}});
@@ -741,73 +617,21 @@ function sitePage(k){
 
 /* ---------- marketing content ---------- */
 const figs=a=>a.map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
-const MODS=[
- ['i-items','Items and suppliers','Every purchased item with its supplier, pack size and price. Cost per gram works itself out.'],
- ['i-yield','Yield tests','Record before and after prep weights. Waste turns into the true prepared cost.'],
- ['i-pot','Sub recipes','Stocks, sauces and bases, costed per kg cooked and used inside any dish.'],
- ['i-plate','Recipe costing','Plate cost, food cost %, gross profit and a suggested price for every dish.'],
- ['i-box','Inventory','Stock on hand, par levels, reorder points and receiving against the same items.'],
- ['i-chart','Sales and reports','Sales entry and POS CSV import, revenue, food cost, variance, wastage and comps.']
-];
-$('mods').innerHTML=PLATFORM.map(([k,t,i,d])=>`<a class="mod" href="#${k}">${ico(i,30)}<h3>${t}</h3><p>${d}</p></a>`).join('');
-const STEPS=[['Request','Send a short form about your kitchen.'],['Walkthrough','A 30-minute demo with the QL team.'],['Invitation','You get an email link to set up your account.'],['Trial','14 days in a workspace with sample data, or yours.'],['Subscribe','Subscribe monthly or yearly in USD and keep everything you built.']];
-$('steps').innerHTML=STEPS.map(([t,d])=>`<div class="step"><b>${t}</b><p>${d}</p></div>`).join('');
-const flow=on=>STEPS.map(([t,d],i)=>`<li class="${i===on?'on':''}"><i>${i+1}</i><span><b style="font-weight:600">${t}.</b> ${d}</span></li>`).join('');
-$('flowA').innerHTML=flow(0);$('flowB').innerHTML=flow(3);
-const FAQ=[
- ['Can I bring my existing Excel costing sheets?','Yes. Send us your items and recipes in Excel and we load them into your workspace during onboarding, so you start with your own menu, not a blank screen.'],
- ['What currency does it use?','Every workspace has its own currency. Prices and subscriptions are in US dollars (USD).'],
- ['Who can see our recipes?','Only the people you invite to your workspace. Each restaurant\'s data is kept separate, and you choose who can edit and who can only view.'],
- ['What happens when the trial ends?','The workspace becomes read-only until you subscribe. Nothing is deleted, and everything is back the moment you subscribe.'],
- ['Is there an Arabic version?','Yes. Tap عربي at the top of any page to switch the website and the system to Arabic.']
-];
-$('faq').innerHTML=FAQ.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
-
-
-const SVC=[['Kitchen design and layout','Flow, equipment and stations planned around your menu and volumes, from concept to handover.'],['Menu engineering','Recipes developed, standardised and costed, with prices set against real margins.'],['Pre-opening and operations','Teams, SOPs, suppliers and systems ready before the first service.'],['Cost control reviews','A look at purchasing, yields, waste and pricing, with the fixes ranked by what they save.']];
-const TOUR=[
- ['Dashboard','dashboard','Menu at a glance','Food cost against target for every dish, and the ingredients that drive cost across the menu.',()=>`<h3 style="margin-bottom:14px">${esc(headline())}</h3><div class="kpis">${kpiHtml()}</div><div class="bars" id="tB" style="margin-top:18px"></div>`,()=>bars($('tB'),fcRows(),fcMax(),pct)],
- ['Items','items','Every purchase, priced to the gram','Supplier, pack size and price in one list. Yield turns the purchase cost into the prepared cost.',()=>`<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Supplier</th><th class="n">Price (USD)</th><th class="n">Yield</th><th class="n">Prepared / g</th></tr></thead><tbody>${S.items.slice(0,7).map(i=>`<tr><td>${esc(i.name)}</td><td>${esc(i.sup)}</td><td class="n">${q2(i.price)}</td><td class="n">${Math.round(i.y*100)}%</td><td class="n">${epG(i).toFixed(4)}</td></tr>`).join('')}</tbody></table></div>`],
- ['Recipes','recipes','Plate cost and margin per dish','Ingredients and sub recipes per portion, with food cost, gross profit and the price that meets your target.',()=>{const m=S.mains[1]||S.mains[0];if(!m)return'';const c=dishCost(m),f=c/m.price,ok=f<=m.target/100;return `<h3>${esc(m.name)}</h3><div class="figs">${figs([[q2(c),'Plate cost, USD'],[`<span class="${ok?'ok':'no'}">${pct(f)}</span>`,'Food cost'],[q2(m.price-c),'Gross profit, USD'],[q2(c/(m.target/100)),`Price at ${m.target}%`]])}</div><div class="scroll" style="margin-top:16px"><table><thead><tr><th>Ingredient</th><th class="n">Qty (g)</th><th class="n">Cost (USD)</th></tr></thead><tbody>${m.lines.map(([r,q])=>`<tr><td>${esc(refName(r))}</td><td class="n">${q}</td><td class="n">${q2(q*refG(r))}</td></tr>`).join('')}</tbody></table></div>`}],
- ['Yield tests','yield','Waste you can see','Before and after prep weights for each item, saved as tests, so prepared cost stays honest.',()=>`<div class="scroll"><table class="stack"><thead><tr><th>Item</th><th>Test</th><th class="n">Before (g)</th><th class="n">After (g)</th><th class="n">Yield</th></tr></thead><tbody>${S.yields.map(t=>`<tr><td>${esc(item(t.code)?.name||t.code)}</td><td>${esc(t.d||'')}</td><td class="n">${t.ap}</td><td class="n">${t.ep}</td><td class="n">${pct(t.ep/t.ap)}</td></tr>`).join('')}</tbody></table></div>`]
-];
-let tourI=0;
-function tour(){
- $('tourTabs').innerHTML=TOUR.map(([n],i)=>`<button role="tab" id="tt${i}" aria-selected="${i===tourI}" tabindex="${i===tourI?0:-1}" data-t="${i}">${n}</button>`).join('');
- const [,u,t,d,html,after]=TOUR[tourI];
- $('tourUrl').textContent='app.hospitalityql.com/'+u;
- $('tourBody').innerHTML=`<div class="cap"><div><h3>${t}</h3><p>${d}</p></div><div>${html()}</div></div>`;
- $('tourBody').setAttribute('aria-labelledby','tt'+tourI);
- after&&after();
-}
-$('tourTabs').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){tourI=+b.dataset.t;tour();$('tt'+tourI).focus()}});
-$('tourTabs').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;tourI=(tourI+(e.key==='ArrowRight'?1:TOUR.length-1))%TOUR.length;tour();$('tt'+tourI).focus()});
-
-function marketing(){
- tour();
- $('heroTitle').textContent=headline();
- $('heroKpis').innerHTML=kpiHtml();
- bars($('heroBars'),fcRows().slice(0,4),fcMax(),pct);
- const m=S.mains.find(x=>x.name==='Beef tenderloin, mash')||S.mains[0];
- if(!m)return;
- const c=dishCost(m),f=c/m.price,ok=f<=m.target/100;
- $('rcName').textContent=m.name;
- $('rcFig').innerHTML=[[q2(c),'Plate cost, USD'],[`<span class="${ok?'ok':'no'}">${pct(f)}</span>`,'Food cost'],[q2(m.price),'Selling price'],[q2(c/(m.target/100)),`Price at ${m.target}%`]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join('');
- $('rcT').innerHTML='<thead><tr><th>Ingredient</th><th class="n">Qty (g)</th><th class="n">Cost (USD)</th></tr></thead><tbody>'+m.lines.map(([r,q])=>`<tr><td>${esc(refName(r))}${r[0]==='S'?' <span class="tag" style="margin:0 0 0 6px;vertical-align:1px">sub</span>':''}</td><td class="n">${q}</td><td class="n">${q2(q*refG(r))}</td></tr>`).join('')+'</tbody>';
-}
-
-
 /* ---------- routing ---------- */
 const PAGES=['home','request-demo','signup','login'];
 const SECTIONS=['platform','modules','tour','how','pos','subscribe'];
+/* The old landing page is gone: the home of the site is the new homepage. */
+const HOME='homepage-preview/index.html';
+function goHome(sec){location.replace(HOME+(sec?'#'+sec:''))}
 function route(){
  let h=location.hash.slice(1)||'home';
  closeNav();
  if(SITE[h]){show('home');sitePage(h);scrollTo(0,0);return}
- if(SECTIONS.includes(h)){show('home');homeOn();requestAnimationFrame(()=>$(h)?.scrollIntoView({behavior:'smooth'}));return}
- if(h==='app'||h.startsWith('app-')){show('app');if(window.QLS&&QLS.route(h==='app'?'app-dashboard':h))return;show('home');return}
+ if(SECTIONS.includes(h)){goHome(h==='subscribe'?'bundles':'');return}
+ if(h==='app'||h.startsWith('app-')){show('app');if(window.QLS&&QLS.route(h==='app'?'app-dashboard':h))return;goHome();return}
  if(!PAGES.includes(h))h='home';
- show(h);if(h==='home'){homeOn();marketing();ftabs();reveal($('homeMain'))}if(h==='request-demo'){$('demoForm').hidden=false;$('demoDone').hidden=true}
+ if(h==='home'){goHome();return}
+ show(h);if(h==='request-demo'){$('demoForm').hidden=false;$('demoDone').hidden=true}
  scrollTo(0,0);
 }
 function homeOn(){$('homeMain').hidden=false;$('sitePage').hidden=true;$('sitePage').innerHTML='';document.querySelectorAll('.links [data-nav]').forEach(a=>a.classList.remove('on'))}
