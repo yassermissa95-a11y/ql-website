@@ -21,7 +21,7 @@
  fish2.jpg     (Unsplash)          https://unsplash.com/photos/a-chef-preparing-fish-on-a-wooden-cutting-board-WOnE9Kz7V2A
  fish3.jpg     (Unsplash)          https://unsplash.com/photos/a-man-with-tattoos-holding-a-knife-2oiJD1qJNEQ
  busy1.jpg     (Unsplash)          https://unsplash.com/photos/chef-cooking-in-restaurant-kitchen-EOX8rXo24Qw
- pl1.jpg       (Unsplash)          https://unsplash.com/photos/book-and-brown-surface-jGbC-FPO4pk
+ pl1.jpg       (Unsplash)          https://unsplash.com/photos/person-using-calculator-at-desk-with-coffee-mug-JhevWHCbVyw (darkened, warm grade)
  pl2.jpg       (Unsplash)          https://unsplash.com/photos/office-desk-with-smartphone-and-financial-charts-heiYgqp0Tsk
  serve1.jpg    (Unsplash)          https://unsplash.com/photos/person-holding-a-plate-of-salad-NQZiQxuIyFk
  flame1.jpg    (Unsplash)          https://unsplash.com/photos/flame-on-dark-background-di0g4r3sg4Q
@@ -651,21 +651,21 @@ body.paused *,body.paused *::before,body.paused *::after{animation-play-state:pa
 .bgfx i{position:absolute;display:block;will-change:transform;animation-play-state:paused!important}
 .bgfx.on i{animation-play-state:running!important}
 body.paused .bgfx i{animation-play-state:paused!important}
-.bgfx.dk .b1{width:70vmax;height:70vmax;left:-20vmax;top:-10%;border-radius:50%;background:radial-gradient(circle,rgba(243,236,224,.055),transparent 62%);animation:smoke1 38s ease-in-out infinite alternate}
-.bgfx.dk .b2{width:60vmax;height:60vmax;right:-18vmax;bottom:-20%;border-radius:50%;background:radial-gradient(circle,rgba(243,236,224,.045),transparent 60%);animation:smoke2 46s ease-in-out infinite alternate}
-.bgfx.dk .b3{width:46vmax;height:46vmax;left:30%;top:-24vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,180,92,.11),transparent 62%);animation:lamp 14s ease-in-out infinite alternate}
+.bgfx.dk .b1{width:70vmax;height:70vmax;left:-20vmax;top:-10%;border-radius:50%;background:radial-gradient(circle,rgba(243,236,224,.11),transparent 62%);animation:smoke1 38s ease-in-out infinite alternate}
+.bgfx.dk .b2{width:60vmax;height:60vmax;right:-18vmax;bottom:-20%;border-radius:50%;background:radial-gradient(circle,rgba(243,236,224,.09),transparent 60%);animation:smoke2 46s ease-in-out infinite alternate}
+.bgfx.dk .b3{width:46vmax;height:46vmax;left:30%;top:-24vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,180,92,.2),transparent 62%);animation:lamp 14s ease-in-out infinite alternate}
 @keyframes smoke1{from{transform:translate(0,0) scale(1)}to{transform:translate(26vw,8vh) scale(1.25)}}
 @keyframes smoke2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-22vw,-10vh) scale(.9)}}
 @keyframes lamp{from{transform:translateX(-8vw) scale(.92);opacity:.7}to{transform:translateX(10vw) scale(1.08);opacity:1}}
-.bgfx.lt .b1{inset:-30% -60%;background:repeating-linear-gradient(115deg,transparent 0 9%,rgba(255,246,226,.55) 12%,transparent 17%,transparent 26%);opacity:.7;animation:sun 34s linear infinite}
-.bgfx.lt .b2{width:60vmax;height:60vmax;right:-16vmax;top:-18vmax;border-radius:50%;background:radial-gradient(circle,rgba(199,154,75,.12),transparent 62%);animation:smoke2 40s ease-in-out infinite alternate}
+.bgfx.lt .b1{inset:-30% -60%;background:repeating-linear-gradient(115deg,transparent 0 9%,rgba(255,246,226,.55) 12%,transparent 17%,transparent 26%);opacity:.7;animation:sun 30s ease-in-out infinite alternate}
+.bgfx.lt .b2{width:60vmax;height:60vmax;right:-16vmax;top:-18vmax;border-radius:50%;background:radial-gradient(circle,rgba(199,154,75,.2),transparent 62%);animation:smoke2 40s ease-in-out infinite alternate}
 .bgfx.lt .b3{width:50vmax;height:50vmax;left:-16vmax;bottom:-20vmax;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.5),transparent 60%);animation:smoke1 48s ease-in-out infinite alternate}
 @keyframes sun{from{transform:translateX(-8%)}to{transform:translateX(8%)}}
 @media(max-width:700px){.bgfx.lt .b1{opacity:.5}.bgfx i{animation-duration:60s!important}}
 
 /* colour play: a second warm wash that breathes out of step with the first */
-.bgfx.dk .b4{width:55vmax;height:55vmax;right:10%;top:20%;border-radius:50%;background:radial-gradient(circle,rgba(199,154,75,.13),transparent 60%);animation:wash 22s ease-in-out infinite alternate}
-.bgfx.lt .b4{width:58vmax;height:58vmax;left:35%;top:10%;border-radius:50%;background:radial-gradient(circle,rgba(255,180,92,.14),transparent 62%);animation:wash 26s ease-in-out infinite alternate}
+.bgfx.dk .b4{width:55vmax;height:55vmax;right:10%;top:20%;border-radius:50%;background:radial-gradient(circle,rgba(199,154,75,.22),transparent 60%);animation:wash 22s ease-in-out infinite alternate}
+.bgfx.lt .b4{width:58vmax;height:58vmax;left:35%;top:10%;border-radius:50%;background:radial-gradient(circle,rgba(255,180,92,.22),transparent 62%);animation:wash 26s ease-in-out infinite alternate}
 @keyframes wash{0%{transform:translate(0,0) scale(.85);opacity:.15}50%{opacity:1}100%{transform:translate(-14vw,6vh) scale(1.15);opacity:.35}}
 /* header: a brass light travels along the bar's edge */
 header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,rgba(199,154,75,.9) 45%,#ffd59a 50%,rgba(199,154,75,.9) 55%,transparent) no-repeat;background-size:30% 100%;opacity:0;transition:opacity .6s;animation:edge 7s ease-in-out infinite}
@@ -675,6 +675,11 @@ header::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 header.solid::before,body.intool header::before{opacity:1}
 @keyframes hglow{from{background-position:0 0}to{background-position:100vw 0}}
 footer{position:relative}
+footer.bghost .bgfx .b5,footer.bghost .bgfx .b6,footer.bghost .bgfx .b7{bottom:-30%;width:22vmax;height:60%;border-radius:50%;filter:blur(18px);background:radial-gradient(ellipse at 50% 70%,rgba(243,236,224,.16),transparent 65%);animation:fsteam 11s ease-in infinite}
+footer.bghost .bgfx .b5{left:12%}footer.bghost .bgfx .b6{left:46%;animation-delay:-4s;animation-duration:13s}footer.bghost .bgfx .b7{left:76%;animation-delay:-8s}
+@keyframes fsteam{0%{transform:translateY(0) scaleX(.8);opacity:0}25%{opacity:1}100%{transform:translateY(-70%) scaleX(1.4);opacity:0}}
+footer.bghost::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#c79a4b,#ffd59a,#c79a4b,transparent);background-size:200% 100%;animation:fline 9s ease-in-out infinite alternate;opacity:.8}
+@keyframes fline{from{background-position:0 0}to{background-position:100% 0}}
 /* photo deck */
 .calmhead{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(30px,5vw,70px);align-items:center;margin-bottom:60px}
 .calmhead .lead{margin-bottom:0}
@@ -706,7 +711,7 @@ footer{position:relative}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}
 .hero h1 .w>span{transform:none}.hero .sub,.hero .cta{opacity:1}.rv{opacity:1;transform:none}
 .order,.service{height:auto}.order .stick,.service .stick{position:static;height:auto;padding:100px 0}
-.anim{opacity:1;transform:none}.bgfx{display:none}header::after,header::before{animation:none}.fx-flame,.fx-steam,.fx-spark,.fx-sweep{display:none}.tkt{opacity:1;transform:rotate(2deg)}.mo{display:none}#a-openings .ahero::before,#a-openings .ahero::after{display:none}.ticket{transform:none}.ticket .stamp{opacity:.9;transform:rotate(-8deg)}.plate{transform:none;opacity:1}.fig,.line{opacity:1;transform:none}.track{overflow-x:auto;width:auto;padding-inline:18px}}
+.anim{opacity:1;transform:none}.bgfx{display:none}header::after,header::before,footer.bghost::before{animation:none}.fx-flame,.fx-steam,.fx-spark,.fx-sweep{display:none}.tkt{opacity:1;transform:rotate(2deg)}.mo{display:none}#a-openings .ahero::before,#a-openings .ahero::after{display:none}.ticket{transform:none}.ticket .stamp{opacity:.9;transform:rotate(-8deg)}.plate{transform:none;opacity:1}.fig,.line{opacity:1;transform:none}.track{overflow-x:auto;width:auto;padding-inline:18px}}
 </style>
 <link rel="icon" href="photos/ql-icon.svg" type="image/svg+xml">
 </head>
@@ -923,7 +928,7 @@ footer{position:relative}
     <div class="afigw"><figure class="afig anim"><div class="ftitle">Your menu, in four groups</div><div class="mxw" dir="ltr"><span class="ax y">Profit</span><div class="mx2"><div class="q"><b>Puzzle</b><small>Earns, sells little</small></div><div class="q star"><b>Star</b><small>Earns and sells</small></div><div class="q"><b>Dog</b><small>Sells little, earns little</small></div><div class="q"><b>Plowhorse</b><small>Sells, earns little</small></div><i class="dot" style="--x:76%;--y:30%;--d:0"><span>Sea bream</span></i><i class="dot" style="--x:80%;--y:74%;--d:1"><span>Burger</span></i><i class="dot" style="--x:24%;--y:34%;--d:2"><span>Risotto</span></i><i class="dot" style="--x:26%;--y:78%;--d:3"><span>Salad</span></i></div><span class="ax x">Popularity</span></div><figcaption>Example dishes.</figcaption></figure></div>
     <div class="asecs"><div class="asec rv"><span class="no">01</span><h2>What it is</h2><p>A proven method that sorts your dishes by popularity and profit, so menu decisions rest on numbers, not gut feeling.</p></div><div class="asec rv"><span class="no">02</span><h2>Four groups</h2><p>Stars sell and earn. Plowhorses sell but earn little. Puzzles earn but rarely sell. Dogs do neither.</p></div><div class="asec rv"><span class="no">03</span><h2>How we classify</h2><p>We take your sales and recipe costs, place every dish in its group, and show what to keep, reprice, promote or rework.</p></div></div>
   </div>
-  <div class="sband"><div class="wrap sbin"><figure class="scene card"><div class="rscn n2" data-scene="pl"><div class="lyw"><img class="ly" src="photos/pl1.jpg" alt="" loading="lazy" style="--i:0;object-position:35% 50%"><img class="ly" src="photos/pl2.jpg" alt="" loading="lazy" style="--i:1;object-position:50% 55%"></div><div class="fx-sweep"></div><div class="vig"></div></div></figure><div class="sbt rv"><h3>Your P&amp;L, <em>read line by line.</em></h3><p>Sales, costs and margins on one page, with a chef beside you.</p></div></div></div>
+  <div class="sband"><div class="wrap sbin"><figure class="scene card"><div class="rscn n2" data-scene="pl"><div class="lyw"><img class="ly" src="photos/pl1.jpg" alt="" loading="lazy" style="--i:0;object-position:55% 60%"><img class="ly" src="photos/pl2.jpg" alt="" loading="lazy" style="--i:1;object-position:50% 55%"></div><div class="fx-sweep"></div><div class="vig"></div></div></figure><div class="sbt rv"><h3>Your P&amp;L, <em>read line by line.</em></h3><p>Sales, costs and margins on one page, with a chef beside you.</p></div></div></div>
   <div class="close aend"><div class="swap bg"><img src="photos/dish.jpg" alt="" loading="lazy" class="on"><img src="photos/present.jpg" alt="" loading="lazy"><img src="photos/plating.jpg" alt="" loading="lazy"></div><div class="wrap rv"><h2>Ready to <em>try it?</em></h2><p>Walk through the platform, or pick your service.</p><div class="cta alive"><a class="btn fill" href="../index.html#app-demo">Explore our platform <span class="arr">→</span></a><a class="btn line" href="#bundles">Subscribe</a></div></div></div>
 </section>
 <section class="art" id="a-new-recipes" hidden>
@@ -1133,7 +1138,7 @@ mo.addEventListener('click',()=>{window.qlPaused=!window.qlPaused;document.query
 const lum=c=>{const m=c.match(/\d+(\.\d+)?/g);if(!m||(m[3]!==undefined&&+m[3]===0))return null;return(.2126*m[0]+.7152*m[1]+.0722*m[2])/255};
 const bgHosts=[...document.querySelectorAll('main>section:not(.hero):not(.close),.art .agrid,.art .sband,.art .pk,.art .pknote,footer')];
 const bgio=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle('on',e.isIntersecting)),{rootMargin:'80px'});
-const LIGHT=/\b(what|calm|consult|agrid|pk|pknote)\b/;bgHosts.forEach(h=>{const l=LIGHT.test(h.className)?1:0;const fx=document.createElement('div');fx.className='bgfx '+(l>.5?'lt':'dk');fx.setAttribute('aria-hidden','true');fx.innerHTML='<i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i>';h.classList.add('bghost');h.prepend(fx);bgio.observe(fx)});
+const LIGHT=/\b(what|calm|consult|agrid|pk|pknote)\b/;bgHosts.forEach(h=>{const l=LIGHT.test(h.className)?1:0;const fx=document.createElement('div');fx.className='bgfx '+(l>.5?'lt':'dk');fx.setAttribute('aria-hidden','true');fx.innerHTML='<i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i>'+(h.tagName==='FOOTER'?'<i class="b5"></i><i class="b6"></i><i class="b7"></i>':'');h.classList.add('bghost');h.prepend(fx);bgio.observe(fx)});
 /* real clips: a scene with data-video plays a muted looping clip over its photos */
 document.querySelectorAll('.rscn[data-video]').forEach(sc=>{const src=sc.dataset.video;if(!src||reduce)return;const v=document.createElement('video');v.muted=true;v.loop=true;v.playsInline=true;v.setAttribute('playsinline','');v.preload='none';v.poster=sc.querySelector('.ly').getAttribute('src');v.src=src;v.className='vclip';sc.querySelector('.lyw').after(v);new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&!window.qlPaused)v.play().catch(()=>{});else v.pause()}),{threshold:.2}).observe(sc)});
 /* article pages: header doors and bundles */
