@@ -1,9 +1,0 @@
-{
-  "name": "ql-website",
-  "private": true,
-  "description": "Static site. Only the Netlify Functions in netlify/functions use these dependencies.",
-  "type": "module",
-  "dependencies": {
-    "@netlify/blobs": "^11.1.15"
-  }
-}
