@@ -97,8 +97,9 @@ QL.setSession = s => s ? LS.set(SKEY, s) : LS.del(SKEY);
 
 QL.CUISINES = {lebanese: {label: 'Lebanese restaurant', book: 'Lebanese'}, french: {label: 'French restaurant', book: 'French'}, mediterranean: {label: 'Greek restaurant', book: 'Greek'}, italian: {label: 'Italian restaurant', book: 'Italian'}, turkish: {label: 'Turkish restaurant', book: 'Turkish'}, coffee: {label: 'Coffee shop / bites / bistro', book: 'Coffee & Bistro'}};
 QL.signup = async ({name, restaurant, phone, email, pass, plan, cuisine, country}) => {
- const a = QL.accounts();
- if (QL.findUser(email, a)) throw new Error('exists');
+ const a = QL.accounts(), f = QL.findUser(email, a);
+ /* an account that has not paid yet can sign up again: the new details replace it */
+ if (f) { if (f.r.status === 'active' || f.u.id !== 'owner') throw new Error('exists'); delete a.restaurants[f.r.id]; LS.del('qls-ws-' + f.r.id); }
  const rid = 'r' + Date.now().toString(36);
  a.restaurants[rid] = {id: rid, name: restaurant, plan: plan || 'monthly', cuisine: QL.CUISINES[cuisine] ? cuisine : 'lebanese', status: 'pending', created: Date.now(),
   owner: {id: 'owner', name, email: email.trim(), phone: phone || '', role: 'owner', pass: await hash(pass)}, users: [], logins: [], outbox: []};
