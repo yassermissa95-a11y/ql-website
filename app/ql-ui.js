@@ -23,6 +23,12 @@ function loadWS() {
  const b = QL.blankWS();
  Object.keys(b).forEach(k => { if (W[k] == null) W[k] = b[k]; });
  Object.keys(b.settings).forEach(k => { if (W.settings[k] == null) W.settings[k] = b.settings[k]; });
+ /* edit list of 24 Dec: no "Staff meal" among complimentary reasons, a "Kitchen supplies" category for non-food items */
+ const st = W.settings;
+ if (!st.v24) { st.compReasons = (st.compReasons || []).filter(r => r !== 'Staff meal'); if (!(st.itemCats || []).includes(QL.SUPPLIES)) st.itemCats = [...(st.itemCats || []), QL.SUPPLIES]; st.v24 = 1; }
+ /* the month always opens on the current month (the restaurant's local date); earlier months stay one pick away */
+ st.month = QL.thisMonth();
+ QL.LS.set(wsKey(), W);
 }
 function save() { if (!QL.LS.set(wsKey(), W)) toast(T('This browser is out of storage. Remove large photos or files.')); }
 const engine = () => (E = QL.engine(W));
@@ -55,17 +61,18 @@ const itemOpts = () => W.items.map(i => `<option value="${esc(i.name)}">`).join(
 const subOpts = () => W.subs.map(s => `<option value="${esc(s.name)} ${esc(T('(sub recipe)'))}">`).join('');
 const dishOpts = () => W.mains.map(m => `<option value="${esc(m.name)}">`).join('');
 const supNames = () => [...new Set([...W.suppliers.map(s => s.name), ...W.items.map(i => i.sup)].filter(Boolean))].sort((a, b) => a.localeCompare(b));
-const lists = () => `<datalist id="dlItems">${itemOpts()}</datalist><datalist id="dlRefs">${itemOpts()}${subOpts()}</datalist><datalist id="dlDish">${dishOpts()}</datalist><datalist id="dlSup">${supNames().map(s => `<option value="${esc(s)}">`).join('')}</datalist>`;
+const lists = () => `<datalist id="dlItems">${itemOpts()}</datalist><datalist id="dlRefs">${itemOpts()}${subOpts()}</datalist><datalist id="dlWaste">${itemOpts()}${subOpts()}${W.mains.map(m => `<option value="${esc(m.name)} ${esc(T('(dish)'))}">`).join('')}</datalist><datalist id="dlDish">${dishOpts()}</datalist><datalist id="dlSup">${supNames().map(s => `<option value="${esc(s)}">`).join('')}</datalist>`;
 const findItem = name => { const n = String(name || '').trim().toLowerCase(); return W.items.find(i => i.name.trim().toLowerCase() === n); };
 const findDish = name => { const n = String(name || '').trim().toLowerCase(); return W.mains.find(m => m.name.trim().toLowerCase() === n); };
 const findRef = name => {
- const n = String(name || '').trim(), sfx = ' ' + T('(sub recipe)');
+ const n = String(name || '').trim(), sfx = ' ' + T('(sub recipe)'), dsx = ' ' + T('(dish)');
+ if (n.endsWith(dsx) || /\(dish\)$/i.test(n)) { const m = findDish(n.endsWith(dsx) ? n.slice(0, -dsx.length) : n.replace(/\s*\(dish\)$/i, '')); return m ? 'M:' + m.id : null; }
  const base = n.endsWith(sfx) ? n.slice(0, -sfx.length) : n.replace(/\s*\(sub recipe\)$/i, '');
  const s = W.subs.find(x => x.name.trim().toLowerCase() === base.trim().toLowerCase());
  if (s && (n.endsWith(sfx) || /\(sub recipe\)$/i.test(n) || !findItem(base))) return 'S:' + s.id;
  const i = findItem(base); return i ? 'I:' + i.id : null;
 };
-const itemName = id => { if (String(id).startsWith('S:')) { const s = E.subBy[id.slice(2)]; return s ? s.name + ' ' + T('(sub recipe)') : '?'; } return E.itemBy[id] ? E.itemBy[id].name : T('(deleted item)'); };
+const itemName = id => { if (String(id).startsWith('M:')) { const m = E.mainBy[id.slice(2)]; return m ? m.name + ' ' + T('(dish)') : '?'; } if (String(id).startsWith('S:')) { const s = E.subBy[id.slice(2)]; return s ? s.name + ' ' + T('(sub recipe)') : '?'; } return E.itemBy[id] ? E.itemBy[id].name : T('(deleted item)'); };
 const dishName = id => E.mainBy[id] ? E.mainBy[id].name : T('(deleted dish)');
 const inMonth = arr => arr.map((x, ix) => ({x, ix})).filter(o => E.inM(o.x.date)).sort((a, b) => a.x.date < b.x.date ? -1 : a.x.date > b.x.date ? 1 : a.ix - b.ix).map(o => o.x);
 const defDate = () => { const t = QL.today(); return E.inM(t) ? t : E.B.from; };
@@ -180,9 +187,9 @@ scr('items', 'Items', 'setup', () => {
  const rows = W.items.filter(i => (!f.q || (i.name + ' ' + i.sup).toLowerCase().includes(f.q.toLowerCase())) && (!f.cat || i.cat === f.cat) && (!f.sup || i.sup === f.sup) && (!f.loc || (i.loc || locs()[0]) === f.loc));
  const cats = W.settings.itemCats;
  return head('Items', 'Every purchased item with its supplier, pack size and price. Cost per gram works itself out.', `<button type="button" class="ghost" data-act="itemsCsv">${T('Export to Excel (CSV)')}</button>`) + lists() +
-  addForm('item', field('Item Name', ainp('name', 'text', 'required')) + field('Supplier / Source', ainp('sup', 'text', 'list="dlSup"')) + field('Purchase Unit', ainp('unit', 'text', 'placeholder="kg, box, bottle"')) + field(lab('Purchase Price', 1), ainp('price', 'n')) + field('Purchase Qty / Weight (g)', ainp('qty', 'n')) + field('Category', asel('cat', cats)) + field('Location', asel('loc', locs())), 'Add item') +
+  addForm('item', field('Item Name', ainp('name', 'text', 'required')) + field('Supplier / Source', ainp('sup', 'text', 'list="dlSup"')) + field('Purchase Unit', ainp('unit', 'text', 'placeholder="kg, box, bottle"')) + field(lab('Purchase Price', 1), ainp('price', 'n')) + field('Purchase Qty / Weight (g or ml)', ainp('qty', 'n')) + field('Category', asel('cat', cats)) + field('Location', asel('loc', locs())), 'Add item') +
   `<div class="qs-filters"><label>${T('Search')}<input data-ui="itemsF.q" value="${esc(f.q)}"></label><label>${T('Category')}<select data-ui="itemsF.cat"><option value="">${T('All')}</option>${cats.map(c => `<option${c === f.cat ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label><label>${T('Supplier')}<select data-ui="itemsF.sup"><option value="">${T('All')}</option>${supNames().map(c => `<option${c === f.sup ? ' selected' : ''}>${esc(c)}</option>`).join('')}</select></label>${locSel('itemsF.loc', f.loc)}<label>${T('Price alert limit')}<input class="qs-in qs-num" data-p="settings|alert" data-t="n" data-pct="1" type="number" step="any" value="${+(W.settings.alert * 100).toFixed(2)}"><small>%</small></label></div>` +
-  tbl(['Item Name', 'Item Description', 'Supplier / Source', 'Purchase Unit', [lab('Purchase Price', 1), 1], ['Purchase Qty / Weight (g)', 1], [lab('AP Cost per Gram', 1), 1], 'Category', 'Location', [lab('Last Invoice Price', 1), 1], [lab('Current Price Used', 1), 1], ['Price Change %', 1], ...QL.ALG.map(a => T(a)), ''].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)),
+  tbl(['Item Name', 'Item Description', 'Supplier / Source', 'Purchase Unit', [lab('Purchase Price', 1), 1], ['Purchase Qty / Weight (g or ml)', 1], [lab('AP Cost per Gram', 1), 1], 'Category', 'Location', [lab('Last Invoice Price', 1), 1], [lab('Current Price Used', 1), 1], ['Price Change %', 1], ...QL.ALG.map(a => T(a)), ''].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)),
    rows.map(i => { const c = E.ic[i.id], p = 'items|@' + i.id; return `<tr>${td(fin(p + '|name', i.name))}${td(esc(i.name), 0, 'qs-mute')}${td(fin(p + '|sup', i.sup, '', ' list="dlSup"'))}${td(fin(p + '|unit', i.unit))}${td(fin(p + '|price', i.price, 'n'), 1)}${td(fin(p + '|qty', i.qty, 'n'), 1)}${td(m4(c.apG), 1)}${td(fsel(p + '|cat', i.cat, cats))}${td(fsel(p + '|loc', i.loc || locs()[0], locs()))}${td(c.last == null ? '–' : m2(c.last), 1)}${td(m2(c.cur), 1)}${td(c.chg == null ? '–' : `<span class="${Math.abs(c.chg) > W.settings.alert ? (c.chg > 0 ? 'bad' : 'good') : ''}">${pc(c.chg)}</span>`, 1)}${QL.ALG.map((a, k) => td(fchk(p + '|alg|' + k, i.alg && i.alg[k]), 0, 'c')).join('')}${td(del(p))}</tr>`; }),
    {cls: 'wide', empty: 'No items yet. Add your first item above.'});
 });
@@ -404,9 +411,9 @@ scr('sales', 'Daily sales', 'daily', () => {
 /* WASTAGE */
 scr('wastage', 'Wastage', 'daily', () => {
  const rows = inMonth(W.waste), R = W.settings.wasteReasons;
- return head('Wastage', 'Qty is in GRAMS. RAW = wasted before prep (valued at the AP cost per gram from ITEMS). PREPARED = wasted after prep (valued at the EP cost per gram, so yield changes flow in).', `<span class="qs-chip">${T('Selected month total:')} <b>${m2(E.wasteMonthTotal)} ${C()}</b></span>`) + lists() +
-  addForm('waste', field('Date', ainp('date', 'date', `value="${defDate()}" required`)) + field('Item Name', ainp('item', 'text', 'list="dlRefs" required')) + field('Qty Wasted (g)', ainp('g', 'n', 'required')) + field('Type', asel('type', ['RAW', 'PREPARED'])) + field('Reason', asel('reason', R)) + field('Notes / Recorded by', ainp('notes'))) +
-  `<div class="qs-g2w">` + tbl(['Date', 'Item Name', ['Qty Wasted (g)', 1], 'Type', 'Reason', 'Notes / Recorded by', [lab('Cost per Gram Used', 1), 1], [lab('Waste Cost', 1), 1], ''].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), rows.map(w => { const p = 'waste|@' + w.id; return `<tr>${td(fin(p + '|date', w.date, 'd'))}${td(esc(itemName(w.item)))}${td(fin(p + '|g', w.g, 'n'), 1)}${td(fsel(p + '|type', w.type, ['RAW', 'PREPARED']))}${td(fsel(p + '|reason', w.reason, R))}${td(fin(p + '|notes', w.notes))}${td(m4(E.wasteCostG(w)), 1)}${td(m2(E.wasteCost(w)), 1)}${td(del(p))}</tr>`; }), {empty: 'No wastage in this month yet.'}) +
+ return head('Wastage', 'Pick an item, a sub recipe or a dish. Qty is in GRAMS, or in PORTIONS for a dish. RAW = wasted before prep (valued at the AP cost per gram from ITEMS). PREPARED = wasted after prep (valued at the EP cost per gram, so yield changes flow in). A wasted sub recipe or dish is broken down into its ingredients, which come off the stock, and costed from its recipe.', `<span class="qs-chip">${T('Selected month total:')} <b>${m2(E.wasteMonthTotal)} ${C()}</b></span>`) + lists() +
+  addForm('waste', field('Date', ainp('date', 'date', `value="${defDate()}" required`)) + field('Item, sub recipe or dish', ainp('item', 'text', 'list="dlWaste" required')) + field('Qty wasted (g, or portions for a dish)', ainp('g', 'n', 'required')) + field('Type', asel('type', ['RAW', 'PREPARED'])) + field('Reason', asel('reason', R)) + field('Notes / Recorded by', ainp('notes'))) +
+  `<div class="qs-g2w">` + tbl(['Date', 'Item, sub recipe or dish', ['Qty wasted (g or portions)', 1], 'Type', 'Reason', 'Notes / Recorded by', [lab('Cost per gram or portion', 1), 1], [lab('Waste Cost', 1), 1], ''].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), rows.map(w => { const p = 'waste|@' + w.id; return `<tr>${td(fin(p + '|date', w.date, 'd'))}${td(esc(itemName(w.item)))}${td(fin(p + '|g', w.g, 'n'), 1)}${td(fsel(p + '|type', w.type, ['RAW', 'PREPARED']))}${td(fsel(p + '|reason', w.reason, R))}${td(fin(p + '|notes', w.notes))}${td(m4(E.wasteCostG(w)), 1)}${td(m2(E.wasteCost(w)), 1)}${td(del(p))}</tr>`; }), {empty: 'No wastage in this month yet.'}) +
   panel('By reason (selected month)', tbl(['Reason', [lab('Selected month', 1), 1]].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), R.map(r => `<tr>${td(esc(r))}${td(m2(E.wasteM.filter(w => w.reason === r).reduce((t, w) => t + E.wasteCost(w), 0)), 1)}</tr>`))) + `</div>`;
 });
 
@@ -531,7 +538,17 @@ function posterHtml(p) {
 }
 const posterCss = `body{margin:0;font-family:Arial,Helvetica,sans-serif}.pst{width:190mm;min-height:270mm;margin:0 auto;padding:14mm;box-sizing:border-box;border:6px solid #1f2428;background:#fff;color:#111}.pst-top{display:flex;justify-content:space-between;font-size:13px;letter-spacing:.12em;text-transform:uppercase;border-bottom:3px solid #e0a458;padding-bottom:8px}.pst h1{font-size:44px;line-height:1.05;margin:18px 0 14px}.pst ol{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.pst li{display:flex;gap:12px;align-items:center;border:2px solid #1f2428;border-radius:10px;padding:12px;font-size:17px;min-height:62px}.pst li b{flex:none;width:38px;height:38px;border-radius:50%;background:#1f2428;color:#fff;display:grid;place-items:center;font-size:18px}.pst-note{font-size:19px;font-weight:700;margin:18px 0 8px;border-left:6px solid #e0a458;padding-left:10px}.pst-src{font-size:11px;color:#555}@page{size:A4;margin:8mm}`;
 function fsDoc(title, body, css) { return `<!DOCTYPE html><html lang="${window.QLI18N && QLI18N.lang() === 'ar' ? 'ar" dir="rtl' : 'en'}"><head><meta charset="utf-8"><title>${esc(title)}</title><style>${css}</style></head><body>${body}</body></html>`; }
+/* weekly order sheet: every item by category, with par and a blank column for each day (food and kitchen supplies print as two sheets) */
+const parOf = id => { const ms = Object.keys(W.inv).filter(m => m <= E.mo).sort().reverse(); for (const m of ms) { const p = num((W.inv[m][id] || {}).par); if (p != null) return p; } return null; };
+function weekSheetHtml(kind) {
+ const sup = kind === 'supplies', its = W.items.filter(i => QL.isSupply(i) === sup), cats = [...new Set([...W.settings.itemCats, ...its.map(i => i.cat || '')])].filter(c => its.some(i => (i.cat || '') === c));
+ const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+ const body = cats.map(c => `<tr class="cat"><td colspan="${5 + days.length}">${esc(T(c || 'Other'))}</td></tr>` + its.filter(i => (i.cat || '') === c).sort((a, b) => a.name.localeCompare(b.name)).map(i => { const p = parOf(i.id); return `<tr><td>${esc(i.name)}</td><td>${esc(i.sup || '')}</td><td class="n">${m2(E.ic[i.id] ? E.ic[i.id].cur : i.price)}</td><td>${esc(i.unit || '')}</td><td class="par">${p == null ? '' : q2(p)}</td>${days.map(() => '<td></td>').join('')}</tr>`; }).join('')).join('');
+ return `<div class="sh"><h1>${T(sup ? 'Weekly order sheet: kitchen supplies' : 'Weekly order sheet: food and kitchen')}</h1><div class="meta"><span>${T('Restaurant')}: <b>${esc(ctx.r.name)}</b></span><span>${T('Week from')}: ________</span><span>${T('Write the quantity to order under each day.')}</span></div><table><thead><tr><th>${T('Item')}</th><th>${T('Supplier')}</th><th>${T('Price')} (${C()})</th><th>${T('Package unit')}</th><th class="par">${T('Par')}</th>${days.map(d => `<th>${T(d)}</th>`).join('')}</tr></thead><tbody>${body || `<tr><td colspan="${5 + days.length}">${T('No items yet.')}</td></tr>`}</tbody></table><div class="foot"><span>${T('Ordered by')}: ____________________</span><span>${T('Signature')}: ____________</span></div></div>`;
+}
+const weekCss = sheetCss.replace('@page{size:A4 landscape;margin:8mm}', '') + '.sh tr.cat td{background:#e9e9e9;font-weight:700}.sh td.par,.sh th.par{font-size:10px;width:34px;text-align:center}.sh td.n{text-align:right}@page{size:A4 landscape;margin:8mm}';
 function fsOut(kind, key) {
+ if (kind === 'week') return {title: T(key === 'supplies' ? 'Weekly order sheet: kitchen supplies' : 'Weekly order sheet: food and kitchen'), html: weekSheetHtml(key), css: weekCss};
  if (kind === 'tpl') { const t = FS_T.find(x => x.k === key); return {title: T(t.t), html: fsSheetHtml(t), css: sheetCss}; }
  if (kind === 'clean') return {title: T('Cleaning schedule') + ' ' + T(key), html: cleanSheetHtml(key), css: sheetCss};
  if (kind === 'sop') { const s = FS_SOPS.find(x => x.k === key); return {title: 'SOP ' + T(s.t), html: sopHtml(s).html, css: sheetCss}; }
@@ -653,7 +670,7 @@ scr('inventory', 'Inventory', 'reports', () => {
 /* ORDER LIST */
 scr('orders', 'Order list', 'reports', () => {
  const by = {}; E.inv.rows.filter(r => r.order).forEach(r => (by[r.i.sup || T('(no supplier)')] = by[r.i.sup || T('(no supplier)')] || []).push(r));
- return head('Order list by supplier', 'Set the Par Level in INVENTORY. After the stock count, every item below its par appears here under its supplier, with the qty to order (in purchase unit).') +
+ return head('Order list by supplier', 'Set the Par Level in INVENTORY. After the stock count, every item below its par appears here under its supplier, with the qty to order (in purchase unit). The weekly order sheet lists every item by category with its par, to fill in by hand.', `<button type="button" class="ghost" data-fs="print|week|food">${T('Print weekly order sheet')}</button><button type="button" class="ghost" data-fs="print|week|supplies">${T('Print kitchen supplies sheet')}</button>`) +
   (Object.keys(by).length ? `<div class="qs-g3">${Object.entries(by).map(([s, rs]) => panel(esc(s), `<p class="qs-mute">${T('Lines to order')}: ${rs.length}</p><ol class="qs-top5">${rs.map(r => `<li><span>${esc(r.i.name)}</span><b>× ${q2(r.order)} ${esc(r.i.unit)}</b></li>`).join('')}</ol><button type="button" data-act="poFromList" data-sup="${esc(s)}">${T('Make purchase order')}</button>`)).join('')}</div>` : `<p class="qs-empty">${T('Nothing below par. Set Par Levels and count the stock in INVENTORY.')}</p>`);
 });
 
@@ -679,7 +696,8 @@ scr('consumption', 'Consumption', 'reports', () => {
   `<div class="qs-filters"><label>${T('From:')}<input type="date" data-ui="cons.from" value="${c.from}" min="${E.B.from}" max="${E.B.to}"></label><label>${T('To:')}<input type="date" data-ui="cons.to" value="${c.to}" min="${E.B.from}" max="${E.B.to}"></label><label>${T('Category:')}<select data-ui="cons.cat">${['All', ...W.settings.itemCats, 'Sub recipes'].map(x => `<option value="${esc(x)}"${x === c.cat ? ' selected' : ''}>${esc(T(x))}</option>`).join('')}</select></label></div>` +
   `<div id="qsCons" class="qs-printable"><h2 class="qs-printonly">${T('Consumption')} · ${esc(ctx.r.name)} · ${c.from} → ${c.to}</h2>` + kpis([[days, 'Days:'], [m2(tot), lab('Total cost', 1)]]) +
   tbl(['#', 'Item', 'Category', 'Unit', ['Consumption (kg)', 1], [lab('Cost', 1), 1], ['Avg per Day (kg)', 1]].map(x => Array.isArray(x) ? [T(x[0]), 1] : T(x)), rows.sort((a, b) => b.cost - a.cost).map((r, k) => `<tr>${td(k + 1, 1)}${td(esc(r.name))}${td(esc(r.cat))}${td(esc(r.unit))}${td(kg(r.g), 1)}${td(m2(r.cost), 1)}${td(kg(r.g / days), 1)}</tr>`), {empty: 'No sales or comps in these dates.'}) + `</div>` +
-  `<p class="qs-mute">${T('"All" = every raw item (sub recipes are already broken down). Pick "Sub recipes" to see the stocks and sauces used.')}</p>`;
+  `<p class="qs-mute">${T('"All" = every raw item (sub recipes are already broken down). Pick "Sub recipes" to see the stocks and sauces used.')}</p>` +
+  (() => { const sr = E.inv.rows.filter(r => r.sup && (r.open || r.purch || r.usage)); return panel('Kitchen supplies (from the stock count)', `<p class="qs-mute">${T('Gloves, tissues, chemicals and other non-food items. Used = opening + received - closing count in INVENTORY, for the selected month. Not part of the food cost; they go to their own line in the P&L.')}</p>` + tbl(['#', 'Item', 'Unit', ['Opening Qty', 1], ['Received', 1], ['Closing Qty', 1], ['Used', 1], [lab('Cost', 1), 1]].map(x => Array.isArray(x) ? [x[0].includes('(') ? x[0] : T(x[0]), 1] : T(x)), sr.map((r, k) => `<tr>${td(k + 1, 1)}${td(esc(r.i.name))}${td(esc(r.i.unit))}${td(q2(r.open), 1)}${td(q2(r.purch), 1)}${td(q2(r.closing), 1)}${td(q2(r.usage), 1)}${td(m2(r.usageCost), 1)}</tr>`), {empty: 'No kitchen supplies yet. Add them in ITEMS with the category Kitchen supplies.', foot: sr.length ? `<tfoot><tr><td colspan="7">${T('Total')}</td><td class="n"><b>${m2(E.inv.usageSup)}</b></td></tr></tfoot>` : ''})); })();
 });
 
 /* FOOD COST */
@@ -1101,7 +1119,7 @@ const ADD = {
  purchase: f => { const it = findItem(f.item); if (!it) return 'Item not found in ITEMS.'; W.purchases.push({id: uid(), date: f.date, inv: f.inv, item: it.id, qty: num(f.qty), price: num(f.price) ?? '', src: 'manual'}); },
  sale: f => { const d = findDish(f.dish); if (!d) return 'Dish not found in Main recipes.'; W.sales.push({id: uid(), date: f.date, time: f.time || '', dish: d.id, qty: num(f.qty), src: 'manual'}); },
  covers: f => { const n = num(f.n); if (n == null || n < 0) return 'Enter the number of guests.'; W.covers[f.date] = n; },
- waste: f => { const r = findRef(f.item); if (!r) return 'Item not found in ITEMS.'; W.waste.push({id: uid(), date: f.date, item: r[0] === 'I' ? r.slice(2) : r, g: num(f.g), type: f.type, reason: f.reason, notes: f.notes}); },
+ waste: f => { const r = findRef(f.item) || (findDish(f.item) && !findItem(f.item) ? 'M:' + findDish(f.item).id : null); if (!r) return 'Item not found in ITEMS, Sub recipes or Main recipes.'; W.waste.push({id: uid(), date: f.date, item: r[0] === 'I' ? r.slice(2) : r, g: num(f.g), type: f.type, reason: f.reason, notes: f.notes}); },
  comp: f => { const d = findDish(f.dish); if (!d) return 'Dish not found in Main recipes.'; W.comps.push({id: uid(), date: f.date, dish: d.id, qty: num(f.qty), reason: f.reason, by: f.by}); },
  staff: f => { W.staff.push({id: uid(), name: f.name.trim(), pos: f.pos, dept: f.dept, salary: num(f.salary) ?? '', ss: num(f.ss) ?? '', allow: num(f.allow) ?? '', start: f.start, end: ''}); },
  extra: f => { if (!f.emp) return 'Add the employee to the roster first.'; W.extras.push({id: uid(), date: f.date, emp: f.emp, type: f.type, amount: num(f.amount), notes: f.notes}); },
