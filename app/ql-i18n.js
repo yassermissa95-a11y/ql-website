@@ -1963,6 +1963,12 @@ const AR = {
 "Due in the next 14 days": "مستحقة خلال 14 يومًا",
 "Add service task": "أضف مهمة صيانة",
 "Add repair": "أضف إصلاحًا",
+"1 to 4°C, humidity 75 to 85%": "من 1 إلى 4°م، رطوبة من 75 إلى 85%",
+"10 to 21°C, humidity 50 to 60%": "من 10 إلى 21°م، رطوبة من 50 إلى 60%",
+"If it reads outside the limit: check the cabinet door, seal and settings, and tell the manager. If the cabinet cannot hold 1 to 4°C, move the meat to a chiller.": "إذا كانت القراءة خارج الحد: افحص باب الخزانة وعازلها وإعداداتها وأبلغ المدير. إذا لم تحافظ الخزانة على 1 إلى 4°م، انقل اللحم إلى البرّاد.",
+"If it reads outside the limit: improve the ventilation, move heat- or damp-sensitive stock, check for damp, mould and pests, and tell the manager.": "إذا كانت القراءة خارج الحد: حسّن التهوية، وانقل البضاعة الحساسة للحرارة أو الرطوبة، وافحص الرطوبة والعفن والآفات، وأبلغ المدير.",
+"Aligned with the Qatar MOPH Food Safety Code of Practice": "متوافق مع دليل وزارة الصحة العامة في قطر لسلامة الغذاء",
+"Frozen food received at -18°C or colder (hard frozen)": "يُستلم الطعام المجمّد على -18°م أو أبرد (مجمّد صلب)",
 };
 const KEY = 'ql-lang';
 let lang = 'en';
