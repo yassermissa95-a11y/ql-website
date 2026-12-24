@@ -88,6 +88,15 @@ html[dir=rtl] .qs-md[aria-expanded=false] .arr{transform:rotate(90deg)}
 .pl tr.big td{font-size:15px;background:var(--sel)!important}
 .pl td:first-child{min-width:260px}
 .pl .qs-in{min-width:84px}
+/* tables that fit the screen: no sideways scrolling, compact cells and wrapped headings */
+.qs-tbl.fit{overflow-x:hidden}
+.qs-tbl.fit table{min-width:0;table-layout:auto;font-size:clamp(10px,0.78vw,12.5px)}
+.qs-tbl.fit th{min-width:0;padding:6px 4px;font-size:clamp(9.5px,0.72vw,11.5px);hyphens:auto;overflow-wrap:anywhere}
+.qs-tbl.fit td{padding:4px 4px}
+.qs-tbl.fit .n{white-space:normal}
+.qs-tbl.fit .qs-in{min-width:0;padding:3px 4px;font-size:inherit;min-height:28px}
+.pl.fit td:first-child{min-width:0;width:15%}
+.qs-tbl.fit td:first-child{overflow-wrap:anywhere}
 
 .qs-in{min-height:34px;padding:5px 8px;font-size:14px;border-radius:8px;background:var(--bg);border:1px solid var(--line);width:100%;min-width:90px}
 .qs-in:hover{border-color:var(--acc)}
@@ -281,6 +290,12 @@ html[dir=rtl] .tk-scale .z1{border-radius:0 4px 4px 0}html[dir=rtl] .tk-scale .z
 /* steel boards */
 .pass-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;margin-top:22px}
 @media(max-width:900px){.pass-grid{grid-template-columns:minmax(0,1fr)}}
+.pass-grid>section:nth-child(3){grid-column:1/-1}
+.qs-certban{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;margin:0 0 14px;padding:10px 14px;border-radius:10px;background:color-mix(in srgb,var(--bad) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--bad) 45%,transparent);color:var(--ink);text-decoration:none;font-size:14px}
+.qs-certban b{color:var(--bad)}
+.qs-certban span{color:var(--mute);font-size:13px}
+.qs-tbl tr.due td{background:color-mix(in srgb,var(--bad) 10%,transparent)!important}
+.qs-tbl tr.due td:first-child{box-shadow:inset 3px 0 0 var(--bad)}
 .steel{background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:18px 20px;min-width:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.06);animation:tkUp .6s ease-out both;animation-delay:.45s}
 .pass>.steel{margin-top:16px;animation-delay:.6s}
 .steel h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-family:Manrope,sans-serif;font-weight:700;color:#cfd5da;margin-bottom:10px;display:flex;align-items:center;gap:10px}

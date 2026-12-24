@@ -7,18 +7,21 @@
 const QL = window.QL = window.QL || {};
 
 /* ---------- fixed lists (generic lists from the templates, no client data) ---------- */
-QL.ALG = ['Gluten','Dairy','Egg','Tree Nuts','Peanut','Fish','Shellfish','Soy','Sesame','Celery','Mustard','Sulphites'];
-QL.ITEM_CATS = ['Poultry','Meat','Seafood','Dairy & Cheese','Eggs','Vegetables','Fruits','Herbs','Bread & Bakery','Chocolate & Pastry','Oils, Vinegar & Sauces','Spices & Salt','Nuts & Dried Fruit','Dry Goods & Pasta','Frozen & Others'];
+QL.ALG = ['Gluten','Dairy','Egg','Tree Nuts','Peanut','Fish','Shellfish','Soy','Sesame','Celery','Mustard','Sulphites','Lupin','Molluscs'];
+QL.ITEM_CATS = ['Poultry','Meat','Seafood','Dairy & Cheese','Eggs','Vegetables','Fruits','Herbs','Bread & Bakery','Chocolate & Pastry','Oils, Vinegar & Sauces','Spices & Salt','Nuts & Dried Fruit','Dry Goods & Pasta','Frozen & Others','Kitchen supplies'];
+QL.SUPPLIES = 'Kitchen supplies';
+QL.isSupply = it => !!it && it.cat === QL.SUPPLIES;
+QL.isBevLoc = loc => /bar|barista|beverage/i.test(String(loc || ''));
 QL.MENU_CATS = ['Starters','Soups','Salads','Mains','Pasta & Risotto','Sides','Desserts','Bakery','Beverages','Others'];
 QL.WASTE_REASONS = ['Spoilage / Expired','Over-production','Prep / Trim loss','Cooking error','Dropped / Damaged','Customer return','Other'];
-QL.COMP_REASONS = ['Guest recovery / complaint','VIP / Owner','Staff meal','Tasting / Menu trial','Marketing / Influencer','Birthday / Celebration','Other'];
+QL.COMP_REASONS = ['Guest recovery / complaint','VIP / Owner','Tasting / Menu trial','Marketing / Influencer','Birthday / Celebration','Other'];
 QL.DEPTS = ['Kitchen','Service','Management','Other'];
 QL.EXTRA_TYPES = ['Overtime','Bonus','Other'];
 QL.UNITS = [['g','Weight',1],['kg','Weight',1000],['mg','Weight',0.001],['oz','Weight',28.3495],['lb','Weight',453.592],['ml','Volume',1],['cl','Volume',10],['dl','Volume',100],['l','Volume',1000],['tsp','Volume',5],['tbsp','Volume',15],['cup (metric)','Volume',250],['cup (US)','Volume',236.588],['fl oz','Volume',29.5735],['pint (US)','Volume',473.176],['quart (US)','Volume',946.353],['gallon (US)','Volume',3785.41]];
 QL.DENSITIES = [['Water',1],['Stock / broth',1],['Milk (full fat)',1.03],['Cream 35%',1],['Yogurt',1.04],['Olive oil',0.91],['Vegetable / sunflower oil',0.92],['Butter (melted)',0.91],['Butter (solid)',0.96],['Honey',1.42],['Maple syrup',1.32],['Glucose syrup',1.4],['Soy sauce',1.16],['Vinegar',1.01],['Wine',0.99],['Lemon juice',1.03],['Egg (whole, beaten)',1.03],['Egg white',1.03],['Egg yolk',1.03],['Sugar (granulated)',0.84],['Brown sugar (packed)',0.9],['Icing sugar',0.48],['Flour (all-purpose)',0.51],['Corn starch',0.47],['Cocoa powder',0.36],['Rice (raw)',0.85],['Salt (fine)',1.2],['Baking powder',0.8],['Baking soda',1.15],['Dry yeast',0.6],['Rolled oats',0.38],['Parmesan (grated)',0.42]];
 QL.PL_ROWS = [
  ['h','OCCUPANCY & UTILITIES'],['rent','Rent'],['elec','Electricity'],['gen','Generator Subscription'],['water','Water'],['gas','Gas'],['net','Internet & Phone'],
- ['h','OPERATIONS'],['rep','Repairs & Maintenance'],['clean','Cleaning & Chemicals'],['pack','Packaging & Takeaway'],['deliv','Delivery App Commissions'],['card','Card & Bank Fees'],['small','Smallwares & Kitchen Equipment'],
+ ['h','OPERATIONS'],['rep','Repairs & Maintenance (from MAINTENANCE)'],['supplies','Kitchen supplies (from INVENTORY)'],['clean','Cleaning & Chemicals'],['pack','Packaging & Takeaway'],['deliv','Delivery App Commissions'],['card','Card & Bank Fees'],['small','Smallwares & Kitchen Equipment'],
  ['h','MARKETING'],['adv','Advertising & Social Media'],
  ['h','ADMINISTRATION'],['acc','Accountant'],['lic','Licences & Permits'],['ins','Insurance'],['tax','Municipality & Taxes'],
  ['h','OTHER EXPENSES (type the name)'],['o1','Other expense 1'],['o2','Other expense 2'],['o3','Other expense 3'],['o4','Other expense 4']
@@ -42,7 +45,7 @@ QL.CHECKS = {
 QL.ROLES = {owner:'Owner',gm:'General Manager',exec:'Executive Chef',head:'Head Chef',sous:'Sous Chef',pm:'Purchasing Manager'};
 QL.USER_ROLES = ['gm','exec','head','sous','pm'];
 QL.MAX_USERS = 5;
-const PERM = {pl:['owner','gm','exec'],labour:['owner','gm','exec'],del:['owner','exec','head'],users:['owner'],billing:['owner'],settings:['owner','gm','exec']};
+const PERM = {alldept:['owner','gm','exec'],pl:['owner','gm','exec'],labour:['owner','gm','exec'],del:['owner','exec','head'],users:['owner'],billing:['owner'],settings:['owner','gm','exec']};
 QL.can = (role, what) => (PERM[what] || []).includes(role);
 
 /* ---------- helpers ---------- */
@@ -145,10 +148,11 @@ QL.blankWS = () => ({
  dens: QL.DENSITIES.map(([ing, d]) => ({id: QL.uid(), ing, d, link: '', note: ''})),
  orders: [], grn: [], credits: [],
  equip: [{id: QL.uid(), name: 'Fridge 1', kind: 'chiller'}, {id: QL.uid(), name: 'Freezer 1', kind: 'freezer'}],
+ repairs: [], maint: [], transfers: [],
  temps: [], checks: {}, haccp: [], prep: {}, covers: {}, events: [], rota: {}, leave: [], tasks: [], batches: [], fsLog: {}, cleanLog: {}, sops: {}, certs: [], sickCerts: [], log: [], seq: {}
 });
 /* demo: a sample Lebanese restaurant so every screen can be tried hands-on (generic sample data, not a client) */
-QL.DEMO_V = 2;
+QL.DEMO_V = 3;
 QL.demoWS = () => {
  const W = QL.blankWS(), today = QL.today(), mo = today.slice(0, 7), pm = QL.addMonths(mo, -1);
  let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
@@ -271,6 +275,18 @@ QL.demoWS = () => {
  return W;
 };
 
+/* ---------- departments: a workspace narrowed to some locations (Kitchen, Bar, Barista) ---------- */
+QL.locOf = (W, x) => (x && x.loc) || ((W.settings && W.settings.locations) || ['Main Kitchen'])[0];
+QL.deptView = (W, pred) => {
+ if (typeof pred === 'string') { const d = pred; pred = l => l === d; }
+ const items = W.items.filter(i => pred(QL.locOf(W, i))), iid = new Set(items.map(i => i.id));
+ const mains = W.mains.filter(m => pred(QL.locOf(W, m))), mid = new Set(mains.map(m => m.id));
+ const subs = W.subs.filter(s => pred(QL.locOf(W, s))), sid = new Set(subs.map(s => s.id));
+ const okW = w => { const r = String(w.item); return r.startsWith('S:') ? sid.has(r.slice(2)) : r.startsWith('M:') ? mid.has(r.slice(2)) : iid.has(r); };
+ return {...W, items, mains, subs, sales: W.sales.filter(s => mid.has(s.dish)), comps: W.comps.filter(c => mid.has(c.dish)), purchases: W.purchases.filter(p => iid.has(p.item)), waste: W.waste.filter(okW),
+  orders: W.orders.filter(o => !(o.lines || []).length || o.lines.some(l => iid.has(l.item))), grn: W.grn.filter(g => !(g.lines || []).length || g.lines.some(l => iid.has(l.item))), credits: W.credits.filter(c => iid.has(c.item)), batches: (W.batches || []).filter(b => sid.has(b.sub)), deptOf: pred};
+};
+
 /* ---------- engine ---------- */
 QL.engine = function (W, opts = {}) {
  const st = W.settings, mo = opts.month || st.month, B = QL.monthBounds(mo);
@@ -283,8 +299,9 @@ QL.engine = function (W, opts = {}) {
  /* purchases in entry order sorted by date (template: last row wins) */
  const P = W.purchases.map((p, i) => ({p, i})).sort((a, b) => a.p.date < b.p.date ? -1 : a.p.date > b.p.date ? 1 : a.i - b.i).map(x => x.p);
  E.purchasesSorted = P;
- const lastInv = {};
- P.forEach(p => { if (num(p.price) != null && p.src !== 'cn') lastInv[p.item] = +p.price; });
+ const lastInv = {}, prevInv = {};
+ P.forEach(p => { if (num(p.price) != null && p.src !== 'cn' && p.src !== 'tr') { if (lastInv[p.item] != null) prevInv[p.item] = lastInv[p.item]; lastInv[p.item] = +p.price; } });
+ E.prevInv = prevInv;
 
  /* ITEMS + YIELD TEST + COSTING AUTOMATIC */
  const IC = E.ic = {};
@@ -294,8 +311,10 @@ QL.engine = function (W, opts = {}) {
   const apG = N(i.qty) > 0 ? cur / i.qty : 0;
   const yld = N(i.ap) > 0 ? N(i.ep) / i.ap : 1;
   const epG = yld > 0 ? apG / yld : apG;
-  const chg = (last != null && N(i.price) !== 0) ? last / i.price - 1 : null;
-  IC[i.id] = {last, cur, apG, yld, waste: 1 - yld, epG, epKg: epG * 1000, chg};
+  /* price change: the last invoice against the invoice before it (or the price before the last update in ITEMS) */
+  const ref = prevInv[i.id] != null ? prevInv[i.id] : (num(i.prevPrice) != null ? +i.prevPrice : N(i.price));
+  const chg = (last != null && ref) ? last / ref - 1 : null;
+  IC[i.id] = {last, cur, apG, yld, waste: 1 - yld, epG, epKg: epG * 1000, chg, ref};
  });
 
  /* Sub recipes (levelled, no circular references) */
@@ -364,6 +383,7 @@ QL.engine = function (W, opts = {}) {
  const purchQty = {}; E.purchM.forEach(p => purchQty[p.item] = (purchQty[p.item] || 0) + N(p.qty));
  E.wasteCostG = w => {
   if (String(w.item).startsWith('S:')) { const s = subBy[w.item.slice(2)]; return s ? E.subCalc(s).perG : 0; }
+  if (String(w.item).startsWith('M:')) { const m = MC[w.item.slice(2)]; return m ? m.cps : 0; }
   const c = IC[w.item]; if (!c) return 0; return w.type === 'PREPARED' ? c.epG : c.apG;
  };
  E.wasteCost = w => N(w.g) * E.wasteCostG(w);
@@ -372,6 +392,11 @@ QL.engine = function (W, opts = {}) {
  const wasteByItem = {}, wasteG = {};
  E.wasteM.forEach(w => { wasteByItem[w.item] = (wasteByItem[w.item] || 0) + E.wasteCost(w); const k = w.item + '|' + (w.type === 'PREPARED' ? 'P' : 'R'); wasteG[k] = (wasteG[k] || 0) + N(w.g); });
  E.wasteByItem = wasteByItem;
+ /* wasted sub recipes (grams) and dishes (portions) come off their ingredients' stock, through the recipes */
+ const addUse = (use, ref, g, depth) => { if (depth > 8 || !g) return; const id = ref.slice(2); if (ref[0] === 'I') { use[id] = (use[id] || 0) + g; return; } const s = subBy[id]; if (!s) return; const out = E.subCalc(s).out; if (!(out > 0)) return; (s.lines || []).forEach(l => addUse(use, l.r, N(l.q) * g / out, depth + 1)); };
+ E.wasteExplode = list => { const use = {}; list.forEach(w => { const r = String(w.item); if (r.startsWith('S:')) addUse(use, r, N(w.g), 0); else if (r.startsWith('M:')) { const m = mainBy[r.slice(2)]; if (!m) return; const div = Math.max(1, N(m.serv)); (m.lines || []).forEach(l => addUse(use, l.r, N(l.q) / div * N(w.g), 0)); } }); return use; };
+ const wasteEP = E.wasteEP = E.wasteExplode(E.wasteM);
+ E.wasteItemCost = id => (wasteByItem[id] || 0) + (wasteEP[id] || 0) * (IC[id] ? IC[id].epG : 0);
  E.compCostPer = c => MC[c.dish] ? MC[c.dish].cps : 0;
  E.compsM = W.comps.filter(c => inM(c.date));
  E.compsMonthTotal = E.compsM.reduce((t, c) => t + N(c.qty) * E.compCostPer(c), 0);
@@ -389,17 +414,19 @@ QL.engine = function (W, opts = {}) {
    const useEP = ex.x.use[i.id] || 0, y = c.yld > 0 ? c.yld : 1;
    const rawW = month === mo ? (wasteG[i.id + '|R'] || 0) : ex.wasteGrams(i.id, 'R');
    const prepW = month === mo ? (wasteG[i.id + '|P'] || 0) : ex.wasteGrams(i.id, 'P');
-   const auto = N(i.qty) > 0 ? Math.round((open + purch - (useEP / y + rawW + prepW / y) / i.qty) * 100) / 100 : Math.round((open + purch) * 100) / 100;
+   const wEP = (month === mo ? wasteEP : ex.wasteEP)[i.id] || 0;
+   const auto = N(i.qty) > 0 ? Math.round((open + purch - (useEP / y + rawW + prepW / y + wEP / y) / i.qty) * 100) / 100 : Math.round((open + purch) * 100) / 100;
    const counted = r.chk === 'x' && num(r.count) != null;
    const closing = counted ? +r.count : auto;
    const usage = open + purch - closing, uc = c.cur;
    const par = num(r.par);
    const order = par != null && par > 0 && par - closing > 0 ? Math.round((par - closing) * 100) / 100 : null;
    const diff = counted ? +r.count - auto : null;
-   return {i, r, open, purch, closing, usage, uc, usageCost: usage * uc, closeVal: closing * uc, openVal: open * uc, par, order, auto, chk: r.chk || '', count: r.count, diff, diffVal: diff == null ? null : diff * uc, next: closing};
+   return {i, r, sup: QL.isSupply(i), bev: QL.isBevLoc(QL.locOf(W, i)), open, purch, closing, usage, uc, usageCost: usage * uc, closeVal: closing * uc, openVal: open * uc, par, order, auto, chk: r.chk || '', count: r.count, diff, diffVal: diff == null ? null : diff * uc, next: closing};
   });
   const sum = k => rows.reduce((t, x) => t + N(x[k]), 0);
-  return {rows, usageCost: sum('usageCost'), closeVal: sum('closeVal'), openVal: sum('openVal'), diffVal: sum('diffVal'), notChecked: rows.filter(x => !x.chk).length, toOrder: rows.filter(x => x.order).length, hasData: !!W.inv[month]};
+  const sumIf = (k, f) => rows.filter(f).reduce((t, x) => t + N(x[k]), 0);
+  return {rows, usageCost: sum('usageCost'), usageFood: sumIf('usageCost', x => !x.sup), usageSup: sumIf('usageCost', x => x.sup), closeVal: sum('closeVal'), openVal: sum('openVal'), diffVal: sum('diffVal'), notChecked: rows.filter(x => !x.chk).length, toOrder: rows.filter(x => x.order).length, hasData: !!W.inv[month]};
  };
  E.invPurchQty = id => purchQty[id] || 0;
  E.wasteGrams = (id, t) => wasteG[id + '|' + t] || 0;
@@ -410,12 +437,15 @@ QL.engine = function (W, opts = {}) {
  const qtySold = {}; E.salesM.forEach(s => qtySold[s.dish] = (qtySold[s.dish] || 0) + N(s.qty));
  E.qtySold = qtySold;
  E.foodCost = (() => {
-  const act = W.actual[mo] || {};
+  const act = W.actual[mo] || {}, compQ = {}, wasteQ = {};
+  E.compsM.forEach(c => compQ[c.dish] = (compQ[c.dish] || 0) + N(c.qty));
+  E.wasteM.forEach(w => { const r = String(w.item); if (r.startsWith('M:')) wasteQ[r.slice(2)] = (wasteQ[r.slice(2)] || 0) + N(w.g); });
   const rows = W.mains.map(m => {
    const c = MC[m.id], q = qtySold[m.id] || 0, price = N(m.price), sales = q * price, theo = q * c.cps;
+   const cq = compQ[m.id] || 0, wq = wasteQ[m.id] || 0, compC = cq * c.cps, wasteC = wq * c.cps, theoAll = theo + compC + wasteC;
    const a = num(act[m.id]);
    const cm = price > 0 ? price - c.cps : null;
-   return {m, c, q, price, sales, cps: c.cps, theo, theoPct: sales ? theo / sales : null, act: a, actPct: a != null && sales ? a / sales : null, varV: a != null ? a - theo : null, varP: a != null && sales ? a / sales - theo / sales : null, cm, tm: cm == null ? null : q * cm};
+   return {m, c, q, price, sales, cps: c.cps, theo, theoPct: sales ? theo / sales : null, cq, wq, compC, wasteC, theoAll, theoAllPct: sales ? theoAll / sales : null, act: a, actPct: a != null && sales ? a / sales : null, varV: a != null ? a - theo : null, varP: a != null && sales ? a / sales - theo / sales : null, cm, tm: cm == null ? null : q * cm};
   });
   const totQ = rows.reduce((t, r) => t + r.q, 0), totM = rows.reduce((t, r) => t + N(r.tm), 0);
   const sold = rows.filter(r => r.q > 0).length, avgM = totQ ? totM / totQ : 0;
@@ -426,8 +456,8 @@ QL.engine = function (W, opts = {}) {
    r.cls = !r.pop || !r.prof ? '' : (r.pop === 'High' ? (r.prof === 'High' ? 'STAR' : 'PLOWHORSE') : (r.prof === 'High' ? 'PUZZLE' : 'DOG'));
   });
   const sales = rows.reduce((t, r) => t + r.sales, 0), theo = rows.reduce((t, r) => t + r.theo, 0);
-  const actual = E.inv.usageCost;
-  return {rows, totQ, totM, sold, avgM, sales, theo, theoPct: sales ? theo / sales : 0, actual, actPct: sales ? actual / sales : 0, varV: actual - theo, varP: (sales ? actual / sales : 0) - (sales ? theo / sales : 0),
+  const actual = E.inv.usageFood, theoAll = theo + E.compsMonthTotal + E.wasteMonthTotal;
+  return {rows, totQ, totM, sold, avgM, sales, theo, theoPct: sales ? theo / sales : 0, theoAll, theoAllPct: sales ? theoAll / sales : 0, actual, actPct: sales ? actual / sales : 0, varV: actual - theoAll, varP: (sales ? actual / sales : 0) - (sales ? theoAll / sales : 0),
    waste: E.wasteMonthTotal, wastePct: sales ? E.wasteMonthTotal / sales : 0, varAfterWaste: actual - theo - E.wasteMonthTotal, purch: E.purchMonthTotal, openVal: E.inv.openVal, closeVal: E.inv.closeVal,
    itemActSum: rows.reduce((t, r) => t + N(r.act), 0), comps: E.compsMonthTotal, compsPct: sales ? E.compsMonthTotal / sales : 0, varAfterAll: actual - theo - E.wasteMonthTotal - E.compsMonthTotal};
  })();
@@ -454,7 +484,7 @@ QL.engine = function (W, opts = {}) {
   P.forEach(p => {
    if (p.src === 'cn' || num(p.price) == null) return;
    const it = itemBy[p.item]; if (!it) return;
-   const before = prev[p.item] != null ? prev[p.item] : N(it.price);
+   const before = prev[p.item] != null ? prev[p.item] : (num(it.price0) != null ? +it.price0 : N(it.price));
    if (before && Math.abs(+p.price / before - 1) > 0.00001) out.push({p, it, before, after: +p.price, chg: +p.price / before - 1, alert: +p.price / before - 1 > st.alert ? 'RISE' : (+p.price / before - 1 < -st.alert ? 'DROP' : '')});
    prev[p.item] = +p.price;
   });
@@ -467,7 +497,7 @@ QL.engine = function (W, opts = {}) {
   const rows = W.items.map(i => {
    const c = IC[i.id], ir = E.inv.rows.find(x => x.i.id === i.id), useEP = X.use[i.id] || 0;
    const actG = ir ? ir.usage * N(i.qty) : null, theoG = c.yld > 0 ? useEP / c.yld : useEP;
-   const actC = ir ? ir.usageCost : null, theoC = useEP * c.epG, v = actC == null ? null : actC - theoC, w = wasteByItem[i.id] || 0;
+   const actC = ir ? ir.usageCost : null, theoC = useEP * c.epG, v = actC == null ? null : actC - theoC, w = E.wasteItemCost(i.id);
    return {i, actG, theoG, actC, theoC, v, vp: v != null && actC ? v / actC : null, w, unexp: v == null ? null : v - w};
   });
   const s = k => rows.reduce((t, r) => t + N(r[k]), 0);
@@ -490,24 +520,30 @@ QL.engine = function (W, opts = {}) {
  E.pnl = (() => {
   const y = B.y, pl = W.pl[y] || {}, M = [...Array(12)].map((_, k) => QL.monthBounds(y + '-' + String(k + 1).padStart(2, '0')));
   const row = key => M.map((_, k) => num((pl[key] || [])[k]));
-  const food = M.map(b => W.sales.filter(s => s.date >= b.from && s.date <= b.to).reduce((t, s) => t + E.saleValue(s), 0));
-  const bev = row('bev').map(N), oth = row('other').map(N), rev = food.map((f, k) => f + bev[k] + oth[k]);
-  const openIn = row('open'), closeIn = row('close');
+  const inB = (d, b) => d && d >= b.from && d <= b.to;
+  const bevDish = id => QL.isBevLoc(QL.locOf(W, mainBy[id]));
+  const food = M.map(b => W.sales.filter(s => inB(s.date, b) && !bevDish(s.dish)).reduce((t, s) => t + E.saleValue(s), 0));
+  const bev = M.map(b => W.sales.filter(s => inB(s.date, b) && bevDish(s.dish)).reduce((t, s) => t + E.saleValue(s), 0));
+  const oth = row('other').map(N), rev = food.map((f, k) => f + bev[k] + oth[k]);
   const monthKey = k => y + '-' + String(k + 1).padStart(2, '0');
   const invOf = k => monthKey(k) === mo ? E.inv : (!opts.lite && W.inv[monthKey(k)] ? E.invMonth(monthKey(k)) : null);
-  const openU = M.map((b, k) => openIn[k] != null ? openIn[k] : (invOf(k) ? invOf(k).openVal : null));
-  const purch = M.map(b => W.purchases.filter(p => p.date >= b.from && p.date <= b.to).reduce((t, p) => t + E.purchTotal(p), 0));
-  const closeU = M.map((b, k) => closeIn[k] != null ? closeIn[k] : (invOf(k) ? invOf(k).closeVal : null));
-  const fcost = M.map((b, k) => openU[k] != null && closeU[k] != null ? openU[k] + purch[k] - closeU[k] : purch[k]);
+  /* cost of food, cost of beverage and kitchen supplies: stock used (opening + purchases - closing) from INVENTORY, or purchases where no stock record exists */
+  const grp = it => QL.isSupply(it) ? 'sup' : QL.isBevLoc(QL.locOf(W, it)) ? 'bev' : 'food';
+  const purchG = g => M.map(b => W.purchases.filter(p => inB(p.date, b) && itemBy[p.item] && grp(itemBy[p.item]) === g).reduce((t, p) => t + E.purchTotal(p), 0));
+  const costOf = g => { const pu = purchG(g); return M.map((b, k) => { const iv = invOf(k); return iv ? iv.rows.filter(r => grp(r.i) === g).reduce((t, r) => t + r.usageCost, 0) : pu[k]; }); };
+  const purch = M.map(b => W.purchases.filter(p => inB(p.date, b)).reduce((t, p) => t + E.purchTotal(p), 0));
+  const fcost = costOf('food'), bcost = costOf('bev'), supc = costOf('sup');
   const after = k => monthKey(k) > mo;
   const lab = key => M.map((b, k) => after(k) ? 0 : W.staff.reduce((t, s) => t + N(s[key]) * E.daysWorked(s, b) / b.days, 0));
   const sal = lab('salary'), ss = lab('ss'), al = lab('allow'), ot = M.map(b => E.extrasIn(b));
   const labour = M.map((b, k) => sal[k] + ss[k] + al[k] + ot[k]);
   const opex = {}; QL.PL_ROWS.forEach(([k]) => { if (k !== 'h') opex[k] = row(k).map(N); });
+  opex.rep = M.map(b => (W.repairs || []).filter(r => inB(r.date, b)).reduce((t, r) => t + N(r.cost), 0));
+  opex.supplies = supc;
   const opexT = M.map((b, k) => Object.values(opex).reduce((t, a) => t + a[k], 0));
-  const gp = rev.map((r, k) => r - fcost[k]), net = gp.map((g, k) => g - labour[k] - opexT[k]);
+  const gp = rev.map((r, k) => r - fcost[k] - bcost[k]), net = gp.map((g, k) => g - labour[k] - opexT[k]);
   const pct = (a, k) => rev[k] ? a[k] / rev[k] : null;
-  return {y, M, food, bev, oth, rev, openIn, openU, purch, closeIn, closeU, fcost, gp, sal, ss, al, ot, labour, opex, opexT, net, prime: fcost.map((f, k) => f + labour[k]), pct, names: pl.names || {}, mi: B.m - 1};
+  return {y, M, food, bev, oth, rev, purch, fcost, bcost, supc, gp, sal, ss, al, ot, labour, opex, opexT, net, prime: fcost.map((f, k) => f + bcost[k] + labour[k]), pct, names: pl.names || {}, mi: B.m - 1};
  })();
  return E;
 };
