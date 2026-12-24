@@ -1047,7 +1047,7 @@ const AR = {
 "QL activates your subscription and the system opens.": "تفعّل QL اشتراكك ويفتح النظام.",
 "Payment details": "تفاصيل الدفع",
 "Preview": "معاينة",
-"This is a preview without the payment server. To see the full system now, open the free demo or activate this workspace for testing.": "هذه معاينة من دون خادم الدفع. لرؤية النظام كاملًا الآن، افتح النسخة المجانية أو فعّل مساحة العمل هذه للتجربة.",
+"This is a preview without the payment server. To see the full system now, open the free demo.": "هذه معاينة من دون خادم الدفع. لرؤية النظام كاملًا الآن، افتح النسخة المجانية.",
 "Activate for testing (preview only)": "فعّل للتجربة (معاينة فقط)",
 "Workspace activated for testing.": "تم تفعيل مساحة العمل للتجربة.",
 "Sample kitchen (demo)": "مطبخ تجريبي (نسخة مجانية)",

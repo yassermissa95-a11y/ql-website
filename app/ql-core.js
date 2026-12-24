@@ -75,6 +75,8 @@ const LS = QL.LS = {
 const AKEY = 'qls-accounts-v1', SKEY = 'qls-session-v1';
 QL.accounts = () => LS.get(AKEY) || {restaurants: {}};
 QL.saveAccounts = a => LS.set(AKEY, a);
+/* the test activate button is gone: accounts it opened go back to waiting for payment */
+(() => { const a = QL.accounts(); let ch = false; Object.values(a.restaurants || {}).forEach(r => { if (r.activatedBy === 'preview') { r.status = 'pending'; delete r.activatedAt; delete r.activatedBy; ch = true; } }); if (ch) QL.saveAccounts(a); })();
 async function hash(s) {
  const str = 'ql-preview:' + s;
  try { const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(str)); return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join(''); }
