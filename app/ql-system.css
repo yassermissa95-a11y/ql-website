@@ -482,3 +482,8 @@ body.qs-printing #qsSheet.qs-print-now{display:block!important}
 .qs-warn{color:#b9770e;font-weight:600}
 .qs-ro{background:transparent;border-style:dashed}
 .qs-sub{margin:1rem 0 .3rem}
+/* food safety */
+tr.expired td{background:rgba(192,57,43,.10);color:#a93226}
+tr.due td{background:rgba(214,137,16,.12)}
+.fs-sheetprev{overflow:auto;border:1px solid var(--line,#e3ded5);border-radius:8px;background:#fff;color:#111;max-height:520px}
+.fs-sheetprev .sh{padding:10px 12px}
