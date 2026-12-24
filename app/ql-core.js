@@ -152,7 +152,7 @@ QL.blankWS = () => ({
  temps: [], checks: {}, haccp: [], prep: {}, covers: {}, events: [], rota: {}, leave: [], tasks: [], batches: [], fsLog: {}, cleanLog: {}, sops: {}, certs: [], sickCerts: [], log: [], seq: {}
 });
 /* demo: a sample Lebanese restaurant so every screen can be tried hands-on (generic sample data, not a client) */
-QL.DEMO_V = 3;
+QL.DEMO_V = 4;
 QL.demoWS = () => {
  const W = QL.blankWS(), today = QL.today(), mo = today.slice(0, 7), pm = QL.addMonths(mo, -1);
  let seed = 7; const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
@@ -174,7 +174,9 @@ QL.demoWS = () => {
  I('let', 'Romaine lettuce', 'Sample Produce', 'Vegetables', 'kg', 3, 1000, 750);
  I('pot', 'Potato', 'Sample Produce', 'Vegetables', 'kg', 1.2, 1000, 820);
  I('par', 'Parsley', 'Sample Produce', 'Herbs', 'kg', 5, 1000, 700);
- I('min', 'Mint', 'Sample Produce', 'Herbs', 'kg', 8, 1000, 600, 'Bar');
+ I('min', 'Mint', 'Sample Produce', 'Herbs', 'kg', 8, 1000, 600);
+ I('lemb', 'Lemon (bar)', 'Sample Produce', 'Fruits', 'kg', 2.5, 1000, 450, 'Bar');
+ I('minb', 'Mint (bar)', 'Sample Produce', 'Herbs', 'kg', 8, 1000, 600, 'Bar');
  I('brd', 'Arabic bread', 'Sample Bakery', 'Bread & Bakery', 'kg', 2.5, '', '', 'Main Kitchen', ['Gluten']);
  I('oli', 'Olive oil', 'Sample Dry Store', 'Oils, Vinegar & Sauces', 'l', 9);
  I('veg', 'Vegetable oil', 'Sample Dry Store', 'Oils, Vinegar & Sauces', 'l', 3);
@@ -202,7 +204,7 @@ QL.demoWS = () => {
  main('grl', 'Mixed grill', 'Mains', 22, [['lam', 180], ['chb', 120], ['bee', 100], ['tou', 30], ['brd', 60], ['tom', 40], ['sal', 3]], 'Grill the lamb, chicken and kafta to order. Serve with toum, grilled tomato and bread.');
  main('rch', 'Roast chicken with mash', 'Mains', 18, [['chb', 220], ['mas', 180], ['but', 10], ['sal', 2]], 'Season the chicken and roast at 200°C to 75°C core.\nRest 5 minutes.\nPlate with warm mash.');
  main('flw', 'Flat white', 'Beverages', 4.5, [['cof', 18], ['mil', 180]], 'Double espresso with steamed milk.', 'Barista');
- main('lmn', 'Lemon and mint', 'Beverages', 4, [['lem', 120], ['min', 6]], 'Blend lemon juice, mint and ice.', 'Bar');
+ main('lmn', 'Lemon and mint', 'Beverages', 4, [['lemb', 120], ['minb', 6]], 'Blend lemon juice, mint and ice.', 'Bar');
  /* sales: last month to today, by hour */
  const BASE = {hum: 28, lab: 11, fat: 22, sha: 38, grl: 15, rch: 13, flw: 30, lmn: 24};
  const HRS = [['12:30', .2], ['13:30', .25], ['19:30', .25], ['20:30', .3]];
