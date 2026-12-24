@@ -326,7 +326,7 @@ html[dir=rtl] .kds-t span{letter-spacing:0}
 .kds-t b{font-weight:600;font-size:14.5px}.kds-t em{font-style:normal;font-size:12.5px;color:#a2abb3}
 .kds-clear{display:flex;align-items:center;gap:10px;color:#cfd5da}.kds-clear i{width:10px;height:10px;border-radius:50%;background:#3fb67a;box-shadow:0 0 0 4px rgba(63,182,122,.2)}
 @keyframes tkDrop{from{opacity:0;transform:translateY(-46px) rotate(calc(var(--r) * 4))}to{opacity:1;transform:rotate(var(--r))}}
-@keyframes tkStamp{from{opacity:0;transform:scale(1.8) rotate(-4deg)}to{opacity:.9;transform:scale(1) rotate(-4deg)}}
+@keyframes tkStamp{from{opacity:0;transform:rotate(-4deg)}to{opacity:.9;transform:rotate(-4deg)}}
 @keyframes tkProbe{from{inset-inline-start:0}}
 @keyframes tkUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes tkIn{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
