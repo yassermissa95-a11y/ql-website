@@ -1043,7 +1043,7 @@ const AR = {
 "Includes the owner and 5 users.": "يشمل المالك و5 مستخدمين.",
 "How to pay": "طريقة الدفع",
 "Pay by bank transfer or Wish Money.": "ادفع بتحويل مصرفي أو Wish Money.",
-"Next step: your subscription is activated and your workspace opens.": "الخطوة التالية: يُفعَّل اشتراكك وتُفتح مساحة عملك.",
+"Next step: your subscription is activated within 24 hours of payment, and your workspace opens.": "الخطوة التالية: يُفعَّل اشتراكك خلال 24 ساعة كحدّ أقصى من الدفع، وتُفتح مساحة عملك.",
 "Payment details": "تفاصيل الدفع",
 "Preview": "معاينة",
 "This is a preview without the payment server. To see the full system now, open the free demo.": "هذه معاينة من دون خادم الدفع. لرؤية النظام كاملًا الآن، افتح النسخة المجانية.",
