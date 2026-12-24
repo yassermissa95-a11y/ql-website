@@ -13,3 +13,22 @@
   to = "/"
   status = 301
   force = true
+
+# the homepage now sits at the root address; old homepage-preview links go there
+[[redirects]]
+  from = "/homepage-preview/index.html"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/homepage-preview/"
+  to = "/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/homepage-preview"
+  to = "/"
+  status = 301
+  force = true

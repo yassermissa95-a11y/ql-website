@@ -1,2 +1,5 @@
 /system / 301!
 /system/* / 301
+/homepage-preview/index.html / 301!
+/homepage-preview/ / 301!
+/homepage-preview / 301!

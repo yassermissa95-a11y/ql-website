@@ -1107,7 +1107,7 @@ function navHtml() {
 function shell() {
  const r = ctx.r, root = $('v-app');
  root.className = 'qs';
- root.innerHTML = `<div class="qs-shell"><aside class="qs-side" id="qsSide"><a class="logo" href="homepage-preview/index.html"><svg width="34" height="34"><use href="#mark"/></svg><span>QL Hospitality Group<small>${T('System')}</small></span></a><nav id="qsNav" aria-label="${esc(T('System menu'))}"></nav></aside>` +
+ root.innerHTML = `<div class="qs-shell"><aside class="qs-side" id="qsSide"><a class="logo" href="./"><svg width="34" height="34"><use href="#mark"/></svg><span>QL Hospitality Group<small>${T('System')}</small></span></a><nav id="qsNav" aria-label="${esc(T('System menu'))}"></nav></aside>` +
   `<div class="qs-main"><header class="qs-top"><button type="button" class="ghost qs-menu" data-act="menu" aria-label="${esc(T('Open menu'))}">☰</button><div class="qs-brand"><b id="qsRName"></b><small id="qsOName"></small></div>` +
   `<div class="qs-ctl"><label class="qs-month"><span>${T('Month')}</span><input type="month" id="qsMonth"></label><label class="qs-dept" id="qsDeptL"><span>${T('Department')}</span><select id="qsDept"></select></label><label class="qs-cur"><span>${T('Currency')}</span><select id="qsCur"><option>USD</option><option>QAR</option></select></label><button type="button" class="ghost qs-lang" data-act="lang" id="qsLang"></button><span class="qs-who" id="qsWho"></span><button type="button" class="ghost" data-act="logout">${T('Log out')}</button></div></header>` +
   `<div class="qs-banner" id="qsBanner" hidden></div><main id="qsView" class="qs-view"></main></div></div>`;
@@ -1314,7 +1314,7 @@ const A = {
  menu: () => $('v-app').classList.toggle('open'),
  mdToggle: () => { ui.mdOpen = ui.mdOpen === false; QL.LS.set('qls-md', ui.mdOpen); render(); },
  lang: () => { if (window.QLI18N) QLI18N.set(QLI18N.lang() === 'ar' ? 'en' : 'ar'); },
- logout: () => { QL.setSession(null); ctx = null; location.href = 'homepage-preview/index.html'; },
+ logout: () => { QL.setSession(null); ctx = null; location.href = './'; },
  print: t => printArea(t.dataset.target),
  itemsCsv: () => dl('ql-items.csv', [['Item Name', 'Supplier', 'Purchase Unit', 'Purchase Price', 'Purchase Qty (g)', 'Category', 'Current Price', 'AP cost/g', 'EP cost/g', ...QL.ALG], ...W.items.map(i => [i.name, i.sup, i.unit, i.price, i.qty, i.cat, E.ic[i.id].cur, E.ic[i.id].apG.toFixed(5), E.ic[i.id].epG.toFixed(5), ...QL.ALG.map((a, k) => i.alg && i.alg[k] ? 'x' : '')])]),
  purchCsv: () => dl('ql-purchases-' + E.mo + '.csv', [['Date', 'Invoice', 'Item', 'Supplier', 'Unit', 'Qty', 'Unit price used', 'Total'], ...inMonth(W.purchases).map(p => [p.date, p.inv, itemName(p.item), (E.itemBy[p.item] || {}).sup, (E.itemBy[p.item] || {}).unit, p.qty, E.unitPriceUsed(p).toFixed(2), E.purchTotal(p).toFixed(2)])]),
