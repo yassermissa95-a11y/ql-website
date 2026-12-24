@@ -675,7 +675,10 @@ $('mailBtn').addEventListener('click',()=>{const inv=load('ql-site-invite');if(i
    While any of them is empty, nothing is sent and the customer sees no error.
    The owner's own address is set inside the owner template in EmailJS, not here. */
 const MAILCFG={publicKey:'',serviceId:'',customerTemplate:'',ownerTemplate:''};
-function sendSubMails(d){
+/* tells the site's server about the new subscription; when it is set up, it emails the owner a one-time Activate link.
+   If the server is not set up, nothing changes and the owner email below goes out as before (without the link). */
+async function registerSub(d,rid){try{const r=await fetch('/.netlify/functions/ql-register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rid,name:d.name,email:d.email,restaurant:d.restaurant,phone:d.phone,plan:d.plan,country:d.country})});if(!r.ok)return false;const j=await r.json();return !!j.ownerMailed}catch(e){return false}}
+function sendSubMails(d,ownerDone){
  if(!MAILCFG.publicKey||!MAILCFG.serviceId)return;
  const ar=document.documentElement.lang==='ar',yr=d.plan==='yearly';
  const plan=ar?(yr?'اشتراك سنوي: 490$ بالسنة':'اشتراك شهري: 49$ بالشهر'):(yr?'Yearly subscription: $490/year':'Monthly subscription: $49/month');
@@ -683,7 +686,7 @@ function sendSubMails(d){
  const message=ar?`شكرًا ${d.name}. استلمنا طلب اشتراك ${d.restaurant} (${plan}). بعد تأكيد الدفع، يُفعَّل اشتراكك خلال 24 ساعة كحدّ أقصى من الدفع، وتُفتح مساحة عملك.`:`Thank you, ${d.name}. We received the subscription request for ${d.restaurant} (${plan}). Once your payment is confirmed, your subscription is activated within 24 hours of payment and your workspace opens.`;
  const p={customer_name:d.name,customer_email:d.email,restaurant_name:d.restaurant,phone:d.phone||'-',plan,country:d.country==='LB'?'Lebanon':'Qatar',signup_time:new Date().toLocaleString('en-GB',{timeZone:'Asia/Qatar'})+' (Doha time)',subject,message};
  const go=t=>{if(!t)return;fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({service_id:MAILCFG.serviceId,template_id:t,user_id:MAILCFG.publicKey,template_params:p})}).catch(()=>{})};
- go(MAILCFG.customerTemplate);go(MAILCFG.ownerTemplate);
+ go(MAILCFG.customerTemplate);if(!ownerDone)go(MAILCFG.ownerTemplate);
 }
 $('fUp').addEventListener('submit',async e=>{
  e.preventDefault();
@@ -692,7 +695,7 @@ $('fUp').addEventListener('submit',async e=>{
  if(p.length<8){$('uErr').textContent='The password needs at least 8 characters.';return}
  $('uErr').textContent='';
  const sd={name:n,restaurant:c||'My kitchen',phone:(v=>/^\+\d{3}$/.test(v)?'':v)($('uPhone').value.trim()),email:m,pass:p,plan:$('uPlan').value,cuisine:$('uCuisine').value,country:$('uCountry').value};
- try{await QLS.signup(sd);sendSubMails(sd);e.target.reset();toast('Account created. Welcome to QL Hospitality Group.')}
+ try{await QLS.signup(sd);{const s=window.QL&&QL.session();registerSub(sd,s&&s.rid).then(done=>sendSubMails(sd,done))}e.target.reset();toast('Account created. Welcome to QL Hospitality Group.')}
  catch(err){$('uErr').textContent=err.message==='exists'?'This email already has an account. Log in instead.':'Sorry, the account could not be created.'}
 });
 $('fIn').addEventListener('submit',async e=>{

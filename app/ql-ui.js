@@ -1149,6 +1149,7 @@ function render() {
 function renderView() {
  engine();
  const gated = !ctx.demo && ctx.r.status !== 'active';
+ if (gated) checkActivation();
  $('qsNav').innerHTML = gated ? `<p class="qs-navh">${T('Account')}</p><a href="#app-billing" data-k="billing" class="on">${T('Plan & billing')}</a>` : navHtml();
  document.querySelectorAll('#qsNav a[data-k]').forEach(a => a.classList.toggle('on', a.dataset.k === cur));
  $('qsMonth').value = W.settings.month; $('qsCur').value = C();
@@ -1466,6 +1467,16 @@ function printArea(id) {
 
 /* ---------- public API used by the site ---------- */
 function refreshCtx() { ctx = QL.current(); }
+/* asks the site's server once per visit whether QL has activated this subscription; without the server nothing changes */
+let actChecked = '';
+function checkActivation() {
+ const rid = ctx && ctx.r && ctx.r.id; if (!rid || actChecked === rid || typeof fetch !== 'function') return; actChecked = rid;
+ fetch('/.netlify/functions/ql-status?rid=' + encodeURIComponent(rid)).then(r => r.ok ? r.json() : null).then(j => {
+  if (!j || j.status !== 'active') return;
+  QL.updateRestaurant(rid, r => { r.status = 'active'; r.activatedAt = j.activatedAt || Date.now(); r.activatedBy = 'ql'; });
+  refreshCtx(); if (cur === 'billing') { cur = 'dashboard'; location.hash = 'app-dashboard'; } render();
+ }).catch(() => {});
+}
 function route(h) {
  if (h === 'app-demo') { A.openDemo(); return true; }
  if (/^app-demo-/.test(h)) { A.openDemo(h.slice(9)); return true; }
