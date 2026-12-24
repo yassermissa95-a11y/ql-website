@@ -474,3 +474,11 @@ body.qs-printing #qsSheet.qs-print-now{display:block!important}
 .qs .qs-steps{margin:0 0 12px;padding-inline-start:20px;line-height:1.7}
 .qs .qs-banner .ghost{color:inherit;border-color:currentColor;min-height:30px}
 @media (max-width:700px){.qs .qs-autolist a{grid-template-columns:1fr}}
+/* ordering */
+.qs-sendq,.qs-expect,.qs-contacts{list-style:none;margin:.4rem 0;padding:0;display:grid;gap:.4rem}
+.qs-sendq li,.qs-expect li{display:flex;justify-content:space-between;align-items:center;gap:.6rem;padding:.5rem .7rem;border:1px solid var(--line,#e3ded5);border-radius:8px}
+.qs-expect li.late{border-color:#c0392b;color:#c0392b;background:rgba(192,57,43,.06)}
+.qs-contacts li{font-size:.9rem}
+.qs-warn{color:#b9770e;font-weight:600}
+.qs-ro{background:transparent;border-style:dashed}
+.qs-sub{margin:1rem 0 .3rem}
