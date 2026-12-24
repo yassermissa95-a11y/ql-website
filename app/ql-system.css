@@ -496,3 +496,6 @@ tr.due td{background:rgba(214,137,16,.12)}
 .how-roles{flex-wrap:wrap;align-items:center;gap:.4rem}
 .how-roles .qs-chip{cursor:pointer;border:1px solid var(--line,#e3ded5);background:transparent}
 .how-roles .qs-chip.on{background:var(--ink,#1f2428);color:#fff}
+/* payment details on the payment page: opens in place */
+.qs-paydet{margin-top:12px}.qs-paydet summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center}.qs-paydet summary::-webkit-details-marker{display:none}
+.qs-payb{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:12px}.qs-payb dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:8px 0 0}.qs-payb dt{color:var(--mute);font-size:13.5px}.qs-payb dd{margin:0;overflow-wrap:anywhere}

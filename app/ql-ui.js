@@ -983,11 +983,17 @@ scr('users', 'Users & roles', 'account', () => {
 }, 'users');
 
 /* BILLING */
+/* Payment details shown on the payment page. Fill these in when the bank and Wish Money accounts are ready; empty ones show "To be added". */
+const PAYDETAILS = {accountName: '', bank: '', iban: '', wish: ''};
+function payDetailsHtml() {
+ const v = x => x ? esc(x) : `<span class="qs-mute">${T('To be added')}</span>`;
+ return `<details class="qs-paydet"><summary class="btn line">${T('Payment details')}</summary><div class="qs-payb"><div><b>${T('Bank transfer')}</b><dl><dt>${T('Account name')}</dt><dd>${v(PAYDETAILS.accountName)}</dd><dt>${T('Bank')}</dt><dd>${v(PAYDETAILS.bank)}</dd><dt>${T('IBAN')}</dt><dd>${v(PAYDETAILS.iban)}</dd></dl></div><div><b>Wish Money</b><dl><dt>${T('Wish Money number')}</dt><dd>${v(PAYDETAILS.wish)}</dd></dl></div></div></details>`;
+}
 function billingHtml(gate) {
  const r = ctx.r, active = r.status === 'active';
  return head(gate ? 'Your workspace is almost ready' : 'Plan & billing', gate ? 'The system opens for subscribers. Pay for your plan and QL activates your workspace.' : 'Your subscription and how to pay.') +
   `<div class="qs-g3">` + panel('Your plan', `<div class="qs-form2">` + field('Subscription', `<select class="qs-in" data-acct="plan"${ctx.demo ? ' disabled' : ''}><option value="monthly"${r.plan === 'monthly' ? ' selected' : ''}>${T('Monthly subscription: $49/month')}</option><option value="yearly"${r.plan === 'yearly' ? ' selected' : ''}>${T('Yearly subscription: $490/year')}</option></select>`) + `</div><p>${T('Status:')} ${badge(ctx.demo ? 'Demo' : active ? 'Active' : 'Waiting for payment', active ? 'good' : 'gold')}</p><p class="qs-mute">${T('Includes the owner and 5 users.')}</p>`) +
-  panel('How to pay', `<ol class="qs-ul"><li>${T('Pay by bank transfer or Wish Money.')}</li><li>${T('Next step: your subscription is activated within 24 hours of payment, and your workspace opens.')}</li></ol><p><a class="btn line" href="#subscribe">${T('Payment details')}</a></p>`) +
+  panel('How to pay', `<ol class="qs-ul"><li>${T('Pay by bank transfer or Wish Money.')}</li><li>${T('Next step: your subscription is activated within 24 hours of payment, and your workspace opens.')}</li></ol>${payDetailsHtml()}`) +
   panel('Preview', `<p class="qs-mute">${T('This is a preview without the payment server. To see the full system now, open the free demo.')}</p><div class="qs-actions">${!ctx.demo ? `<button type="button" class="ghost" data-act="openDemo">${T('Open the free demo')}</button>` : ''}</div>`) + `</div>`;
 }
 scr('billing', 'Plan & billing', 'account', () => billingHtml(false), 'billing');

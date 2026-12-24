@@ -691,12 +691,14 @@ function sendSubMails(d,ownerDone){
 $('fUp').addEventListener('submit',async e=>{
  e.preventDefault();
  const n=$('uName').value.trim(),c=$('uCo').value.trim(),m=$('uEmail').value.trim(),p=$('uPass').value;
- if(!n||!okMail(m)){$('uErr').textContent='Please add your name and a valid email.';return}
- if(p.length<8){$('uErr').textContent='The password needs at least 8 characters.';return}
+ /* a sign-up problem shows under the form and as a message on screen, so it is never missed on a phone */
+ const uErr=t=>{const el=$('uErr');el.textContent=t;toast(t);try{el.scrollIntoView({block:'center'})}catch(x){}};
+ if(!n||!okMail(m)){uErr('Please add your name and a valid email.');return}
+ if(p.length<8){uErr('The password needs at least 8 characters.');return}
  $('uErr').textContent='';
  const sd={name:n,restaurant:c||'My kitchen',phone:(v=>/^\+\d{3}$/.test(v)?'':v)($('uPhone').value.trim()),email:m,pass:p,plan:$('uPlan').value,cuisine:$('uCuisine').value,country:$('uCountry').value};
  try{await QLS.signup(sd);{const s=window.QL&&QL.session();registerSub(sd,s&&s.rid).then(done=>sendSubMails(sd,done))}e.target.reset();toast('Account created. Welcome to QL Hospitality Group.')}
- catch(err){$('uErr').textContent=err.message==='exists'?'This email already has an account. Log in instead.':'Sorry, the account could not be created.'}
+ catch(err){uErr(err.message==='exists'?'This email already has an account. Log in instead.':'Sorry, the account could not be created.')}
 });
 $('fIn').addEventListener('submit',async e=>{
  e.preventDefault();
