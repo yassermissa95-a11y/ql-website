@@ -487,3 +487,12 @@ tr.expired td{background:rgba(192,57,43,.10);color:#a93226}
 tr.due td{background:rgba(214,137,16,.12)}
 .fs-sheetprev{overflow:auto;border:1px solid var(--line,#e3ded5);border-radius:8px;background:#fff;color:#111;max-height:520px}
 .fs-sheetprev .sh{padding:10px 12px}
+.rb-orig{display:block;font-size:.8em;opacity:.7;font-style:italic;margin:.1rem 0 .3rem}
+.recipe-detail .rb-orig{font-size:1rem;margin-top:-.3rem}
+/* how to use */
+.how-start{list-style:none;padding:0;margin:0;display:grid;gap:.4rem}
+.how-start details,.how-l{border:1px solid var(--line,#e3ded5);border-radius:8px;padding:.5rem .8rem}
+.how-start summary,.how-l summary{cursor:pointer}
+.how-roles{flex-wrap:wrap;align-items:center;gap:.4rem}
+.how-roles .qs-chip{cursor:pointer;border:1px solid var(--line,#e3ded5);background:transparent}
+.how-roles .qs-chip.on{background:var(--ink,#1f2428);color:#fff}
