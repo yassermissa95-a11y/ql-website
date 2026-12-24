@@ -57,6 +57,7 @@ QL.monthBounds = mo => { const [y, m] = mo.split('-').map(Number); return {from:
 QL.addMonths = (mo, k) => { let [y, m] = mo.split('-').map(Number); m += k; while (m > 12) { m -= 12; y++; } while (m < 1) { m += 12; y--; } return y + '-' + String(m).padStart(2, '0'); };
 const dayN = d => Math.round(Date.parse(d + 'T00:00:00Z') / 864e5);
 QL.dayN = dayN;
+QL.addDays = (d, n) => new Date((dayN(d) + n) * 864e5).toISOString().slice(0, 10);
 
 /* browser storage, with an in-memory fallback where the browser blocks it (data then lasts until the page closes) */
 const MEM = {};

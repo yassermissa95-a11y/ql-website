@@ -419,15 +419,6 @@ scr('labour', 'Labour', 'daily', () => {
    tbl(['Date', 'Employee', 'Type', [lab('Amount', 1), 1], 'Notes', ''].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), ex.map(x => { const p = 'extras|@' + x.id; return `<tr>${td(fin(p + '|date', x.date, 'd'))}${td(esc(x.emp))}${td(fsel(p + '|type', x.type, QL.EXTRA_TYPES))}${td(fin(p + '|amount', x.amount, 'n'), 1)}${td(fin(p + '|notes', x.notes))}${td(del(p))}</tr>`; }), {empty: 'No extras in this month.'}));
 }, 'labour');
 
-/* PREP LIST */
-scr('prep', 'Prep list', 'daily', () => {
- const day = ui.prepDay || QL.today(), list = W.prep[day] || [];
- return head('Daily prep list', 'What each station has to prepare today. To prep = par minus what is already on hand.', printBtn('qsPrep')) + lists() +
-  `<div class="qs-filters"><label>${T('Date')}<input type="date" data-ui="prepDay" value="${day}"></label><button type="button" class="ghost" data-act="prepCopy">${T('Copy from the day before')}</button></div>` +
-  addForm('prep', field('Item or recipe', ainp('what', 'text', 'list="dlRefs" required')) + field('Unit', ainp('unit', 'text', 'placeholder="kg, portions, trays"')) + field('Par', ainp('par', 'n')) + field('On hand', ainp('onhand', 'n')) + field('Station', ainp('station')) + field('Assigned to', ainp('who')), 'Add to prep list') +
-  `<div id="qsPrep" class="qs-printable"><h2 class="qs-printonly">${T('Prep list')} · ${esc(day)} · ${esc(ctx.r.name)}</h2>` + tbl(['Item or recipe', 'Unit', ['Par', 1], ['On hand', 1], ['To prep', 1], 'Station', 'Assigned to', 'Done', ''].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), list.map((x, ix) => { const p = 'prep|' + day + '|@' + x.id, to = Math.max(0, N(x.par) - N(x.onhand)); return `<tr class="${x.done ? 'done' : ''}">${td(fin(p + '|what', x.what))}${td(fin(p + '|unit', x.unit))}${td(fin(p + '|par', x.par, 'n'), 1)}${td(fin(p + '|onhand', x.onhand, 'n'), 1)}${td(`<b>${q2(to)}</b>`, 1)}${td(fin(p + '|station', x.station))}${td(fin(p + '|who', x.who))}${td(fchk(p + '|done', x.done), 0, 'c')}${td(del(p))}</tr>`; }), {empty: 'Nothing on the prep list for this day.'}) + `</div>`;
-});
-
 /* FOOD SAFETY */
 function fsDailyLogs() {
  const tab = ui.fsTab || 'temps', tabs = [['temps', 'Temperatures'], ['checks', 'Opening & closing checks'], ['haccp', 'HACCP records'], ['equip', 'Equipment']];
@@ -731,19 +722,6 @@ scr('menueng', 'Menu engineering', 'cost', () => {
   panel('Summary per category', tbl(['Menu Category', ['Dishes', 1], ['Dishes sold', 1], ['Qty Sold', 1], [lab('Sales', 1), 1], [lab('Total Margin', 1), 1], ['Food Cost %', 1]].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), Object.entries(M.byCat).map(([k, c]) => `<tr>${td(esc(T(k)))}${td(c.n, 1)}${td(c.sold, 1)}${td(q2(c.q), 1)}${td(m2(c.sales), 1)}${td(m2(c.tm), 1)}${td(pc(c.sales ? c.theo / c.sales : null), 1)}</tr>`)));
 });
 
-/* CHARTS */
-scr('charts', 'Charts', 'overview', () => {
- const fc = E.foodCost.rows.filter(r => r.price > 0).map(r => ({l: r.m.name, v: r.c.fc, t: N(r.m.target) || null, over: r.c.over}));
- const sup = {}; E.purchM.forEach(p => { const s = E.itemBy[p.item] ? E.itemBy[p.item].sup || '–' : '–'; sup[s] = (sup[s] || 0) + E.purchTotal(p); });
- const sr = Object.entries(sup).map(([l, v]) => ({l, v})).sort((a, b) => b.v - a.v);
- const wr = W.settings.wasteReasons.map(r => ({l: r, v: E.wasteM.filter(w => w.reason === r).reduce((t, w) => t + E.wasteCost(w), 0)})).filter(r => r.v > 0);
- const mx = Math.max(0.4, ...fc.map(r => Math.max(r.v, r.t || 0))) * 1.08;
- return head('Charts', 'Automatic, for the selected month.') + `<div class="qs-g2">` +
-  panel('Theoretical food cost % by dish', `<p class="qs-mute">${T('Gold line is the target. Red bars are over it.')}</p>` + bars(fc, mx, pc)) +
-  panel(lab('Purchases by supplier', 1), bars(sr, Math.max(...sr.map(r => r.v), 0), m2)) +
-  panel(lab('Waste by reason', 1), bars(wr, Math.max(...wr.map(r => r.v), 0), m2)) + `</div>`;
-});
-
 /* SALES REPORT */
 scr('salesrep', 'Sales report', 'reports', () => {
  const S = inMonth(W.sales);
@@ -897,67 +875,38 @@ scr('billing', 'Plan & billing', 'account', () => billingHtml(false), 'billing')
 
 /* ---------- PLATFORM: the same sections as the public website, each one working on the workspace ---------- */
 const PF = [
- ['pf-analytics', 'Analytics', 'i-chart', 'Dashboard, sales report, food cost, variance, P&L and prime cost for any month.', [['dashboard', 'Dashboard'], ['salesrep', 'Sales report'], ['foodcost', 'Food cost'], ['variance', 'Variance'], ['pnl', 'P&L'], ['menueng', 'Menu engineering']]],
- ['pf-tasks', 'Tasks', 'i-check', 'Prep lists, opening and closing checks, food safety records, cleaning schedule and the staff rota.', [['tasks', 'Today\'s tasks'], ['prep', 'Prep list'], ['safety', 'Food Safety'], ['rota', 'Staff Rota']]],
- ['pf-ordering', 'Ordering', 'i-box', 'Purchase orders by email or WhatsApp, receiving, credit notes and price alerts.', [['purchasing', 'Purchasing'], ['receiving', 'Receiving & credit notes'], ['alerts', 'Price alerts'], ['history', 'Price history'], ['orders', 'Order list'], ['suppliers', 'Suppliers']]],
- ['pf-menu-planning', 'Menu Planning', 'i-plate', 'Recipe costing, sub recipes, yield tests, menu engineering and the Recipe Books.', [['mains', 'Main recipes'], ['subs', 'Sub recipes'], ['yield', 'Yield test'], ['cards', 'Recipe cards'], ['menueng', 'Menu engineering'], ['recipebooks', 'Recipe Books'], ['events', 'Events & Catering']]],
- ['pf-inventory', 'Inventory', 'i-items', 'Monthly counts, consumption, wastage, complimentary dishes and the order list.', [['inventory', 'Inventory'], ['consumption', 'Consumption'], ['wastage', 'Wastage'], ['comps', 'Complimentary'], ['orders', 'Order list'], ['items', 'Items']]],
- ['pf-accounting', 'Accounting', 'i-yield', 'P&L by month, labour cost, POS sales import and reports to share, print or download.', [['pnl', 'P&L'], ['labour', 'Labour'], ['sales', 'Daily sales'], ['purchases', 'Daily purchases'], ['pos', 'POS connection'], ['salesrep', 'Sales report']]],
- ['pf-production', 'Production', 'i-pot', 'Batch recipes scaled to any quantity, prep lists by station, and cooling and blast chiller records.', [['production', 'Production planner'], ['prep', 'Prep list'], ['subs', 'Sub recipes'], ['safety', 'Food Safety']]],
- ['pf-traceability', 'Traceability', 'i-card', 'Every item traced from the supplier invoice and delivery note to the batch and the dish, with every change logged.', [['trace', 'Traceability'], ['purchases', 'Daily purchases'], ['receiving', 'Receiving & credit notes'], ['safety', 'Food Safety'], ['changes', 'Changes log']]]
+ ['pf-operations', 'Operations', 'i-check', 'Food safety records, SOPs and certificates, the staff rota and equipment maintenance.', [['safety', 'Food Safety'], ['rota', 'Staff Rota'], ['maint', 'Maintenance']]],
+ ['pf-ordering', 'Ordering', 'i-box', 'Purchase orders by email or WhatsApp, receiving, credit notes, price alerts, the order list and suppliers.', [['purchasing', 'Purchasing'], ['receiving', 'Receiving & credit notes'], ['alerts', 'Price alerts'], ['history', 'Price history'], ['orders', 'Order list'], ['suppliers', 'Suppliers']]],
+ ['pf-menu-planning', 'Menu Planning', 'i-plate', 'Recipe costing, sub recipes, recipe cards, the allergen matrix and menu engineering.', [['mains', 'Main recipes'], ['subs', 'Sub recipes'], ['cards', 'Recipe cards'], ['allergens', 'Allergen matrix'], ['menueng', 'Menu engineering']]],
+ ['pf-inventory', 'Inventory', 'i-items', 'Monthly stock count, consumption, wastage and complimentary dishes.', [['inventory', 'Inventory'], ['consumption', 'Consumption'], ['wastage', 'Wastage'], ['comps', 'Complimentary']]],
+ ['pf-accounting', 'Accounting', 'i-yield', 'P&L by month, labour cost, daily sales and purchases, the POS connection and the sales report.', [['pnl', 'P&L'], ['labour', 'Labour'], ['sales', 'Daily sales'], ['purchases', 'Daily purchases'], ['pos', 'POS connection'], ['salesrep', 'Sales report']]],
+ ['pf-production', 'Production planner', 'i-pot', 'Batch recipes scaled to any quantity, logged with a lot number and a use-by date for traceability.', [['production', 'Production planner']]],
+ ['pf-traceability', 'Traceability', 'i-card', 'Every item traced from the supplier invoice and delivery note to the batch and the dish, with every change logged.', [['trace', 'Traceability'], ['changes', 'Changes log']]]
 ];
 const hubTab = s => { const t = (ui.hub || {})[s.key]; return s.hub.find(x => x[0] === t && S[x[0]]) ? t : s.hub[0][0]; };
 const hubHead = (s, t) => `<div class="qs-hub"><div class="qs-hubh"><p class="qs-eyebrow">${T('Platform')}</p><h1>${T(s.title)}</h1><p>${T(s.desc)}</p></div><div class="qs-hubtabs" role="tablist">${s.hub.filter(([k]) => S[k]).map(([k, l]) => `<button type="button" role="tab" aria-selected="${k === t}" data-ui-set="hub.${s.key}" data-v="${k}">${T(l)}</button>`).join('')}</div></div>`;
 PF.forEach(([k, title, icon, desc, tabs]) => { scr(k, title, null, () => ''); Object.assign(S[k], {hub: tabs, desc, icon}); });
 
-const dayTasks = day => (W.tasks || []).filter(t => t.rep === 'daily' ? t.date <= day : t.date === day);
-const taskDone = (t, day) => !!(t.doneOn && t.doneOn[day]);
 
 /* OVERVIEW: one screen with every section of the platform */
+const certsDue = () => { const t = QL.today(), lim = QL.addDays(t, 31); return (W.certs || []).filter(c => c.expiry && c.expiry <= lim); };
 scr('overview', 'Overview', null, () => {
- const day = QL.today(), F = E.foodCost, tk = dayTasks(day), open = tk.filter(t => !taskDone(t, day)).length;
- const openPO = W.orders.filter(o => o.status !== 'Received').length, lots = (W.batches || []).filter(b => E.inM(b.date)).length;
+ const F = E.foodCost, openPO = W.orders.filter(o => o.status !== 'Received').length, lots = (W.batches || []).filter(b => E.inM(b.date)).length, cd = certsDue().length;
  const fig = {
-  'pf-analytics': [m2(F.sales) + ' ' + C(), 'Net sales this month'],
-  'pf-tasks': [String(open), 'Tasks open today'],
+  'pf-operations': [String(cd), 'Certificates expiring within a month'],
   'pf-ordering': [String(openPO), 'Orders waiting for delivery'],
   'pf-menu-planning': [String(W.mains.length + W.subs.length), 'Recipes costed'],
-  'pf-inventory': [String(E.inv.toOrder), 'Items below par'],
+  'pf-inventory': [m2(E.inv.closeVal) + ' ' + C(), 'Closing stock value'],
   'pf-accounting': [can('pl') ? m2(E.pnl.net[E.pnl.mi]) + ' ' + C() : pc(F.sales ? (F.actual > 0 ? F.actPct : F.theoPct) : null), can('pl') ? 'Net profit this month' : 'Food cost %'],
   'pf-production': [String(lots), 'Batches this month'],
   'pf-traceability': [String(inMonth(W.purchases).length), 'Invoice lines traced this month']
  };
- return head('Platform overview', 'Every section described on the website, working on your kitchen\'s data. Pick a section, or open one of its screens directly.') +
-  `<div class="qs-pfgrid">${PF.map(([k, title, icon, desc, tabs]) => `<article class="qs-pf"><a class="qs-pfmain" href="#app-${k}"><span class="qs-pfic"><svg width="22" height="22"><use href="#${icon}"/></svg></span><h3>${T(title)}</h3><p>${T(desc)}</p><b class="qs-pffig">${fig[k][0]}</b><small>${T(fig[k][1])}</small></a><div class="qs-pfchips">${tabs.filter(([t]) => S[t]).map(([t, l]) => `<a href="#app-${k}.${t}">${T(l)}</a>`).join('')}</div></article>`).join('')}</div>`;
-});
-
-/* TASKS: today's work for every station in one list */
-scr('tasks', 'Today\'s tasks', null, () => {
- const day = ui.tkDay || QL.today(), list = dayTasks(day).slice().sort((a, b) => String(a.due || '99').localeCompare(String(b.due || '99')));
- const done = list.filter(t => taskDone(t, day)), open = list.filter(t => !taskDone(t, day));
- const prep = W.prep[day] || [], prepLeft = prep.filter(x => !x.done).length, ch = W.checks[day] || {};
- const cnt = k => (ch[k] || []).filter(Boolean).length, tot = k => QL.CHECKS[k].length;
- const temps = W.temps.filter(t => t.date === day).length, tempsDue = W.equip.length * 2;
- const deliv = W.orders.filter(o => o.deliver === day && o.status !== 'Received');
- const card = t => `<li class="qs-task${taskDone(t, day) ? ' done' : ''}"><label>${fchk('tasks|@' + t.id + '|doneOn|' + day, taskDone(t, day))}<span><b>${esc(t.title)}</b><small>${[t.due, t.station, t.who].filter(Boolean).map(esc).join(' · ')}${t.rep === 'daily' ? ' · ' + T('Every day') : ''}</small></span></label>${del('tasks|@' + t.id)}</li>`;
- const auto = [
-  ['Prep list', T('{a} of {b} items still to prep', {a: prepLeft, b: prep.length}), prepLeft ? 'gold' : 'good', '#app-pf-tasks.prep'],
-  ['Opening checks', T('{a} of {b} done', {a: cnt('open'), b: tot('open')}), cnt('open') < tot('open') ? 'gold' : 'good', '#app-pf-tasks.safety'],
-  ['Closing checks', T('{a} of {b} done', {a: cnt('close'), b: tot('close')}), cnt('close') < tot('close') ? 'gold' : 'good', '#app-pf-tasks.safety'],
-  ['Temperature records', T('{a} of {b} done', {a: temps, b: tempsDue}), temps < tempsDue ? 'gold' : 'good', '#app-pf-tasks.safety'],
-  ['Deliveries expected', deliv.length ? deliv.map(o => o.no + ' · ' + o.sup).join(', ') : T('None today'), deliv.length ? 'gold' : 'good', '#app-pf-ordering.receiving']
- ];
- const pctDone = list.length ? Math.round(done.length / list.length * 100) : 0;
- return head('Today\'s tasks', 'Every station\'s work for the day in one list: your own tasks, plus the prep list, checks, temperature records and deliveries from the other screens. Tick a task when it is done.', printBtn('qsTasks')) +
-  `<datalist id="dlStaff">${W.staff.map(s => `<option value="${esc(s.name)}">`).join('')}</datalist>` +
-  `<div class="qs-filters"><label>${T('Date')}<input type="date" data-ui="tkDay" value="${day}"></label></div>` +
-  kpis([[String(open.length), 'Open tasks', open.length ? 'warn' : ''], [String(done.length), 'Done'], [String(prepLeft), 'Prep items left'], [cnt('open') + '/' + tot('open'), 'Opening checks']]) +
-  `<div class="qs-progress" aria-label="${esc(T('Done'))}"><span style="width:${pctDone}%"></span><em>${pctDone}% ${T('done')}</em></div>` +
-  panel('Add a task', addForm('task', field('Task', ainp('title', 'text', 'required')) + field('Station', ainp('station', 'text', 'placeholder="Hot line, Cold line, Bar"')) + field('Assigned to', ainp('who', 'text', 'list="dlStaff"')) + field('Due time', ainp('due', 'time')) + field('Repeat', asel('rep', [['once', T('Today only')], ['daily', T('Every day')]])), 'Add task')) +
-  `<div id="qsTasks" class="qs-printable qs-g2">` +
-  panel(T('To do') + ` (${open.length})`, `<ul class="qs-tasks">${open.map(card).join('') || `<li class="qs-mute">${T('Nothing left for today.')}</li>`}</ul>`) +
-  panel(T('Done') + ` (${done.length})`, `<ul class="qs-tasks">${done.map(card).join('') || `<li class="qs-mute">${T('Nothing ticked yet.')}</li>`}</ul>`) + `</div>` +
-  panel('From the other screens', `<ul class="qs-autolist">${auto.map(([l, v, tone, href]) => `<li><a href="${href}"><b>${T(l)}</b><span>${esc(v)}</span>${badge(tone === 'good' ? 'Done' : 'Open', tone)}</a></li>`).join('')}</ul>`);
+ const card = (href, icon, title, desc, f, l, chips) => `<article class="qs-pf"><a class="qs-pfmain" href="${href}"><span class="qs-pfic"><svg width="22" height="22"><use href="#${icon}"/></svg></span><h3>${T(title)}</h3><p>${T(desc)}</p><b class="qs-pffig">${f}</b><small>${T(l)}</small></a>${chips ? `<div class="qs-pfchips">${chips}</div>` : ''}</article>`;
+ const cz = QL.CUISINES[W.settings.cuisine || (ctx.r && ctx.r.cuisine)] || QL.CUISINES.lebanese;
+ return head('Platform overview', 'Every section of the platform, working on your kitchen\'s data. Pick a section, or open one of its screens directly.') +
+  `<div class="qs-pfgrid">` + card('#app-dashboard', 'i-chart', 'Dashboard', 'The month at a glance: net sales, food and beverage cost, net profit and purchases by supplier.', m2(F.sales) + ' ' + C(), 'Net sales this month', '') +
+  PF.map(([k, title, icon, desc, tabs]) => card('#app-' + k, icon, title, desc, fig[k][0], fig[k][1], tabs.length > 1 ? tabs.filter(([t]) => S[t]).map(([t, l]) => `<a href="#app-${k}.${t}">${T(l)}</a>`).join('') : '')).join('') +
+  card('#app-recipebooks', 'i-pot', 'Recipe Books', 'Professional recipes for your type of restaurant, with ingredients, quantities and method.', esc(T(cz.book)), 'Your recipe book', '') + `</div>`;
 });
 
 /* PRODUCTION: batch recipes scaled to any quantity, logged with a lot number */
@@ -965,18 +914,16 @@ scr('production', 'Production planner', null, () => {
  const p = ui.prod || (ui.prod = {sub: W.subs[0] ? W.subs[0].id : '', n: 1});
  if (!E.subBy[p.sub] && W.subs[0]) p.sub = W.subs[0].id;
  const s = E.subBy[p.sub], n = Math.max(0.25, +p.n || 1), today = QL.today();
- const prep = (W.prep[today] || []).map(x => ({x, s: W.subs.find(y => y.name.toLowerCase() === String(x.what).toLowerCase())})).filter(o => o.s && !o.x.done);
  let plan = `<p class="qs-mute">${T('Add a sub recipe first in Sub recipes.')}</p>`;
  if (s) {
   const c = E.subCalc(s), steps = String(s.steps || '').split(/\n+/).filter(Boolean);
   plan = `<div id="qsProd" class="qs-printable"><h2 class="qs-printonly">${esc(s.name)} × ${q2(n)}</h2>` + kpis([[q2(c.out * n / 1000) + ' kg', 'Yield'], [m2(c.total * n) + ' ' + C(), 'Batch cost'], [m2(c.perG * 1000) + ' ' + C(), 'Cost per kg']]) +
    tbl([T('Ingredient'), [T('Per batch (g)'), 1], [T('Needed (g)'), 1], [lab('Cost', 1), 1]], c.lines.map(l => `<tr>${td(esc(E.refName(l.r)))}${td(q2(l.q), 1)}${td(`<b>${q2(l.q * n)}</b>`, 1)}${td(m2(l.cost * n), 1)}</tr>`)) +
    (steps.length ? `<h3 class="qs-sub3">${T('Method')}</h3><ol class="qs-steps">${steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : '') + `</div>` +
-   `<div class="qs-actions"><button type="button" data-act="prodLog">${T('Log this batch')}</button><button type="button" class="ghost" data-act="prodToPrep">${T('Add to today\'s prep list')}</button>${printBtn('qsProd')}</div>`;
+   `<div class="qs-actions"><button type="button" data-act="prodLog">${T('Log this batch')}</button>${printBtn('qsProd')}</div>`;
  }
  const lots = (W.batches || []).slice().sort((a, b) => a.date < b.date ? 1 : -1);
  return head('Production planner', 'Pick a sub recipe and the number of batches. The ingredients are scaled to the gram with their cost. Log the batch to give it a lot number and a use-by date for traceability.') +
-  (prep.length ? panel('From today\'s prep list', `<div class="qs-chips">${prep.map(o => { const left = Math.max(0, N(o.x.par) - N(o.x.onhand)), c = E.subCalc(o.s), b = c.out > 0 ? Math.max(0.25, Math.ceil(left * 1000 / c.out * 4) / 4) : 1; return `<button type="button" class="ghost sm" data-act="prodPick" data-sub="${o.s.id}" data-n="${b}">${esc(o.s.name)} · ${q2(left)} ${esc(o.x.unit || '')} → ${q2(b)} ${T('batches')}</button>`; }).join('')}</div>`) : '') +
   panel('Plan a batch', `<div class="qs-form2">${field('Sub recipe', `<select data-ui="prod.sub">${W.subs.map(x => `<option value="${x.id}"${x.id === p.sub ? ' selected' : ''}>${esc(x.name)}</option>`).join('')}</select>`)}${field('Batches', `<input type="number" min="0.25" step="0.25" data-ui="prod.n" value="${n}">`)}</div>` + plan) +
   panel('Production log', tbl(['Lot No.', 'Date', 'Sub recipe', ['Batches', 1], ['Yield (kg)', 1], [lab('Cost', 1), 1], 'Made by', 'Use by', 'Status', ''].map(c => Array.isArray(c) ? [T(c[0]), 1] : T(c)), lots.map(b => { const sb = E.subBy[b.sub], c = sb ? E.subCalc(sb) : {out: 0, total: 0}, exp = b.useBy && b.useBy < today; return `<tr>${td(`<a href="#app-pf-traceability.trace" data-act="traceOpen" data-q="${esc(b.no)}">${esc(b.no)}</a>`)}${td(esc(b.date))}${td(esc(sb ? sb.name : '?'))}${td(q2(b.n), 1)}${td(q2(c.out * b.n / 1000), 1)}${td(m2(c.total * b.n), 1)}${td(esc(b.by || ''))}${td(fin('batches|@' + b.id + '|useBy', b.useBy, 'd'))}${td(badge(exp ? 'Expired' : 'In use', exp ? 'bad' : 'good'))}${td(del('batches|@' + b.id))}</tr>`; }), {empty: 'No batches logged yet.'}));
 });
@@ -1028,20 +975,15 @@ scr('trace', 'Traceability', null, () => {
 const GROUPS = ['overview', 'setup', 'recipes', 'daily', 'month', 'helpers'];
 const ICON = {dashboard: 'i-dash', account: 'i-team'};
 function navHtml() {
- const vis = k => !S[k].perm || can(S[k].perm);
+ const vis = k => S[k] && (!S[k].perm || can(S[k].perm));
  const link = k => `<a href="#app-${k}" data-k="${k}">${T(S[k].title)}</a>`;
+ const top = (k, ic, l) => `<a href="#app-${k}" data-k="${k}" class="qs-top-link"><svg width="20" height="20"><use href="#${ic}"/></svg>${T(l)}</a>`;
  const open = ui.mdOpen !== false;
- return `<p class="qs-navh">${T('Platform')}</p><div class="qs-pfnav">` + [['overview', 'i-dash', 'Overview'], ...PF.map(x => [x[0], x[2], x[1]])].map(([k, ic, l]) => `<a href="#app-${k}" data-k="${k}" class="qs-top-link"><svg width="20" height="20"><use href="#${ic}"/></svg>${T(l)}</a>`).join('') + `</div><p class="qs-navh">${T('Workspace')}</p>` +
-  `<a href="#app-dashboard" data-k="dashboard" class="qs-top-link"><svg width="20" height="20"><use href="#i-dash"/></svg>${T('Dashboard')}</a>` +
-  (() => { const ks = Object.keys(S).filter(k => S[k].group === 'cost' && vis(k)); return ks.length ? `<div class="qs-mdl qs-sub">${ks.map(link).join('')}</div>` : ''; })() +
-  `<a href="#app-recipebooks" data-k="recipebooks" class="qs-top-link"><svg width="20" height="20"><use href="#i-pot"/></svg>${T('Recipe Books')}</a>` +
-  `<a href="#app-events" data-k="events" class="qs-top-link"><svg width="20" height="20"><use href="#i-pot"/></svg>${T('Events & Catering')}</a>` +
-  `<a href="#app-safety" data-k="safety" class="qs-top-link"><svg width="20" height="20"><use href="#i-check"/></svg>${T('Food Safety')}</a>` +
-  (can('labour') ? `<a href="#app-rota" data-k="rota" class="qs-top-link"><svg width="20" height="20"><use href="#i-dash"/></svg>${T('Staff Rota')}</a>` : '') +
-  `<p class="qs-navh">${T('Reports')}</p><div class="qs-rep">${['salesrep', 'consumption', 'inventory', 'orders', 'alerts', 'history', ...Object.keys(S).filter(k => S[k].group === 'reports')].filter((k, i, x) => S[k] && S[k].group === 'reports' && x.indexOf(k) === i && vis(k)).map(link).join('')}</div>` +
+ return `<p class="qs-navh">${T('Platform')}</p><div class="qs-pfnav">` + top('overview', 'i-dash', 'Overview') + top('dashboard', 'i-chart', 'Dashboard') + PF.map(x => top(x[0], x[2], x[1])).join('') + top('recipebooks', 'i-pot', 'Recipe Books') + `</div>` +
+  `<p class="qs-navh">${T('Workspace')}</p><div class="qs-mdl qs-sub">${['foodcost', 'variance', 'events'].filter(vis).map(link).join('')}</div>` +
   `<button type="button" class="qs-md" aria-expanded="${open}" data-act="mdToggle"><svg width="20" height="20"><use href="#i-items"/></svg><span>${T('Master Details')}</span><i class="arr" aria-hidden="true">▾</i></button>` +
-  `<div class="qs-mdl"${open ? '' : ' hidden'}>${GROUPS.map(g => { const ks = Object.keys(S).filter(k => S[k].group === g && vis(k)); return ks.length ? `<p>${T(G[g])}</p>${ks.map(link).join('')}` : ''; }).join('')}</div>` +
-  `<p class="qs-navh">${T('Account')}</p>${['users', 'billing'].filter(vis).map(k => `<a href="#app-${k}" data-k="${k}">${T(S[k].title)}</a>`).join('')}`;
+  `<div class="qs-mdl"${open ? '' : ' hidden'}>${['howto', 'items', 'yield', 'conversion', 'lists'].filter(vis).map(link).join('')}</div>` +
+  `<p class="qs-navh">${T('Account')}</p>${['users', 'billing'].filter(vis).map(link).join('')}`;
 }
 function shell() {
  const r = ctx.r, root = $('v-app');
@@ -1085,7 +1027,7 @@ function render() {
  fillShell();
  let html, hubHtml = '';
  let s = S[cur];
- if (s && s.hub) { const t = hubTab(s); hubHtml = hubHead(s, t); s = S[t]; }
+ if (s && s.hub) { const t = hubTab(s); if (s.hub.length > 1) hubHtml = hubHead(s, t); s = S[t]; }
  if (gated) html = can('billing') ? billingHtml(true) : `<div class="qs-lock"><h2>${T('This workspace is waiting for its subscription.')}</h2><p>${T('Ask the owner to complete the payment.')}</p></div>`;
  else if (!s) html = S.dashboard.render();
  else if (s.perm && !can(s.perm)) html = restricted();
@@ -1385,7 +1327,9 @@ function route(h) {
  if (!ctx) { location.hash = 'login'; return true; }
  if (!W || prev !== ctx.r.id) { loadWS(); ui = {mdOpen: QL.LS.get('qls-md') !== false}; }
  let k = h.replace(/^app-?/, '') || 'dashboard';
- if (k.includes('.')) { const [a, b] = k.split('.'); k = a; ui.hub = ui.hub || {}; ui.hub[a] = b; }
+ const OLD = {'pf-tasks': 'pf-operations', 'pf-analytics': 'dashboard', tasks: 'pf-operations', prep: 'pf-operations', charts: 'dashboard'};
+ if (k.includes('.')) { const [a, b] = k.split('.'); k = OLD[a] || a; ui.hub = ui.hub || {}; ui.hub[k] = b; }
+ else k = OLD[k] || k;
  cur = S[k] ? k : 'dashboard';
  if (cur !== 'cards' && !/^app-cards/.test(h)) {} 
  if (!$('qsView')) { shell(); bind(); }
