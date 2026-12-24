@@ -674,7 +674,7 @@ $('mailBtn').addEventListener('click',()=>{const inv=load('ql-site-invite');if(i
 /* Subscription emails through EmailJS (emailjs.com). Fill these four once the EmailJS account is ready.
    While any of them is empty, nothing is sent and the customer sees no error.
    The owner's own address is set inside the owner template in EmailJS, not here. */
-const MAILCFG={publicKey:'',serviceId:'',customerTemplate:'',ownerTemplate:''};
+const MAILCFG={publicKey:'',serviceId:'service_arwg2dl',customerTemplate:'template_eynk5cm',ownerTemplate:'template_oxpt2kr'};
 /* tells the site's server about the new subscription; when it is set up, it emails the owner a one-time Activate link.
    If the server is not set up, nothing changes and the owner email below goes out as before (without the link). */
 async function registerSub(d,rid){try{const r=await fetch('/.netlify/functions/ql-register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rid,name:d.name,email:d.email,restaurant:d.restaurant,phone:d.phone,plan:d.plan,country:d.country})});if(!r.ok)return false;const j=await r.json();return !!j.ownerMailed}catch(e){return false}}
